@@ -40,11 +40,11 @@
 <meta property="og:image:height" content="520">
 <meta name="twitter:image" content="https://raminjavaherkaleybar.github.io/computer-mohammadi-store/assets/ram-tech-hero.svg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&amp;fit=crop&amp;w=650&amp;q=72" fetchpriority="high">
+
+
 <link rel="preconnect" href="https://esm.sh" crossorigin>
 <link rel="preconnect" href="https://fgfeiilkzoajguabzuex.supabase.co" crossorigin>
-<link rel="dns-prefetch" href="//images.unsplash.com">
+
 <link rel="dns-prefetch" href="//esm.sh">
 <style>
 :root{--navy:#101b2d;--navy2:#172943;--blue:#2478f2;--cyan:#29c6d1;--ink:#172338;--muted:#718096;--bg:#f4f7fb;--line:#e6ebf2;--white:#fff;--shadow:0 14px 38px #152b4810}
@@ -1774,10 +1774,10 @@ html.ramtech-force-mobile .hero-earbuds{left:22%!important;bottom:0!important;wi
 @media(max-width:520px){#ramtech-live-usd-widget{min-width:0;flex:1 1 100%;width:100%;padding:8px 10px}#ramtech-live-usd-widget .rt-usd-meta{width:auto}}
 </style>
 <style id="ramtech-performance-optimizations">
-/* Fast first paint: keep the hero independent from slow third-party background images. */
-.hero-box{background-image:linear-gradient(115deg,#dce9f9 0%,#fff 50%,#dce9fa 100%)!important;background-color:#eaf0f7!important}
-.hero-products img{content-visibility:auto}
-.product-visual img,.cat-art img{content-visibility:auto}
+/* No third-party image/font requests on the critical first screen. */
+.hero-box{background-image:linear-gradient(115deg,#303a49 0%,#596575 52%,#252e3b 100%)!important;background-color:#394452!important}
+.hero-laptop{content-visibility:auto}
+img{height:auto}
 </style>
 </head>
 <body>
@@ -1800,7 +1800,7 @@ html.ramtech-force-mobile .hero-earbuds{left:22%!important;bottom:0!important;wi
  <div class="hero-copy"><span class="eyebrow">فروشگاه اینترنتی لوازم جانبی</span><h1>موبایل و کامپیوتر</h1><strong class="hero-brand-name"><span class="brand-en">RAM TECH</span><span class="brand-fa">رام‌تک</span></strong><div class="hero-benefits"><span>🛡️ خرید مطمئن</span><span>🚚 ارسال سریع</span><span>🏷️ قیمت مناسب</span></div><div class="hero-cta"><a class="btn btn-primary" href="#products" style="text-decoration:none">مشاهده محصولات</a></div></div>
  <div class="hero-art">
   <div class="hero-products" aria-label="محصولات دیجیتال">
-   <img class="hero-laptop" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=420&q=60" alt="لپ‌تاپ" fetchpriority="high" decoding="async">
+   <img class="hero-laptop" src="assets/ram-tech-hero.svg" alt="لپ‌تاپ" fetchpriority="high" decoding="async">
    <img class="hero-phone" src="assets/products/phone-holder.svg" alt="موبایل" decoding="async" loading="lazy">
    <img class="hero-headphones" src="assets/products/earphones-wired.svg" alt="هدفون" decoding="async" loading="lazy">
    <img class="hero-keyboard" src="assets/products/keyboard-usb.svg" alt="کیبورد" decoding="async" loading="lazy">
@@ -2661,7 +2661,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 
 
 /* RAM TECH hero: elegant Persian typography */
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
 .hero-copy .eyebrow,
 .hero-copy h1,
 .hero-benefits,
