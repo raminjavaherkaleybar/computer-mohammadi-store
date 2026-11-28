@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramtech-shell-v11';
+const CACHE_NAME = 'ramtech-shell-v12';
 const APP_SHELL = [
   './index.html',
   './product.html',
@@ -7,7 +7,17 @@ const APP_SHELL = [
   './iran-locations.json',
   './assets/ram-tech-logo.svg',
   './assets/ram-tech-hero.svg',
-  './assets/ram-tech-app-icon.svg'
+  './assets/ram-tech-app-icon.svg',
+  './assets/products/cable-typec.svg',
+  './assets/products/charger-usb.svg',
+  './assets/products/earphones-wired.svg',
+  './assets/products/flash-32gb.svg',
+  './assets/products/keyboard-usb.svg',
+  './assets/products/memory-card-64gb.svg',
+  './assets/products/mouse-usb.svg',
+  './assets/products/phone-holder.svg',
+  './assets/products/powerbank-10000.svg',
+  './assets/products/speaker-bluetooth.svg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
