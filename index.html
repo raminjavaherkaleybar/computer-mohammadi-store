@@ -2335,6 +2335,8 @@ $("checkoutForm").onsubmit=async e=>{
    rubikaHint.textContent="برای دریافت اطلاعات واریز، روی لینک روبیکا بزنید. لینک اتصال فقط ۲۰ دقیقه اعتبار دارد.";
    rubikaHint.style.cssText="margin-top:8px;font-size:13px";
    $("checkoutMessage").append(rubikaHint);
+   // Open the dedicated Rubika order link after the success message is rendered; keep the visible link as fallback.
+   setTimeout(()=>{ window.location.assign(data.rubika_link); },700);
   }else{
    const rubikaHint=document.createElement("div");
    rubikaHint.textContent="لینک اتصال روبیکا ساخته نشد؛ لطفاً با فروشگاه تماس بگیرید و شماره سفارش را اعلام کنید.";
