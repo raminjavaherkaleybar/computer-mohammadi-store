@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://raminjavaherkaleybar.github.io/computer-mohammadi-store/sitemap.xml
+Sitemap: https://ramtak.ir/sitemap.xml
