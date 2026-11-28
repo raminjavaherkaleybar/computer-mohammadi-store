@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramtech-shell-v12';
+const CACHE_NAME = 'ramtech-shell-v13';
 const APP_SHELL = [
   './index.html',
   './product.html',
@@ -33,17 +33,24 @@ self.addEventListener('fetch', event => {
   if (['/admin.html','/admin-insights.html','/backup.html','/customer-ops.html','/store-tools.html','/support-chat.html','/warranty.html'].some(path => url.pathname.endsWith(path))) return;
   if (url.pathname.includes('/rest/v1/') || url.pathname.includes('/functions/v1/')) return;
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then(response => {
-      if (response && response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-      }
-      return response;
-    }).catch(async () => {
+    event.respondWith((async () => {
       const cleanUrl = new URL(request.url);
       cleanUrl.search = '';
-      return (await caches.match(cleanUrl.href)) || (await caches.match('./index.html'));
-    }));
+      const cached = await caches.match(request) || await caches.match(cleanUrl.href);
+      const refresh = fetch(request).then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
+        return response;
+      });
+      if (cached) {
+        event.waitUntil(refresh.catch(() => {}));
+        return cached;
+      }
+      try { return await refresh; }
+      catch (_) { return (await caches.match('./index.html')) || Response.error(); }
+    })());
     return;
   }
   event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
