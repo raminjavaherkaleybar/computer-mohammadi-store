@@ -2401,8 +2401,8 @@ function smartProductSearchScore(p,query){
  return 50+total;
 }
 function updateProductSEO(p){
- document.title=p.name+' | کامپیوتر محمدی RAM TECH';
- const description=String(p.description||('خرید '+p.name+' از فروشگاه کامپیوتر محمدی')).slice(0,155);
+ document.title=p.name+' | رام‌تک RAM TECH';
+ const description=String(p.description||('خرید '+p.name+' از فروشگاه رام‌تک؛ مشاهده قیمت، مشخصات و موجودی.')).slice(0,155);
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;
  const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=location.origin+location.pathname+'?product='+encodeURIComponent(p.id);
  const old=document.getElementById('productSeoSchema');if(old)old.remove();
@@ -2411,8 +2411,8 @@ function updateProductSEO(p){
  document.head.appendChild(schema);
 }
 function resetHomeSEO(){
- document.title='فروشگاه اینترنتی کامپیوتر محمدی | RAM TECH';
- const meta=document.querySelector('meta[name="description"]');if(meta)meta.content='فروشگاه آنلاین کامپیوتر محمدی؛ لوازم جانبی موبایل و کامپیوتر، کابل، شارژر، هندزفری، کیبورد و ماوس.';
+ document.title='فروشگاه اینترنتی رام‌تک | لوازم جانبی موبایل و کامپیوتر';
+ const meta=document.querySelector('meta[name="description"]');if(meta)meta.content='فروشگاه اینترنتی رام‌تک (RAM TECH)؛ مشاهده و خرید لوازم جانبی موبایل و کامپیوتر، کابل، شارژر، هندزفری، کیبورد، ماوس و تجهیزات دیجیتال.';
  const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://ramtak.ir/';
  const old=document.getElementById('productSeoSchema');if(old)old.remove();
 }
