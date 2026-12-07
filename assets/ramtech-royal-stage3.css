@@ -1,0 +1,52 @@
+/* RAM TECH — Royal storefront stage 3: ten cohesive experience upgrades.
+   Additive UI layer only. Existing catalog, pricing, stock, orders, checkout, admin and Rubika integrations stay intact. */
+:root{--rt3-gold:#c6a568;--rt3-gold-hi:#f2dfb2;--rt3-silver:#d7dbe0;--rt3-ink:#202127;--rt3-night:#17191e}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+:focus-visible{outline:3px solid #c6a568!important;outline-offset:3px}
+#home .hero-box{isolation:isolate;perspective:1100px}
+#home .hero-box:before{content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;background:conic-gradient(from 30deg at 70% 50%,transparent 0 25%,#f0dca51c 32%,transparent 42% 100%);animation:rt3Aura 22s linear infinite}
+#home .hero-art{transform-style:preserve-3d}
+#home .hero-art img{filter:drop-shadow(0 18px 20px #0005);transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s}
+#home .hero-art img:hover{transform:translateY(-8px) rotateY(-7deg) scale(1.035);filter:drop-shadow(0 24px 24px #0007)}
+#rtFeaturedStage{transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s}
+#rtFeaturedStage .rt-featured-visual{transform:translateZ(18px)}
+#rtCarouselTrack .product,#productGrid .product{transform-style:preserve-3d;backface-visibility:hidden}
+#rtCarouselTrack .product .product-visual,#productGrid .product .product-visual{overflow:hidden}
+#rtCarouselTrack .product .product-visual img,#productGrid .product .product-visual img{transition:transform .4s cubic-bezier(.2,.7,.2,1),filter .4s}
+#rtCarouselTrack .product:hover .product-visual img,#productGrid .product:hover .product-visual img{transform:scale(1.075) translateZ(12px);filter:drop-shadow(0 12px 12px #29251c25)}
+#rtAdvisorDialog .rt-advisor-panel{border:1px solid var(--rt3-gold)!important;box-shadow:0 30px 90px #0008,inset 0 1px #fff!important}
+#rtAdvisorDialog .rt-advisor-choice[aria-pressed="true"]{border-color:#b38d4c;background:linear-gradient(135deg,#f8f0dd,#fff);box-shadow:inset 0 0 0 1px #c6a568;color:#5c4520}
+#compareBar{border:1px solid var(--rt3-gold)!important;background:linear-gradient(130deg,#fffdf8,#eeece6)!important;box-shadow:0 16px 42px #17191d30!important}
+#compareModal .compare-card{border:1px solid #c6a568!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#f4f0e6)!important}
+#compareModal .compare-card h3{color:#775b2d}
+#rtFavoritesShortcut{box-shadow:0 5px 15px #17191d12;transition:transform .2s,box-shadow .2s}
+#rtFavoritesShortcut:hover{transform:translateY(-2px);box-shadow:0 9px 22px #17191d20}
+#specialOffers .product,#rtGrowthOffers .product{border-color:#c6a568!important;box-shadow:0 12px 30px #a987481c!important}
+#specialOffers .product:after,#rtGrowthOffers .product:after{content:"✦ پیشنهاد ویژه رام‌تک";position:absolute;top:10px;left:10px;z-index:2;padding:4px 8px;border:1px solid #e6d4a8;border-radius:20px;background:#25272c;color:#f2dfb2;font-size:9px;font-weight:900}
+a[href="track-order.html"]{text-underline-offset:4px}
+#rtTrustStrip .rt-trust-item{transition:transform .2s,border-color .2s,box-shadow .2s}
+#rtTrustStrip .rt-trust-item:hover{transform:translateY(-3px);border-color:#c6a568;box-shadow:0 13px 28px #a987481b}
+#loyaltyLookup{border:1px solid #c6a568!important;border-radius:18px!important;background:radial-gradient(circle at 95% 0,#f2dfb233,transparent 38%),linear-gradient(145deg,#fffdf8,#f3eee2)!important;box-shadow:0 13px 32px #241b0b12!important}
+#loyaltyLookup h3{color:#795d30}
+#loyaltyLookup input{min-height:45px;background:#fffdf9}
+#checkLoyalty{background:linear-gradient(120deg,#27292e,#111317)!important;color:#f2dfb2!important;border:1px solid #c6a568!important}
+#loyaltyResult{overflow-wrap:anywhere}
+#rt3SupportDock{position:fixed;z-index:65;left:18px;bottom:92px;display:flex;flex-direction:column;gap:8px}
+#rt3SupportDock a{display:flex;align-items:center;gap:8px;min-height:43px;padding:8px 13px;border:1px solid #d9bd7b;border-radius:999px;background:linear-gradient(130deg,#27292e,#111317);color:#f2dfb2;text-decoration:none;font-size:12px;font-weight:900;box-shadow:0 9px 24px #0003;transition:transform .2s,box-shadow .2s}
+#rt3SupportDock a:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0004}
+#rt3SupportDock a:first-child{background:linear-gradient(130deg,#f1dfb4,#bd9852);color:#211b11}
+#rt3InstallApp{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #c6a568;border-radius:11px;background:linear-gradient(130deg,#27292e,#111317);color:#f2dfb2;font-weight:900;font-size:11px}
+#rt3InstallApp[hidden]{display:none!important}
+#rtBottomNav{padding-bottom:env(safe-area-inset-bottom)}
+@keyframes rt3Aura{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+ #rt3SupportDock{left:10px;bottom:calc(76px + env(safe-area-inset-bottom));gap:6px}
+ #rt3SupportDock a{min-height:39px;padding:7px 10px;font-size:10px}
+ #rt3SupportDock a span:last-child{display:none}
+ #rt3InstallApp{min-height:38px;padding:6px 8px}
+ #rtFeaturedStage{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .hero-box:before{animation:none}
+ #home .hero-art img,#rtFeaturedStage,#rtCarouselTrack .product .product-visual img,#productGrid .product .product-visual img{transition:none!important}
+}
