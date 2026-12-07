@@ -6,7 +6,7 @@
 #rt4BudgetPanel .rt4-budget-hint{display:block;margin-top:5px;font-size:10px;color:#77716a}
 #rt4BudgetPanel .rt4-budget-apply{margin-top:9px;width:100%;min-height:42px;border:0;border-radius:10px;background:linear-gradient(110deg,#b28e4d,#e0c47d);color:#24272c;font:inherit;font-weight:900;cursor:pointer}
 #productGrid .rt4-quick-view{width:100%;margin-top:7px;min-height:35px;border:1px solid #bfa56e;border-radius:9px;background:linear-gradient(120deg,#252a32,#414750);color:#f5e5bd;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
-#productGrid .rt4-quick-view:hover{box-shadow:0 5px 16px #b28e4d30;transform:translateY(-1px)}
+#rt4FavoritesJump{display:block;max-width:220px;margin:8px 0;min-height:38px;border:1px solid #bfa56e;border-radius:9px;background:linear-gradient(120deg,#252a32,#414750);color:#f5e5bd;font:inherit;font-size:11px;font-weight:800;cursor:pointer}\n#rt4FavoritesJump:hover{box-shadow:0 5px 16px #b28e4d30}\n#productGrid .rt4-quick-view:hover{box-shadow:0 5px 16px #b28e4d30;transform:translateY(-1px)}
 #rt4CatalogTools{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
 #rt4CatalogTools button{border:1px solid #bfa56e;border-radius:999px;padding:7px 12px;background:#222831;color:#f1dfb7;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 #rt4CatalogTools button[aria-pressed=true]{background:linear-gradient(110deg,#b28e4d,#e0c47d);color:#25282d}
