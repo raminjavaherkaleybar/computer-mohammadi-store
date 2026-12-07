@@ -93,6 +93,7 @@ const server = createServer(async (req, res) => {
   if (requestUrl.pathname === "/vendor/supabase-js-2.86.0.js") {
     const origin = req.headers.origin || "";
     if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      console.warn("gateway_origin_denied", req.method, requestUrl.pathname, JSON.stringify(origin));
       return send(res, 403, { error: "Origin is not allowed" });
     }
     if (!["GET", "HEAD"].includes(req.method)) {
@@ -141,6 +142,7 @@ const server = createServer(async (req, res) => {
 
   const origin = req.headers.origin || "";
   if (!ALLOWED_ORIGINS.has(origin)) {
+    console.warn("gateway_origin_denied", req.method, requestUrl.pathname, JSON.stringify(origin));
     return send(res, 403, { error: "Origin is not allowed" });
   }
   const cors = corsHeaders(origin);
