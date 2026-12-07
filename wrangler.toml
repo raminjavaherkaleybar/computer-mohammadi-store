@@ -1,5 +1,6 @@
 name = "ramtech-supabase-edge-proxy"
 main = "cloudflare/worker.js"
+account_id = "d03059a47449c30aa2f5845e03799809"
 compatibility_date = "2026-12-07"
 workers_dev = false
 
