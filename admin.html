@@ -369,23 +369,35 @@ async function reviewPaymentReceipt(id,decision,btn){
  if(!receipt){message('paymentReceiptMsg','اطلاعات این رسید در فهرست فعلی پیدا نشد؛ فهرست رسیدها را به‌روزرسانی کنید.');return}
  const approved=decision==='approved';
  let saved=false;
+ const orderLabel='#'+fa(receipt.order_number);
  try{
   const data=await callAdminReceiptReviewRpc({p_receipt_id:id,p_decision:decision,p_note:null});
   if(!data?.success)throw new Error(data?.message||'سرور نتیجه تأیید رسید را اعلام نکرد.');
   saved=true;
-  if(approved){
-   message('paymentReceiptMsg','پرداخت سفارش #'+fa(data?.order_number||receipt.order_number)+' ثبت شد؛ در حال ساخت و ارسال فاکتور PDF...',true);
-   const {data:invoiceResult,error:invoiceError}=await db.functions.invoke('rubika-store-bridge',{body:{action:'send_paid_invoice',order_id:receipt.order_id}});
-   if(invoiceError)throw new Error('پرداخت ثبت شد، اما ارسال فاکتور ناموفق بود: '+invoiceError.message+' . برای جلوگیری از تأیید دوباره، از پشتیبانی فنی پیگیری کنید.');
-   if(!invoiceResult?.success)throw new Error('پرداخت ثبت شد، اما فاکتور ارسال نشد: '+(invoiceResult?.message||'خطای نامشخص'));
-   message('paymentReceiptMsg','پرداخت سفارش #'+fa(data?.order_number||receipt.order_number)+' تأیید شد و فاکتور PDF برای مشتری'+(invoiceResult.customer_sent?' ارسال شد':' ارسال نشد')+(invoiceResult.seller_sent?'؛ نسخه فروشگاه هم ارسال شد.':'.'),true);
-  }else{
-   message('paymentReceiptMsg','رسید سفارش #'+fa(data?.order_number||receipt.order_number)+' رد شد؛ سفارش همچنان پرداخت‌نشده است.',true);
-  }
+  const orderNumber=data?.order_number||receipt.order_number;
+  // Refresh the confirmed payment immediately. Invoice delivery is a separate step
+  // and must never make an already-approved payment look unapproved.
   try{await Promise.all([loadPaymentReceipts(),loadOrders()])}
-  catch(refreshError){message('paymentReceiptMsg','عملیات در سرور ثبت شد، اما تازه‌سازی فهرست‌ها ناموفق بود. صفحه را تازه‌سازی کنید. '+(refreshError?.message||''))}
+  catch(refreshError){message('paymentReceiptMsg','پرداخت سفارش #'+fa(orderNumber)+' در سرور ثبت شد؛ تازه‌سازی فهرست‌ها ناموفق بود. '+(refreshError?.message||''))}
+  if(approved){
+   message('paymentReceiptMsg','پرداخت سفارش #'+fa(orderNumber)+' با موفقیت تأیید شد؛ وضعیت سفارش به‌روزرسانی شد. در حال ارسال نسخه‌های فاکتور...',true);
+   const {data:invoiceResult,error:invoiceError}=await db.functions.invoke('rubika-store-bridge',{body:{action:'send_paid_invoice',order_id:receipt.order_id}});
+   if(invoiceError){
+    message('paymentReceiptMsg','پرداخت سفارش #'+fa(orderNumber)+' تأیید و ثبت شده است؛ اما ارسال فاکتور با خطای ارتباط روبه‌رو شد. پرداخت را دوباره تأیید نکنید. '+invoiceError.message);
+   }else if(!invoiceResult?.success){
+    message('paymentReceiptMsg','پرداخت سفارش #'+fa(orderNumber)+' تأیید و ثبت شده است؛ ارسال فاکتور کامل نشد: '+(invoiceResult?.message||'خطای نامشخص')+' . پرداخت را دوباره تأیید نکنید.');
+   }else{
+    const customerStatus=invoiceResult.customer_sent?'فاکتور مشتری ارسال شد.':(invoiceResult.customer_chat_linked===false?'روبیکای مشتری به سفارش متصل نیست؛ فاکتور مشتری ارسال نشد.':'فاکتور مشتری ارسال نشد.');
+    const sellerStatus=invoiceResult.seller_sent?'نسخه فروشگاه ارسال شد.':(invoiceResult.seller_chat_connected===false?'روبیکای فروشگاه متصل نیست؛ نسخه فروشگاه ارسال نشد.':'نسخه فروشگاه ارسال نشد.');
+    message('paymentReceiptMsg','پرداخت سفارش #'+fa(orderNumber)+' تأیید شد. '+customerStatus+' '+sellerStatus,true);
+   }
+   // Re-read once more so sent timestamps and receipt state are reflected.
+   try{await Promise.all([loadPaymentReceipts(),loadOrders()])}catch(refreshError){console.warn('RAMTECH_POST_INVOICE_REFRESH_FAILED',refreshError)}
+  }else{
+   message('paymentReceiptMsg','رسید سفارش #'+fa(orderNumber)+' رد شد؛ سفارش همچنان پرداخت‌نشده است.',true);
+  }
  }catch(error){
-  message('paymentReceiptMsg',(saved?'عملیات ثبت شد؛ ':'عملیات انجام نشد: ')+(error?.message||error));
+  message('paymentReceiptMsg',(saved?'پرداخت/عملیات در سرور ثبت شده است؛ ':'عملیات انجام نشد: ')+(error?.message||error));
  }finally{if(btn)btn.disabled=false}
 }
 function resetPendingReceiptReview(){
