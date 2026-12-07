@@ -1,0 +1,30 @@
+/* RAM TECH Stage 4 — premium interaction layer. Additive, no commerce logic changes. */
+:root{--rt4-gold:#c6a568;--rt4-gold-hi:#f3dfae;--rt4-ink:#242830}
+#rt4BudgetPanel{margin:12px 0;padding:13px;border:1px solid #c6a56866;border-radius:15px;background:linear-gradient(135deg,#fffdf8,#f2f0ea);color:#292d34}
+#rt4BudgetPanel label{display:block;font-size:12px;font-weight:800;margin-bottom:6px;color:#62502d}
+#rt4BudgetPanel input{width:100%;min-height:43px;padding:9px 12px;border:1px solid #d8c79f;border-radius:10px;background:#fff;color:#292d34;font:inherit}
+#rt4BudgetPanel .rt4-budget-hint{display:block;margin-top:5px;font-size:10px;color:#77716a}
+#rt4BudgetPanel .rt4-budget-apply{margin-top:9px;width:100%;min-height:42px;border:0;border-radius:10px;background:linear-gradient(110deg,#b28e4d,#e0c47d);color:#24272c;font:inherit;font-weight:900;cursor:pointer}
+#productGrid .rt4-quick-view{width:100%;margin-top:7px;min-height:35px;border:1px solid #bfa56e;border-radius:9px;background:linear-gradient(120deg,#252a32,#414750);color:#f5e5bd;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+#productGrid .rt4-quick-view:hover{box-shadow:0 5px 16px #b28e4d30;transform:translateY(-1px)}
+#rt4CatalogTools{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+#rt4CatalogTools button{border:1px solid #bfa56e;border-radius:999px;padding:7px 12px;background:#222831;color:#f1dfb7;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+#rt4CatalogTools button[aria-pressed=true]{background:linear-gradient(110deg,#b28e4d,#e0c47d);color:#25282d}
+#rt4CatalogTools button:focus-visible,#rt4BudgetPanel button:focus-visible,#productGrid .rt4-quick-view:focus-visible{outline:3px solid #d6bd83;outline-offset:3px}
+#loyaltyLookup{border-color:#c6a568!important;background:linear-gradient(135deg,#171b21,#292e36)!important;color:#f4f0e7!important;box-shadow:0 15px 34px #0003}
+#loyaltyLookup h3{color:#f1dca8}
+#loyaltyLookup p{color:#d1d4d8!important}
+#loyaltyLookup input{background:#fff!important;color:#252a32!important;border-color:#c6a568!important}
+#loyaltyLookup button{background:linear-gradient(110deg,#b28e4d,#e0c47d)!important;color:#24272c!important;font-weight:900}
+#compareBar{border-color:#c6a568!important}
+#rt3SupportDock{box-shadow:0 10px 28px #0004}
+#rt3SupportDock a{border-color:#c6a568!important}
+@media(max-width:640px){
+ #rt4CatalogTools{gap:6px}
+ #rt4CatalogTools button{padding:8px 10px;font-size:10px}
+ #productGrid .rt4-quick-view{min-height:39px}
+ #rt4BudgetPanel{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ #productGrid .rt4-quick-view{transition:none!important}
+}
