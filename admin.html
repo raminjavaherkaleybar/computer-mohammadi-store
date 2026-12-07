@@ -183,7 +183,7 @@ async function enter(session){
   $('who').textContent='مدیر: '+user.email;
   message('formMsg','ورود موفق بود؛ اطلاعات پنل در حال بارگذاری است...',true);
   try{
-   await withTimeout(loadAll(),30000,'بارگذاری اطلاعات پنل');
+   await withTimeout(loadAll(),90000,'بارگذاری اطلاعات پنل');
    message('formMsg','اطلاعات پنل با موفقیت بارگذاری شد.',true);
   }catch(e){
    message('formMsg','ورود شما برقرار است، اما بارگذاری بخشی از اطلاعات کامل نشد: '+(e?.message||e)+'؛ برای تلاش دوباره «به‌روزرسانی اطلاعات» را بزنید.');
@@ -989,9 +989,9 @@ $('login').onclick=async()=>{
  if(!password){message('loginMsg','رمز عبور را وارد کنید.');return}
  adminLoginInProgress=true;
  $('login').disabled=true;
- message('loginMsg','در حال بررسی حساب و اتصال به سرور...',true);
+ message('loginMsg','در حال اتصال امن به سرور؛ در اولین ورود ممکن است راه‌اندازی ارتباط چند لحظه طول بکشد...',true);
  try{
-  const {data,error}=await withTimeout(db.auth.signInWithPassword({email,password}),20000,'ورود به حساب');
+  const {data,error}=await withTimeout(db.auth.signInWithPassword({email,password}),90000,'ورود به حساب');
   if(error)throw error;
   if(!data?.session)throw new Error('نشست ورود از سرور دریافت نشد.');
   // Confirm that Supabase has retained the new session before opening the panel.
