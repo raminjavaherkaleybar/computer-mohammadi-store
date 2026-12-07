@@ -305,6 +305,45 @@ async function loadPaymentReceipts(page=paymentReceiptPage){
   button.onclick=()=>handlePaymentReceiptReview(button,button.hasAttribute('data-receipt-approve')?'approved':'rejected');
  });
 }
+async function getFreshAdminAccessToken(){
+ const {data:currentData,error:sessionError}=await db.auth.getSession();
+ if(sessionError)throw new Error('بررسی نشست مدیر ناموفق بود: '+sessionError.message);
+ if(!currentData?.session?.refresh_token)throw new Error('نشست مدیر معتبر نیست؛ لطفاً از پنل خارج شوید و دوباره وارد شوید.');
+ const {data:refreshData,error:refreshError}=await db.auth.refreshSession();
+ if(refreshError||!refreshData?.session?.access_token){
+  throw new Error('تمدید امن نشست مدیر ناموفق بود؛ لطفاً یک‌بار خارج شوید و دوباره وارد پنل شوید. '+(refreshError?.message||''));
+ }
+ const session=refreshData.session;
+ if((session.user?.email||'').toLowerCase()!==ADMIN_EMAIL)throw new Error('حساب فعال، حساب مدیر فروشگاه نیست.');
+ const {data:userData,error:userError}=await db.auth.getUser(session.access_token);
+ if(userError||userData?.user?.id!==session.user?.id||(userData?.user?.email||'').toLowerCase()!==ADMIN_EMAIL){
+  throw new Error('اعتبار نشست مدیر از سرور تأیید نشد؛ لطفاً دوباره وارد پنل شوید. '+(userError?.message||''));
+ }
+ return session.access_token;
+}
+async function callAdminReceiptReviewRpc(payload){
+ const accessToken=await getFreshAdminAccessToken();
+ const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/admin_review_payment_receipt',{
+  method:'POST',
+  headers:{
+   'Content-Type':'application/json',
+   'Accept':'application/json',
+   'apikey':SUPABASE_KEY,
+   'Authorization':'Bearer '+accessToken
+  },
+  body:JSON.stringify(payload),
+  cache:'no-store'
+ });
+ const raw=await response.text();
+ let result=null;
+ try{result=raw?JSON.parse(raw):null}catch{result={message:raw}}
+ if(!response.ok){
+  const detail=result?.message||result?.error_description||result?.hint||raw||('HTTP '+response.status);
+  if(response.status===401||response.status===403)throw new Error('سرور نشست مدیر را برای این عملیات نپذیرفت. لطفاً از پنل خارج شوید، دوباره وارد شوید و سپس رسید را بررسی کنید. '+detail);
+  throw new Error(detail);
+ }
+ return result;
+}
 async function reviewPaymentReceipt(id,decision){
  const receipt=paymentReceipts.find(x=>String(x.receipt_id??x.id??'')===String(id));
  if(!receipt){message('paymentReceiptMsg','اطلاعات این رسید در فهرست فعلی پیدا نشد؛ فهرست رسیدها را به‌روزرسانی کنید.');return}
@@ -316,8 +355,8 @@ async function reviewPaymentReceipt(id,decision){
  const btn=document.querySelector('[data-receipt-'+(approved?'approve':'reject')+'="'+id+'"]');if(btn)btn.disabled=true;
  let saved=false;
  try{
-  const {data,error}=await db.rpc('admin_review_payment_receipt',{p_receipt_id:id,p_decision:decision,p_note:null});
-  if(error)throw error;
+  const data=await callAdminReceiptReviewRpc({p_receipt_id:id,p_decision:decision,p_note:null});
+  if(!data?.success)throw new Error(data?.message||'سرور نتیجه تأیید رسید را اعلام نکرد.');
   saved=true;
   if(approved){
    message('paymentReceiptMsg','پرداخت سفارش #'+fa(data?.order_number||receipt.order_number)+' ثبت شد؛ در حال ساخت و ارسال فاکتور PDF...',true);
