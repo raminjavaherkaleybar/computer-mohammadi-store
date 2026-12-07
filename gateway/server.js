@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { isIP } from "node:net";
 
 const SUPABASE_ORIGIN = "https://fgfeiilkzoajguabzuex.supabase.co";
 const PUBLISHABLE_KEY = "sb_publishable_pJ4jaKNQJA35B1kYmrtxWw_zPSuMMRB";
@@ -45,6 +46,15 @@ function corsHeaders(origin) {
   };
 }
 
+function getClientIp(req) {
+  // Render documents CF-Connecting-IP as the client IP set by its Cloudflare edge.
+  // Validate it and never trust a caller-supplied X-Forwarded-For value.
+  const edgeIp = String(req.headers["cf-connecting-ip"] || "").trim();
+  if (isIP(edgeIp)) return edgeIp;
+  const socketIp = String(req.socket.remoteAddress || "").trim();
+  return isIP(socketIp) ? socketIp : "unknown";
+}
+
 function allowedPath(pathname) {
   return ALLOWED_PREFIXES.some(prefix => pathname.startsWith(prefix));
 }
@@ -88,8 +98,7 @@ const server = createServer(async (req, res) => {
     if (!["GET", "HEAD"].includes(req.method)) {
       return send(res, 405, { error: "Method not allowed" });
     }
-    const forwarded = String(req.headers["x-forwarded-for"] || "");
-    const ip = forwarded.split(",")[0].trim() || req.socket.remoteAddress || "unknown";
+    const ip = getClientIp(req);
     if (!rateLimit(ip)) return send(res, 429, { error: "Too many requests; retry shortly" });
     try {
       const mirrors = [
@@ -150,8 +159,7 @@ const server = createServer(async (req, res) => {
     return send(res, 401, { error: "A valid public API key is required" }, cors);
   }
 
-  const forwarded = String(req.headers["x-forwarded-for"] || "");
-  const ip = forwarded.split(",")[0].trim() || req.socket.remoteAddress || "unknown";
+  const ip = getClientIp(req);
   if (!rateLimit(ip)) return send(res, 429, { error: "Too many requests; retry shortly" }, cors);
 
   try {
@@ -162,6 +170,9 @@ const server = createServer(async (req, res) => {
       const value = req.headers[name];
       if (value) headers.set(name, Array.isArray(value) ? value.join(", ") : value);
     }
+    // Inject the validated edge IP server-side for Supabase RPC rate limits.
+    // This header is deliberately not exposed in the browser CORS allow-list.
+    headers.set("x-forwarded-for", ip);
 
     const upstream = await fetch(target, {
       method: req.method,
