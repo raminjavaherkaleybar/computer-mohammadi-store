@@ -300,7 +300,10 @@ async function loadPaymentReceipts(page=paymentReceiptPage){
   else preview='<span class="muted">پیش‌نمایش در دسترس نیست</span>';
   return '<tr><td><strong>#'+fa(r.order_number)+'</strong><div class="muted">'+safe(r.order_status)+' / '+safe(r.payment_status)+'</div></td><td>'+safe(r.customer_name||'—')+'<div class="muted">'+safe(r.customer_phone||'')+'</div></td><td>'+fa(r.total)+'</td><td>'+preview+'</td><td>'+safe(file)+'</td><td>'+new Date(r.received_at).toLocaleString('fa-IR')+'</td><td><span class="pill '+(r.receipt_status==='approved'?'':r.receipt_status==='rejected'?'off':'off')+'">'+safe(statusText)+'</span></td><td>'+(pending?'<div class="inline"><button type="button" class="btn" data-receipt-approve="'+safe(r.receipt_id||r.id||'')+'">تأیید و ثبت پرداخت</button><button type="button" class="btn danger" data-receipt-reject="'+safe(r.receipt_id||r.id||'')+'">رد رسید</button></div>':(r.receipt_status==='received'?'نیازمند بررسی وضعیت سفارش':'—'))+'</td></tr>';
  }).join(''):'<tr><td colspan="8">هنوز رسید پرداختی ثبت نشده است.</td></tr>';
- // Clicks are handled by the delegated listener below.
+ // Bind directly to each newly rendered button for reliable mobile-browser handling.
+ body.querySelectorAll('[data-receipt-approve],[data-receipt-reject]').forEach(button=>{
+  button.onclick=()=>handlePaymentReceiptReview(button,button.hasAttribute('data-receipt-approve')?'approved':'rejected');
+ });
 }
 async function reviewPaymentReceipt(id,decision){
  const receipt=paymentReceipts.find(x=>String(x.receipt_id??x.id??'')===String(id));
@@ -331,18 +334,16 @@ async function reviewPaymentReceipt(id,decision){
   message('paymentReceiptMsg',(saved?'عملیات ثبت شد؛ ':'عملیات انجام نشد: ')+(error?.message||error));
  }finally{if(btn)btn.disabled=false}
 }
-$('paymentReceiptRows').addEventListener('click',e=>{
- const button=e.target.closest('[data-receipt-approve],[data-receipt-reject]');
+async function handlePaymentReceiptReview(button,decision){
  if(!button||button.disabled)return;
- const approved=button.hasAttribute('data-receipt-approve');
- const id=approved?button.getAttribute('data-receipt-approve'):button.getAttribute('data-receipt-reject');
+ const id=button.getAttribute(decision==='approved'?'data-receipt-approve':'data-receipt-reject');
  if(!id){message('paymentReceiptMsg','شناسه رسید دریافت نشد؛ لطفاً فهرست را تازه‌سازی کنید.');return}
  button.disabled=true;
  message('paymentReceiptMsg','در حال آماده‌سازی عملیات رسید...',true);
- reviewPaymentReceipt(id,approved?'approved':'rejected').catch(error=>{
-  message('paymentReceiptMsg','خطا در اجرای عملیات رسید: '+(error?.message||error));
- }).finally(()=>{if(button.isConnected)button.disabled=false});
-});
+ try{await reviewPaymentReceipt(id,decision)}
+ catch(error){message('paymentReceiptMsg','خطا در اجرای عملیات رسید: '+(error?.message||error))}
+ finally{if(button.isConnected)button.disabled=false}
+}
 $('refreshPaymentReceipts').onclick=loadPaymentReceipts;
 $('refreshRestockRequests').onclick=loadRestockRequests;
 
