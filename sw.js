@@ -1,6 +1,7 @@
-const CACHE_NAME = 'ramtech-shell-v19';
+const CACHE_NAME = 'ramtech-shell-v20';
 const APP_SHELL = [
   './index.html',
+  './assets/css/ramtech-main.css',
   './product.html',
   './track-order.html',
   './manifest.webmanifest',
