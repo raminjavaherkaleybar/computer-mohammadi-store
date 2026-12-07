@@ -28,6 +28,15 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Vendor pinned Supabase browser SDK
+        run: |
+          mkdir -p assets/vendor
+          curl --fail --location --silent --show-error --retry 3 --proto '=https' --tlsv1.2 \
+            'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.86.0/dist/umd/supabase.js' \
+            --output assets/vendor/supabase-2.86.0.js
+          test -s assets/vendor/supabase-2.86.0.js
+          grep -q 'supabase' assets/vendor/supabase-2.86.0.js
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
