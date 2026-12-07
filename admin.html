@@ -298,13 +298,13 @@ async function loadPaymentReceipts(page=paymentReceiptPage){
   else if(r.signed_url)preview='<a href="'+safe(r.signed_url)+'" target="_blank" rel="noopener noreferrer">بازکردن فایل رسید</a>';
   else if(!r.storage_path)preview='<span class="muted">فایل قدیمی؛ در روبیکا</span>';
   else preview='<span class="muted">پیش‌نمایش در دسترس نیست</span>';
-  return '<tr><td><strong>#'+fa(r.order_number)+'</strong><div class="muted">'+safe(r.order_status)+' / '+safe(r.payment_status)+'</div></td><td>'+safe(r.customer_name||'—')+'<div class="muted">'+safe(r.customer_phone||'')+'</div></td><td>'+fa(r.total)+'</td><td>'+preview+'</td><td>'+safe(file)+'</td><td>'+new Date(r.received_at).toLocaleString('fa-IR')+'</td><td><span class="pill '+(r.receipt_status==='approved'?'':r.receipt_status==='rejected'?'off':'off')+'">'+safe(statusText)+'</span></td><td>'+(pending?'<div class="inline"><button type="button" class="btn" data-receipt-approve="'+r.receipt_id+'">تأیید و ثبت پرداخت</button><button type="button" class="btn danger" data-receipt-reject="'+r.receipt_id+'">رد رسید</button></div>':(r.receipt_status==='received'?'نیازمند بررسی وضعیت سفارش':'—'))+'</td></tr>';
+  return '<tr><td><strong>#'+fa(r.order_number)+'</strong><div class="muted">'+safe(r.order_status)+' / '+safe(r.payment_status)+'</div></td><td>'+safe(r.customer_name||'—')+'<div class="muted">'+safe(r.customer_phone||'')+'</div></td><td>'+fa(r.total)+'</td><td>'+preview+'</td><td>'+safe(file)+'</td><td>'+new Date(r.received_at).toLocaleString('fa-IR')+'</td><td><span class="pill '+(r.receipt_status==='approved'?'':r.receipt_status==='rejected'?'off':'off')+'">'+safe(statusText)+'</span></td><td>'+(pending?'<div class="inline"><button type="button" class="btn" data-receipt-approve="'+safe(r.receipt_id||r.id||'')+'">تأیید و ثبت پرداخت</button><button type="button" class="btn danger" data-receipt-reject="'+safe(r.receipt_id||r.id||'')+'">رد رسید</button></div>':(r.receipt_status==='received'?'نیازمند بررسی وضعیت سفارش':'—'))+'</td></tr>';
  }).join(''):'<tr><td colspan="8">هنوز رسید پرداختی ثبت نشده است.</td></tr>';
- body.querySelectorAll('[data-receipt-approve]').forEach(b=>b.onclick=()=>reviewPaymentReceipt(b.dataset.receiptApprove,'approved'));
- body.querySelectorAll('[data-receipt-reject]').forEach(b=>b.onclick=()=>reviewPaymentReceipt(b.dataset.receiptReject,'rejected'));
+ // Clicks are handled by the delegated listener below.
 }
 async function reviewPaymentReceipt(id,decision){
- const receipt=paymentReceipts.find(x=>x.receipt_id===id);if(!receipt)return;
+ const receipt=paymentReceipts.find(x=>String(x.receipt_id??x.id??'')===String(id));
+ if(!receipt){message('paymentReceiptMsg','اطلاعات این رسید در فهرست فعلی پیدا نشد؛ فهرست رسیدها را به‌روزرسانی کنید.');return}
  const approved=decision==='approved';
  const promptText=approved
   ? 'آیا تصویر رسید را در روبیکا بررسی کرده‌اید و واریز واقعی به حساب را تأیید می‌کنید؟ با تأیید، سفارش #'+fa(receipt.order_number)+' پرداخت‌شده و تأییدشده می‌شود.'
@@ -331,6 +331,18 @@ async function reviewPaymentReceipt(id,decision){
   message('paymentReceiptMsg',(saved?'عملیات ثبت شد؛ ':'عملیات انجام نشد: ')+(error?.message||error));
  }finally{if(btn)btn.disabled=false}
 }
+$('paymentReceiptRows').addEventListener('click',e=>{
+ const button=e.target.closest('[data-receipt-approve],[data-receipt-reject]');
+ if(!button||button.disabled)return;
+ const approved=button.hasAttribute('data-receipt-approve');
+ const id=approved?button.getAttribute('data-receipt-approve'):button.getAttribute('data-receipt-reject');
+ if(!id){message('paymentReceiptMsg','شناسه رسید دریافت نشد؛ لطفاً فهرست را تازه‌سازی کنید.');return}
+ button.disabled=true;
+ message('paymentReceiptMsg','در حال آماده‌سازی عملیات رسید...',true);
+ reviewPaymentReceipt(id,approved?'approved':'rejected').catch(error=>{
+  message('paymentReceiptMsg','خطا در اجرای عملیات رسید: '+(error?.message||error));
+ }).finally(()=>{if(button.isConnected)button.disabled=false});
+});
 $('refreshPaymentReceipts').onclick=loadPaymentReceipts;
 $('refreshRestockRequests').onclick=loadRestockRequests;
 
