@@ -1,0 +1,52 @@
+/* RAM TECH — Royal storefront stage 2. Presentation-only; existing commerce flows remain untouched. */
+:root{--rt2-gold:#c9aa70;--rt2-gold-hi:#f0dfb7;--rt2-silver:#d6d9dd;--rt2-ink:#202126;--rt2-panel:#202329}
+:focus-visible{outline:2px solid var(--rt2-gold)!important;outline-offset:3px}
+.hero-box{isolation:isolate}
+.hero-box:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(125deg,transparent 0 34px,#e6d4aa12 35px 36px,transparent 37px 72px)}
+.hero-box:after{border:1px solid #e6d4aa30!important}
+.hero-copy{position:relative;z-index:2}
+.hero h1{line-height:1.65;text-wrap:balance}
+.hero .hero-cta .btn,.hero .hero-cta a{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+.section-head{position:relative}
+.section-head h2{display:inline-block;position:relative}
+.section-head h2:after{content:"";display:block;width:48px;height:2px;margin-top:7px;background:linear-gradient(90deg,var(--rt2-gold),transparent);border-radius:4px}
+#categoryGrid .cat,.categories .cat{position:relative;overflow:hidden;isolation:isolate}
+#categoryGrid .cat:after,.categories .cat:after{content:"";position:absolute;inset:auto -25% -55% 35%;height:90%;border-radius:50%;background:radial-gradient(ellipse,#d5bd8b22,transparent 70%);z-index:-1;pointer-events:none}
+#categoryGrid .cat:hover,.categories .cat:hover{border-color:#c9aa70!important;box-shadow:0 16px 34px #8c74401c!important}
+.cat-icon{border:1px solid #c9aa7033}
+#productGrid .product{overflow:hidden;position:relative}
+#productGrid .product:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--rt2-gold),var(--rt2-silver),transparent);opacity:.7;z-index:1}
+#productGrid .product-visual{position:relative}
+#productGrid .product-visual img{transition:transform .35s ease,filter .35s ease}
+#productGrid .product:hover .product-visual img{transform:scale(1.055);filter:drop-shadow(0 12px 14px #0003)}
+#productGrid .price{font-variant-numeric:tabular-nums}
+#productGrid .add{background:linear-gradient(115deg,#a8874e,#dfc58e)!important;color:#211b11!important;border:1px solid #f0dfb7!important;box-shadow:0 7px 17px #a8874e30!important}
+#productGrid .detail{border-color:#c9aa7070!important}
+.rt-trust-strip{border-color:#c9aa7044!important;box-shadow:0 12px 30px #201a1010}
+.rt-trust-icon{filter:drop-shadow(0 3px 5px #c9aa7040)}
+.rt-sale,.rt-bundles,.rt-motion-section,.rt-recent-section,.rt-special-offers{border-color:#c9aa7055!important;box-shadow:0 16px 36px #1c17100c!important}
+#checkoutForm,#checkoutReview{border-color:#c9aa7060!important}
+#checkoutToggle{background:linear-gradient(110deg,#a8874e,#e2cb98)!important;color:#211b11!important}
+#rtScrollProgress{position:fixed;top:0;right:0;height:3px;width:0;z-index:1000;background:linear-gradient(90deg,#c9aa70,#f0dfb7,#c9cdd2);box-shadow:0 0 10px #c9aa7080;pointer-events:none}
+#rtScrollTop{position:fixed;left:18px;bottom:82px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid #c9aa70;background:linear-gradient(145deg,#292b30,#111318);color:#f0dfb7;box-shadow:0 8px 22px #0003;display:grid;place-items:center;font-size:20px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+#rtScrollTop.is-visible{opacity:1;visibility:visible;transform:none}
+.rt-product-assurance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;padding:14px;border:1px solid #c9aa7055;border-radius:16px;background:linear-gradient(135deg,#fffdf8,#f5f0e5);color:#36332c}
+.rt-product-assurance article{display:flex;align-items:center;gap:9px;min-width:0}
+.rt-product-assurance b{display:block;font-size:12px}
+.rt-product-assurance small{display:block;color:#777064;font-size:10px}
+.rt-product-assurance i{font-style:normal;font-size:22px}
+#productCard,.specs-panel,.related-section,.complement-panel,.review-panel{border-color:#c9aa7055!important;box-shadow:0 16px 38px #19140b0c!important}
+#productCard .price{color:#98743b!important}
+#productCard button{border-radius:11px}
+.review-panel h2,.specs-panel h2,.related-heading h2{color:#8d6d37}
+#imageViewer{backdrop-filter:blur(8px)}
+footer{border-top:1px solid #c9aa7055}
+footer a:hover{color:#f0dfb7!important}
+@media(max-width:650px){
+ #rtScrollTop{left:12px;bottom:76px;width:39px;height:39px}
+ .rt-product-assurance{grid-template-columns:1fr;gap:9px;padding:12px}
+ .rt-product-assurance article{padding:3px 0}
+ .hero h1{font-size:clamp(23px,6vw,30px)}
+ #productGrid .product:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){#rtScrollTop,#productGrid .product-visual img{transition:none!important}}
