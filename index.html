@@ -3480,4 +3480,62 @@ function mount(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
 </script>
+
+
+<style id="ramtech-favorites-cart-recovery-style">
+/* Favorite shortcuts and locally saved-cart recovery; no checkout/API changes. */
+#rtFavoritesShortcut{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 12px;border:1px solid #c6a45e;border-radius:11px;background:linear-gradient(135deg,#fff,#edf0f3);color:#354256;font-weight:800}
+#rtFavoritesShortcut b{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:20px;background:#d9bd7a;color:#302713;font-size:11px}
+#rtCartRecovery{width:min(1160px,92%);margin:12px auto 0;padding:13px 15px;border:1px solid #c8a75f;border-radius:14px;background:linear-gradient(110deg,#17263b,#263d59);color:#f7f3e8;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 10px 24px #101b2d22}
+#rtCartRecovery[hidden]{display:none!important}
+#rtCartRecovery p{margin:2px 0 0;color:#d9e2ef;font-size:12px}
+#rtCartRecovery .rt-recovery-actions{display:flex;gap:8px;flex-wrap:wrap}
+#rtCartRecovery button{border:1px solid #d7b86f;border-radius:9px;padding:8px 12px;background:linear-gradient(135deg,#f0d99a,#c49b4d);color:#302713;font-weight:800}
+#rtCartRecovery button[data-dismiss]{background:#ffffff12;color:#f5f7fb;border-color:#ffffff35}
+#rtBottomNav [data-rt-fav],#rtBottomNav [data-rt-cart]{position:relative}
+#rtBottomNav .rt-count-bubble{position:absolute;top:2px;right:calc(50% - 23px);min-width:16px;height:16px;padding:0 4px;border-radius:12px;background:#d8b86f;color:#172033;font-size:9px;line-height:16px;font-weight:900}
+@media(max-width:600px){
+ #rtFavoritesShortcut{min-height:36px;padding:6px 9px;font-size:11px}
+ #rtCartRecovery{align-items:flex-start;flex-direction:column;margin-top:9px;padding:12px}
+ #rtCartRecovery .rt-recovery-actions{width:100%}
+ #rtCartRecovery button{flex:1}
+}
+</style>
+<script id="ramtech-favorites-cart-recovery">
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch(_){return fallback}};
+function mount(){
+ const actions=document.querySelector('.head-actions');
+ if(actions&&!$('rtFavoritesShortcut')){
+  const button=document.createElement('button');button.type='button';button.id='rtFavoritesShortcut';button.innerHTML='♡ علاقه‌مندی‌ها <b id="rtFavoritesCount">۰</b>';
+  button.addEventListener('click',()=>{document.querySelector('#filters .favorite-filter')?.click();$('products')?.scrollIntoView({behavior:'smooth',block:'start'});});
+  actions.insertBefore(button,actions.firstChild);
+ }
+ const header=$('rtCartRecovery')||document.createElement('section');
+ if(!header.id){header.id='rtCartRecovery';header.hidden=true;header.setAttribute('aria-label','بازیابی سبد خرید ذخیره‌شده');header.innerHTML='<div><strong>🛒 سبد خرید قبلی شما محفوظ مانده است</strong><p id="rtCartRecoveryText">می‌توانید خریدتان را از همان‌جا ادامه دهید.</p></div><div class="rt-recovery-actions"><button type="button" data-open>ادامه خرید</button><button type="button" data-dismiss>فعلاً بستن</button></div>';const h=document.querySelector('header');if(h)h.insertAdjacentElement('afterend',header);}
+ header.querySelector('[data-open]')?.addEventListener('click',()=>{$('cartBtn')?.click();});
+ header.querySelector('[data-dismiss]')?.addEventListener('click',()=>{header.hidden=true;try{sessionStorage.setItem('rtHideCartRecovery','1')}catch(_){}});
+ const update=()=>{
+  const fav=read('ramTechFavorites',[]),cart=read('mohammadiCart',{});
+  const favCount=Array.isArray(fav)?fav.length:0;
+  const itemCount=Object.values(cart||{}).reduce((n,q)=>n+(Number(q)>0?Number(q):0),0);
+  const favEl=$('rtFavoritesCount');if(favEl)favEl.textContent=new Intl.NumberFormat('fa-IR').format(favCount);
+  const favButton=$('rtFavoritesShortcut');if(favButton)favButton.setAttribute('aria-label','علاقه‌مندی‌ها، '+favCount+' کالا');
+  const favNav=document.querySelector('#rtBottomNav [data-rt-fav]'),cartNav=document.querySelector('#rtBottomNav [data-rt-cart]');
+  [[favNav,favCount],[cartNav,itemCount]].forEach(([el,count])=>{if(!el)return;let badge=el.querySelector('.rt-count-bubble');if(count>0){if(!badge){badge=document.createElement('span');badge.className='rt-count-bubble';el.appendChild(badge)}badge.textContent=new Intl.NumberFormat('fa-IR').format(count)}else badge?.remove();});
+  const valid=Object.entries(cart||{}).filter(([,q])=>Number(q)>0);
+  const wasDismissed=(()=>{try{return sessionStorage.getItem('rtHideCartRecovery')==='1'}catch(_){return false}})();
+  if(valid.length&&!wasDismissed){header.hidden=false;const text=$('rtCartRecoveryText');if(text)text.textContent=new Intl.NumberFormat('fa-IR').format(itemCount)+' عدد کالا در سبد ذخیره شده است؛ برای تکمیل سفارش ادامه دهید.';}else header.hidden=true;
+ };
+ document.addEventListener('click',e=>{if(e.target.closest('[data-favorite],[data-add],[data-inc],[data-dec],#clearCartBtn'))setTimeout(update,80);});
+ const grid=$('productGrid');if(grid)new MutationObserver(update).observe(grid,{childList:true,subtree:true});
+ const cartCount=$('cartCount');if(cartCount)new MutationObserver(update).observe(cartCount,{childList:true,characterData:true,subtree:true});
+ window.addEventListener('storage',e=>{if(e.key==='ramTechFavorites'||e.key==='mohammadiCart')update()});
+ update();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
+
 </body></html>
