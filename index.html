@@ -1802,11 +1802,11 @@ img{height:auto}
  <div class="hero-copy"><span class="eyebrow">فروشگاه اینترنتی لوازم جانبی</span><h1>موبایل و کامپیوتر</h1><strong class="hero-brand-name"><span class="brand-en">RAM TECH</span><span class="brand-fa">رام‌تک</span></strong><div class="hero-benefits"><span>🛡️ خرید مطمئن</span><span>🚚 ارسال سریع</span><span>🏷️ قیمت مناسب</span></div><div class="hero-cta"><a class="btn btn-primary" href="#products" style="text-decoration:none">مشاهده محصولات</a></div></div>
  <div class="hero-art">
   <div class="hero-products" aria-label="محصولات دیجیتال">
-   <img class="hero-laptop" src="assets/ram-tech-hero.svg" alt="لپ‌تاپ" fetchpriority="high" decoding="async">
-   <img class="hero-phone" src="assets/products/phone-holder.svg" alt="موبایل" decoding="async" loading="lazy">
-   <img class="hero-headphones" src="assets/products/earphones-wired.svg" alt="هدفون" decoding="async" loading="lazy">
-   <img class="hero-keyboard" src="assets/products/keyboard-usb.svg" alt="کیبورد" decoding="async" loading="lazy">
-   <img class="hero-mouse" src="assets/products/mouse-usb.svg" alt="ماوس" decoding="async" loading="lazy">
+   <img class="hero-laptop" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=650&q=72" alt="لپ‌تاپ" fetchpriority="high" decoding="async">
+   <img class="hero-phone" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=350&q=72" alt="موبایل" decoding="async" loading="lazy">
+   <img class="hero-headphones" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=350&q=72" alt="هدفون" decoding="async" loading="lazy">
+   <img class="hero-keyboard" src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=500&q=72" alt="کیبورد" decoding="async" loading="lazy">
+   <img class="hero-mouse" src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=300&q=72" alt="ماوس" decoding="async" loading="lazy">
    <img class="hero-earbuds" src="assets/products/earphones-wired.svg" alt="هندزفری" decoding="async" loading="lazy">
   </div>
  </div>
@@ -1988,14 +1988,14 @@ function renderSpecialOffers(){
 }
 function productImageFor(p){
  const n=(String(p?.name||"")+" "+String(p?.label||"")).toLocaleLowerCase("fa");
- if(/بازی|گیم|کنسول/.test(n))return "assets/products/speaker-bluetooth.svg";
- if(/هندز|هدفون|هدست|ایرپاد/.test(n))return "assets/products/earphones-wired.svg";
- if(/پاوربانک|پاور بانک/.test(n))return "assets/products/powerbank-10000.svg";
- if(/شارژ|آداپتور|کابل/.test(n))return "assets/products/charger-usb.svg";
- if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "assets/products/mouse-usb.svg";
- if(/لپ.?تاپ|کامپیوتر/.test(n))return "assets/products/keyboard-usb.svg";
- if(/موبایل|گوشی|قاب|گلس/.test(n))return "assets/products/phone-holder.svg";
- return "assets/products/flash-32gb.svg";
+ if(/بازی|گیم|کنسول/.test(n))return "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=420&q=65";
+ if(/هندز|هدفون|هدست|ایرپاد/.test(n))return "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=420&q=65";
+ if(/پاوربانک|پاور بانک/.test(n))return "https://images.unsplash.com/photo-1609592424857-4f6c6e6b9f5b?auto=format&fit=crop&w=420&q=65";
+ if(/شارژ|آداپتور|کابل/.test(n))return "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=420&q=65";
+ if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=420&q=65";
+ if(/لپ.?تاپ|کامپیوتر/.test(n))return "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=420&q=65";
+ if(/موبایل|گوشی|قاب|گلس/.test(n))return "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=420&q=65";
+ return "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=420&q=65";
 }
 function productEmojiFor(p){
  const n=(String(p?.name||"")+" "+String(p?.label||"")).toLocaleLowerCase("fa");
@@ -2012,14 +2012,14 @@ function productEmojiFor(p){
 function renderCategories(){
  const imageFor=name=>{
   const n=(name||"").toLocaleLowerCase("fa");
-  if(/بازی|گیم|کنسول/.test(n))return "assets/products/speaker-bluetooth.svg";
-  if(/هندز|هدفون|هدست/.test(n))return "assets/products/earphones-wired.svg";
-  if(/پاوربانک|پاور بانک/.test(n))return "assets/products/powerbank-10000.svg";
-  if(/شارژ|آداپتور|کابل/.test(n))return "assets/products/charger-usb.svg";
-  if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "assets/products/mouse-usb.svg";
-  if(/لپ.?تاپ|کامپیوتر/.test(n))return "assets/products/keyboard-usb.svg";
-  if(/موبایل|گوشی/.test(n))return "assets/products/phone-holder.svg";
-  return "assets/products/flash-32gb.svg";
+  if(/بازی|گیم|کنسول/.test(n))return "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=320&q=70";
+  if(/هندز|هدفون|هدست/.test(n))return "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=320&q=70";
+  if(/پاوربانک|پاور بانک/.test(n))return "https://images.unsplash.com/photo-1609592424857-4f6c6e6b9f5b?auto=format&fit=crop&w=320&q=70";
+  if(/شارژ|آداپتور|کابل/.test(n))return "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=320&q=70";
+  if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=320&q=70";
+  if(/لپ.?تاپ|کامپیوتر/.test(n))return "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=320&q=70";
+  if(/موبایل|گوشی/.test(n))return "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=320&q=70";
+  return "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=320&q=70";
  };
  const rank=name=>{const n=(name||"").toLocaleLowerCase("fa");if(/موبایل|گوشی/.test(n))return 0;if(/لپ.?تاپ|کامپیوتر/.test(n))return 1;if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return 2;if(/شارژ|آداپتور|کابل/.test(n))return 3;if(/پاوربانک|پاور بانک/.test(n))return 4;if(/هندز|هدفون|هدست/.test(n))return 5;if(/بازی|گیم|کنسول/.test(n))return 6;return 7;};
  const items=categories.slice(1).slice().sort((a,b)=>rank(a[1])-rank(b[1]));
