@@ -45,8 +45,8 @@ ready(()=>{
   tools.addEventListener('click',e=>{
    const b=e.target.closest('[data-rt4]');if(!b)return;
    if(b.dataset.rt4==='stock'&&stock){stock.checked=!stock.checked;stock.dispatchEvent(new Event('change',{bubbles:true}));b.setAttribute('aria-pressed',String(stock.checked));}
-   if(b.dataset.rt4==='cheap'&&sort){sort.value='price-asc';sort.dispatchEvent(new Event('change',{bubbles:true}));}
-   if(b.dataset.rt4==='expensive'&&sort){sort.value='price-desc';sort.dispatchEvent(new Event('change',{bubbles:true}));}
+   if(b.dataset.rt4==='cheap'&&sort){sort.value='price-asc';sort.dispatchEvent(new Event('change',{bubbles:true}));b.setAttribute('aria-pressed','true');}
+   if(b.dataset.rt4==='expensive'&&sort){sort.value='price-desc';sort.dispatchEvent(new Event('change',{bubbles:true}));b.setAttribute('aria-pressed','true');}
    if(b.dataset.rt4==='reset'){if(stock){stock.checked=false;stock.dispatchEvent(new Event('change',{bubbles:true}));}if(sort){sort.value='newest';sort.dispatchEvent(new Event('change',{bubbles:true}));}if(min)min.value='';if(max)max.value='';min?.dispatchEvent(new Event('change',{bubbles:true}));max?.dispatchEvent(new Event('change',{bubbles:true}));}
   });
  }
