@@ -918,9 +918,16 @@ $('login').onclick=async()=>{
   const {data,error}=await withTimeout(db.auth.signInWithPassword({email,password}),20000,'ورود به حساب');
   if(error)throw error;
   if(!data?.session)throw new Error('نشست ورود از سرور دریافت نشد.');
-  await enter(data.session);
+  // Confirm that Supabase has retained the new session before opening the panel.
+  const verified=await withTimeout(db.auth.getSession(),10000,'بررسی نشست مدیر');
+  if(verified.error)throw verified.error;
+  const activeSession=verified.data?.session;
+  if(!activeSession||activeSession.user?.id!==data.session.user?.id){
+   throw new Error('ورود انجام شد، اما نشست مدیر در مرورگر ذخیره نماند. لطفاً حافظه مرورگر و کوکی‌های سایت را مجاز کنید و دوباره تلاش کنید.');
+  }
+  await enter(activeSession);
   $('password').value='';
-  message('loginMsg','ورود مدیر با موفقیت انجام شد.',true);
+  message('formMsg','ورود مدیر با موفقیت انجام شد و نشست فعال تأیید شد.',true);
  }catch(e){
   message('loginMsg','ورود کامل نشد: '+(e?.message||e));
  }finally{
@@ -958,12 +965,30 @@ $('refreshReturns').onclick=loadReturns;$('refreshPurchases').onclick=async()=>{
 $('purchaseDate').value=new Date().toISOString().slice(0,10);$('supplierPaymentDate').value=new Date().toISOString().slice(0,10);addPurchaseRow();
 db.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_OUT'){
-  adminActiveUserId=null;
-  showLogin();
-  if(!adminLoginInProgress)message('loginMsg','نشست مدیر پایان یافته است؛ دوباره وارد شوید.');
+  // Supabase can emit a stale SIGNED_OUT while a password login is replacing
+  // an older/empty session. Never hide a panel during the active login flow.
+  if(adminLoginInProgress){
+   console.warn('RAMTECH_AUTH_SIGNED_OUT_IGNORED_DURING_LOGIN');
+   return;
+  }
+  // Defer the decision until the auth event has finished. Re-check the current
+  // session outside this callback (Supabase auth callbacks must not await auth APIs).
+  setTimeout(async()=>{
+   if(adminLoginInProgress)return;
+   try{
+    const current=await db.auth.getSession();
+    if(current.error)throw current.error;
+    if(current.data?.session?.user?.id===adminActiveUserId)return;
+   }catch(checkError){
+    console.warn('RAMTECH_AUTH_SESSION_RECHECK_FAILED',checkError);
+   }
+   adminActiveUserId=null;
+   showLogin();
+   message('loginMsg','نشست مدیر در مرورگر فعال نماند؛ لطفاً دوباره وارد شوید.',false);
+  },0);
  }
- // Ignore SIGNED_IN here: the login handler enters using the exact session returned
- // by signInWithPassword, avoiding duplicate entry/load races.
+ // Ignore SIGNED_IN here: the login handler enters using the verified session
+ // returned by getSession after signInWithPassword.
 });
 db.auth.getSession().then(({data:{session},error})=>{
  adminAuthBootstrapped=true;
