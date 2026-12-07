@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramtech-shell-v14';
+const CACHE_NAME = 'ramtech-shell-v15';
 const APP_SHELL = [
   './index.html',
   './product.html',
@@ -8,6 +8,8 @@ const APP_SHELL = [
   './assets/ram-tech-logo.svg',
   './assets/ram-tech-hero.svg',
   './assets/ram-tech-app-icon.svg',
+  './assets/ramtech-royal-luxury.css',
+  './assets/ramtech-purchase-advisor.js',
   './assets/products/cable-typec.svg',
   './assets/products/charger-usb.svg',
   './assets/products/earphones-wired.svg',
