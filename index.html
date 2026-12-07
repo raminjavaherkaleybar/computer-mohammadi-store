@@ -106,8 +106,24 @@
 <link rel="stylesheet" href="assets/ramtech-royal-stage2.css?v=2">
 <link rel="stylesheet" href="assets/ramtech-royal-stage3.css?v=1">
 <link rel="stylesheet" href="assets/ramtech-royal-stage4.css?v=1">
+
+<style id="ramtech-install-banner-css">
+#ramtech-install-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(12px,3vw,28px);background:linear-gradient(110deg,#101827,#263447);color:#fff;border-bottom:1px solid rgba(220,190,120,.55);font-family:inherit;position:relative;z-index:30}
+#ramtech-install-banner .rib-copy{display:flex;align-items:center;gap:10px;min-width:0}
+#ramtech-install-banner .rib-icon{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#fff1c8,#c99c46);color:#352710;font-size:21px}
+#ramtech-install-banner .rib-title{font-weight:900;font-size:14px;line-height:1.5}
+#ramtech-install-banner .rib-sub{font-size:11px;color:#e6dfcf;line-height:1.5}
+#ramtech-install-banner button{font:inherit;cursor:pointer}
+#ramtech-install-banner .rib-install{border:1px solid #f4d58c;border-radius:999px;padding:9px 16px;white-space:nowrap;background:linear-gradient(135deg,#fff0c4,#c89a42);color:#30230e;font-weight:900;box-shadow:0 3px 10px #0003}
+#ramtech-install-banner .rib-close{border:0;background:transparent;color:#fff9;font-size:20px;padding:4px}
+@media(max-width:520px){#ramtech-install-banner{gap:7px;padding:8px 9px}#ramtech-install-banner .rib-icon{width:32px;height:32px;flex-basis:32px;font-size:18px}#ramtech-install-banner .rib-title{font-size:12px}#ramtech-install-banner .rib-sub{font-size:10px}#ramtech-install-banner .rib-install{padding:8px 11px;font-size:12px}}
+</style>
 </head>
 <body>
+<div id="ramtech-install-banner" role="region" aria-label="نصب اپلیکیشن رام‌تک">
+ <div class="rib-copy"><span class="rib-icon" aria-hidden="true">📲</span><div><div class="rib-title">اپلیکیشن رام‌تک را نصب کنید</div><div class="rib-sub">دسترسی سریع‌تر؛ مثل یک برنامه روی گوشی شما</div></div></div>
+ <div style="display:flex;align-items:center;gap:5px"><button type="button" class="rib-install" id="ramtechInstallButton">نصب رام‌تک</button><button type="button" class="rib-close" id="ramtechInstallClose" aria-label="بستن">×</button></div>
+</div>
 <div class="topline"><div class="wrap utility-links">
  <a href="#contact">پشتیبانی آنلاین <b>🎧</b></a><span class="utility-sep">|</span><span>۷ روز هفته، ۲۴ ساعته <b>◷</b></span>
  <div class="utility-right"><span class="rt-manager-label">مدیریت: مهندس رامین محمدی گلوسنگ</span><button type="button" class="utility-action" id="utilityCartBtn">سبد خرید 🛒</button><a href="#contact">پیگیری سفارش 🚚</a><a href="tel:+989387893112">تماس: ۰۹۳۸۷۸۹۳۱۱۲ ☎</a></div>
@@ -1119,6 +1135,35 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}));
 }
 </script>
+<script id="ramtech-install-banner-script">
+(function(){
+ const bar=document.getElementById('ramtech-install-banner');
+ const btn=document.getElementById('ramtechInstallButton');
+ const close=document.getElementById('ramtechInstallClose');
+ if(!bar||!btn)return;
+ let installPrompt=null;
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(standalone()||localStorage.getItem('ramtech-install-dismissed')==='1'){bar.hidden=true;return;}
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;btn.textContent='نصب رام‌تک';});
+ window.addEventListener('appinstalled',()=>{bar.hidden=true;localStorage.setItem('ramtech-install-dismissed','1');});
+ btn.addEventListener('click',async()=>{
+   if(installPrompt){
+     installPrompt.prompt();
+     try{const choice=await installPrompt.userChoice;if(choice&&choice.outcome==='accepted'){bar.hidden=true;}}catch(_){}
+     installPrompt=null;
+     return;
+   }
+   const ua=navigator.userAgent||'';
+   if(/iPhone|iPad|iPod/i.test(ua)){
+     alert('برای نصب رام‌تک، دکمه اشتراک‌گذاری مرورگر را بزنید و گزینه «افزودن به صفحه اصلی» را انتخاب کنید.');
+   }else{
+     alert('برای نصب رام‌تک: از منوی سه‌نقطه مرورگر Chrome گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید. اگر این گزینه را نمی‌بینید، صفحه را با Chrome باز کنید.');
+   }
+ });
+ close.addEventListener('click',()=>{bar.hidden=true;localStorage.setItem('ramtech-install-dismissed','1');});
+})();
+</script>
+
 <style id="ramtech-final-responsive-overrides">
 
 /* RAM TECH — show complete product photos without cropping or hover zoom */
