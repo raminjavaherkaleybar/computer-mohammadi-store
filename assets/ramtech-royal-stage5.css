@@ -1,0 +1,46 @@
+/* RAM TECH Royal Storefront Polish — visual-only, mobile-first layer */
+:root{--rt5-gold:#c9a96b;--rt5-gold-light:#f1dfb7;--rt5-night:#0b1220;--rt5-silver:#dce2e9}
+#categories .cat{position:relative;overflow:hidden;isolation:isolate;min-height:132px;border:1px solid #c9a96b55;background:linear-gradient(145deg,#172235,#0d1625 68%,#26364b);color:#f7f2e7;box-shadow:0 12px 28px #0003,inset 0 1px #fff2}
+#categories .cat:before{content:"";position:absolute;inset:auto -25px -48px auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#d9bd7b30,transparent 70%);z-index:-1}
+#categories .cat-icon{background:linear-gradient(145deg,#f7edda,#b9c1cb);color:#202a38;border:1px solid #fff9;box-shadow:0 7px 17px #0003}
+#categories .cat strong{color:#fff;font-weight:900}
+#categories .cat:hover{border-color:#f1dfb7;box-shadow:0 17px 35px #0005,0 0 0 1px #c9a96b55;transform:translateY(-5px)}
+#productGrid .product,#rtCarouselTrack .product,#specialOfferGrid .product{border:1px solid #c9a96b55;background:linear-gradient(160deg,#172235,#0c1421);color:#eef3f8;box-shadow:0 12px 30px #0004,inset 0 1px #fff1;overflow:hidden}
+#productGrid .product h3,#rtCarouselTrack .product h3,#specialOfferGrid .product h3{color:#f5f0e5}
+#productGrid .product-cat,#rtCarouselTrack .product-cat{color:#b9c4d2}
+#productGrid .product-visual,#rtCarouselTrack .product-visual,#specialOfferGrid .product-visual{background:radial-gradient(circle at 50% 35%,#dce4ed,#aeb9c8 72%,#8795a7)}
+#productGrid .price,#rtCarouselTrack .price,#specialOfferGrid .price{color:#f1d89e;font-weight:900}
+#productGrid .tag,#rtCarouselTrack .tag,#specialOfferGrid .tag{background:linear-gradient(110deg,#f4e4bd,#c5a15b);color:#292319;font-weight:900;border:1px solid #fff8}
+#productGrid .add,#rtCarouselTrack .add,#specialOfferGrid .add{background:linear-gradient(110deg,#c19a50,#f0d99e);color:#211b10;font-weight:900}
+#productGrid .detail,#rtCarouselTrack .detail,#specialOfferGrid .detail{background:#ffffff0b;border-color:#c9a96b88;color:#f2e6c9}
+#rtTrustStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:12px auto 22px;width:min(1160px,92%)}
+#rtTrustStrip .rt-trust-item{min-width:0;padding:14px 12px;border:1px solid #c9a96b66;border-radius:15px;background:linear-gradient(145deg,#172235,#0b1422);color:#f6f1e7;box-shadow:0 9px 24px #0003}
+#rtTrustStrip .rt-trust-item strong{display:block;color:#f2dca8;font-size:12px}
+#rtTrustStrip .rt-trust-item small{display:block;color:#c0cad6;font-size:10px}
+#rtTrustStrip .rt-trust-icon{width:39px;height:39px;display:grid;place-items:center;float:right;margin-left:9px;border-radius:12px;background:linear-gradient(145deg,#f5e8ca,#b8c2ce);font-size:20px}
+#rtFeaturedStage{border:1px solid #c9a96b88;border-radius:23px;background:radial-gradient(circle at 80% 10%,#c9a96b22,transparent 35%),linear-gradient(125deg,#172235,#0b1422);box-shadow:0 18px 42px #0004}
+#rtFeaturedStage h3{color:#fff}
+#rtFeaturedStage p{color:#c3cedb}
+#rtFeaturedStage .rt-featured-price{color:#f2d99e}
+#rtFeaturedStage .rt-featured-detail,#rtFeaturedStage .rt-featured-add{border-radius:11px;font-weight:900}
+#recentlyViewed .rt-recent-heading,#specialOffers .rt-special-heading{color:#f5eddd}
+#recentlyViewed .rt-recent-heading p,#specialOffers .rt-special-heading p{color:#b9c5d3}
+#recentlyViewed .rt-recent-clear{border:1px solid #c9a96b;background:#172235;color:#f2dfb7;border-radius:10px;padding:8px 12px}
+#benefits .feature{border:1px solid #c9a96b66;background:linear-gradient(145deg,#172235,#0b1422);color:#f6f1e7;box-shadow:0 10px 26px #0003}
+#benefits .feature strong{color:#f2dca8}
+#benefits .feature small{color:#c0cad6}
+#faq details{border:1px solid #c9a96b66;border-radius:13px;background:#121e30;color:#f1f3f6;margin:8px 0;padding:11px 14px}
+#faq details summary{color:#f1dcae;font-weight:900;cursor:pointer}
+#faq details p{color:#c3cedb}
+footer{border-top:1px solid #c9a96b88;background:radial-gradient(circle at 85% 0,#c9a96b18,transparent 35%),linear-gradient(145deg,#101b2c,#070d17)}
+footer .footgrid h3{color:#f1dcae}
+footer .footgrid a{color:#d8c69e}
+footer .copyright{color:#aeb9c7;border-color:#c9a96b44}
+#rtBottomNav{border-top:1px solid #c9a96b88;background:rgba(8,15,26,.96);backdrop-filter:blur(16px);box-shadow:0 -8px 28px #0005}
+#rtBottomNav a,#rtBottomNav button{color:#e8dfcb}
+#rtBottomNav .rt-nav-icon{color:#f0d69b}
+#ramtech-install-banner{box-shadow:0 8px 24px #0003}
+button:focus-visible,a:focus-visible{outline:3px solid #f1dcae!important;outline-offset:3px}
+@media(max-width:760px){#rtTrustStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px auto 17px}#rtTrustStrip .rt-trust-item{padding:10px 8px}#rtTrustStrip .rt-trust-icon{width:33px;height:33px;font-size:17px;margin-left:7px}#rtTrustStrip .rt-trust-item strong{font-size:11px}#rtTrustStrip .rt-trust-item small{font-size:9px}}
+@media(max-width:420px){#rtTrustStrip{width:94%}#categories .cat{min-height:116px}}
+@media(prefers-reduced-motion:reduce){#categories .cat,#productGrid .product{transition:none!important}}
