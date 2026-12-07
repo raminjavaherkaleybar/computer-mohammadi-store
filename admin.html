@@ -302,21 +302,44 @@ async function loadPaymentReceipts(page=paymentReceiptPage){
  }).join(''):'<tr><td colspan="8">هنوز رسید پرداختی ثبت نشده است.</td></tr>';
  // Receipt buttons are handled by one document-level capture listener (also works after re-render).
 }
+let adminTokenRefreshPromise=null;
 async function getFreshAdminAccessToken(){
  const {data:currentData,error:sessionError}=await db.auth.getSession();
  if(sessionError)throw new Error('بررسی نشست مدیر ناموفق بود: '+sessionError.message);
- if(!currentData?.session?.refresh_token)throw new Error('نشست مدیر معتبر نیست؛ لطفاً از پنل خارج شوید و دوباره وارد شوید.');
- const {data:refreshData,error:refreshError}=await db.auth.refreshSession();
- if(refreshError||!refreshData?.session?.access_token){
-  throw new Error('تمدید امن نشست مدیر ناموفق بود؛ لطفاً یک‌بار خارج شوید و دوباره وارد پنل شوید. '+(refreshError?.message||''));
+ const current=currentData?.session;
+ if(!current?.access_token||!current?.refresh_token)throw new Error('نشست مدیر معتبر نیست؛ لطفاً از پنل خارج شوید و دوباره وارد شوید.');
+ if((current.user?.email||'').toLowerCase()!==ADMIN_EMAIL)throw new Error('حساب فعال، حساب مدیر فروشگاه نیست.');
+
+ // Reuse a still-valid access token. Refreshing on every receipt action caused
+ // unnecessary /auth/v1/token traffic and could trigger upstream rate limits.
+ const expiresAt=Number(current.expires_at||0);
+ if(expiresAt>Date.now()/1000+90){
+  const {data:userData,error:userError}=await db.auth.getUser(current.access_token);
+  if(!userError&&userData?.user?.id===current.user?.id&&(userData?.user?.email||'').toLowerCase()===ADMIN_EMAIL){
+   return current.access_token;
+  }
+  if(userError&&userError.status!==401&&userError.status!==403){
+   throw new Error('اعتبارسنجی نشست مدیر موقتاً ناموفق بود: '+userError.message);
+  }
  }
- const session=refreshData.session;
- if((session.user?.email||'').toLowerCase()!==ADMIN_EMAIL)throw new Error('حساب فعال، حساب مدیر فروشگاه نیست.');
- const {data:userData,error:userError}=await db.auth.getUser(session.access_token);
- if(userError||userData?.user?.id!==session.user?.id||(userData?.user?.email||'').toLowerCase()!==ADMIN_EMAIL){
-  throw new Error('اعتبار نشست مدیر از سرور تأیید نشد؛ لطفاً دوباره وارد پنل شوید. '+(userError?.message||''));
+
+ // Single-flight refresh: simultaneous receipt actions share one refresh request.
+ if(!adminTokenRefreshPromise){
+  adminTokenRefreshPromise=(async()=>{
+   const {data:refreshData,error:refreshError}=await db.auth.refreshSession();
+   if(refreshError||!refreshData?.session?.access_token){
+    throw new Error('تمدید امن نشست مدیر ناموفق بود؛ لطفاً یک‌بار خارج شوید و دوباره وارد پنل شوید. '+(refreshError?.message||''));
+   }
+   const session=refreshData.session;
+   if((session.user?.email||'').toLowerCase()!==ADMIN_EMAIL)throw new Error('حساب فعال، حساب مدیر فروشگاه نیست.');
+   const {data:userData,error:userError}=await db.auth.getUser(session.access_token);
+   if(userError||userData?.user?.id!==session.user?.id||(userData?.user?.email||'').toLowerCase()!==ADMIN_EMAIL){
+    throw new Error('اعتبار نشست مدیر از سرور تأیید نشد؛ لطفاً دوباره وارد پنل شوید. '+(userError?.message||''));
+   }
+   return session.access_token;
+  })().finally(()=>{adminTokenRefreshPromise=null});
  }
- return session.access_token;
+ return adminTokenRefreshPromise;
 }
 async function callAdminReceiptReviewRpc(payload){
  const accessToken=await getFreshAdminAccessToken();
