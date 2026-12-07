@@ -297,12 +297,15 @@ try{
 }catch(e){localStorage.removeItem("mohammadiCart");}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function loadProductViewCounts(){
+ const controller=new AbortController();
+ const timeoutId=setTimeout(()=>controller.abort(),3500);
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_product_view_counts",{method:"POST",headers:{...apiHeaders,"Content-Type":"application/json"},body:"{}"});
+  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_product_view_counts",{method:"POST",headers:{...apiHeaders,"Content-Type":"application/json"},body:"{}",signal:controller.signal,cache:"no-store"});
   if(!response.ok)throw new Error("view counts unavailable");
   const rows=await response.json(),counts=new Map((Array.isArray(rows)?rows:[]).map(x=>[String(x.product_id),Number(x.views)||0]));
   products.forEach(p=>p.view_count=counts.get(String(p.id))||0);
  }catch(error){console.warn("RAMTECH public view counts unavailable; newest-first tie-break will be used.",error);}
+ finally{clearTimeout(timeoutId);}
 }
 function renderSpecialOffers(){
  const section=$("specialOffers"),grid=$("specialOfferGrid");if(!section||!grid)return;
@@ -563,12 +566,16 @@ async function loadCatalog(options={}){
    const category=categoryById.get(String(p.category_id));
    return {id:p.id,name:p.name,slug:p.slug||null,cat:category?.slug||"all",label:category?.name||"سایر کالاها",emoji:"📦",price:Number(p.price),compare_at_price:p.compare_at_price==null?null:Number(p.compare_at_price),is_featured:!!p.is_featured,view_count:0,stock_quantity:Number(p.stock_quantity),image_url:p.image_url,description:p.description,sku:p.sku||null,warranty:p.warranty||null,technical_specs:p.technical_specs||{},created_at:p.created_at||null};
   });
-  await loadProductViewCounts();
+  // Show product cards immediately after the primary products request succeeds.
+  // Optional view counts, local storage and showcase widgets must never block the catalog.
+  renderProducts();
+  try{renderCategories();renderFilters();}catch(uiError){console.warn("RAMTECH category filters unavailable; product cards remain visible.",uiError);}
+  loadProductViewCounts().then(()=>{try{renderProducts();}catch(renderError){console.warn("RAMTECH view-count refresh skipped.",renderError);}});
   for(const id of Object.keys(cart)){const p=products.find(x=>String(x.id)===id);if(!p||p.stock_quantity<1)delete cart[id];else cart[id]=Math.min(Number(cart[id])||0,Number(p.stock_quantity));}
-  localStorage.setItem("mohammadiCart",JSON.stringify(cart));
-  renderCategories();renderFilters();renderProducts();renderSpecialOffers();renderCart();renderCompareBar();
-  renderAnimatedShowcase();
-  renderRecentlyViewed();
+  try{localStorage.setItem("mohammadiCart",JSON.stringify(cart));}catch(storageError){console.warn("RAMTECH cart persistence unavailable; catalog remains visible.",storageError);}
+  try{renderSpecialOffers();renderCart();renderCompareBar();}catch(optionalUiError){console.warn("RAMTECH optional storefront widget unavailable.",optionalUiError);}
+  try{renderAnimatedShowcase();}catch(showcaseError){console.warn("RAMTECH showcase unavailable.",showcaseError);}
+  try{renderRecentlyViewed();}catch(recentError){console.warn("RAMTECH recently viewed unavailable.",recentError);}
   const requestedProduct=new URLSearchParams(location.search).get("product");if(requestedProduct){location.replace("product.html?id="+encodeURIComponent(requestedProduct));return;}else resetHomeSEO();
   if(new URLSearchParams(location.search).get("openCart")==="1")openCart();
  }catch(error){
