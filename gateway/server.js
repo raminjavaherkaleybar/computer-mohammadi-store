@@ -1,0 +1,143 @@
+import { createServer } from "node:http";
+
+const SUPABASE_ORIGIN = "https://fgfeiilkzoajguabzuex.supabase.co";
+const PUBLISHABLE_KEY = "sb_publishable_pJ4jaKNQJA35B1kYmrtxWw_zPSuMMRB";
+const ALLOWED_ORIGINS = new Set([
+  "https://ramtak.ir",
+  "https://www.ramtak.ir",
+  "https://raminjavaherkaleybar.github.io"
+]);
+const ALLOWED_PREFIXES = ["/auth/v1/", "/rest/v1/", "/storage/v1/", "/functions/v1/"];
+const ALLOWED_METHODS = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"]);
+const REQUEST_HEADERS = [
+  "accept", "apikey", "authorization", "cache-control", "content-type",
+  "content-profile", "accept-profile", "prefer", "range", "if-none-match",
+  "if-modified-since", "x-client-info", "x-upsert", "x-supabase-api-version"
+];
+const RESPONSE_HEADERS = [
+  "accept-ranges", "cache-control", "content-disposition", "content-range",
+  "content-type", "etag", "last-modified", "preference-applied"
+];
+const rate = new Map();
+const WINDOW_MS = 60_000;
+const MAX_REQUESTS = 120;
+const MAX_BODY_BYTES = 12 * 1024 * 1024;
+
+function send(res, status, payload, cors = {}) {
+  const headers = {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff",
+    ...cors
+  };
+  res.writeHead(status, headers);
+  res.end(JSON.stringify(payload));
+}
+
+function corsHeaders(origin) {
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS",
+    "access-control-allow-headers": REQUEST_HEADERS.join(", "),
+    "access-control-max-age": "86400",
+    "access-control-expose-headers": "content-range,content-disposition,etag,preference-applied",
+    "vary": "Origin"
+  };
+}
+
+function allowedPath(pathname) {
+  return ALLOWED_PREFIXES.some(prefix => pathname.startsWith(prefix));
+}
+
+function rateLimit(ip) {
+  const now = Date.now();
+  let item = rate.get(ip);
+  if (!item || now - item.start >= WINDOW_MS) item = { start: now, count: 0 };
+  item.count += 1;
+  rate.set(ip, item);
+  if (rate.size > 2000) {
+    for (const [key, value] of rate) if (now - value.start >= WINDOW_MS) rate.delete(key);
+  }
+  return item.count <= MAX_REQUESTS;
+}
+
+async function readBody(req) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > MAX_BODY_BYTES) throw Object.assign(new Error("Request body too large"), { status: 413 });
+    chunks.push(chunk);
+  }
+  return size ? Buffer.concat(chunks) : undefined;
+}
+
+const server = createServer(async (req, res) => {
+  const requestUrl = new URL(req.url || "/", "http://localhost");
+  if (requestUrl.pathname === "/health" && req.method === "GET") {
+    return send(res, 200, { ok: true, service: "ramtech-supabase-gateway" });
+  }
+
+  const origin = req.headers.origin || "";
+  if (!ALLOWED_ORIGINS.has(origin)) {
+    return send(res, 403, { error: "Origin is not allowed" });
+  }
+  const cors = corsHeaders(origin);
+
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, cors);
+    return res.end();
+  }
+  if (!ALLOWED_METHODS.has(req.method)) {
+    return send(res, 405, { error: "Method not allowed" }, cors);
+  }
+  if (!allowedPath(requestUrl.pathname)) {
+    return send(res, 404, { error: "Endpoint not found" }, cors);
+  }
+  if (req.headers.apikey !== PUBLISHABLE_KEY) {
+    return send(res, 401, { error: "A valid public API key is required" }, cors);
+  }
+
+  const forwarded = String(req.headers["x-forwarded-for"] || "");
+  const ip = forwarded.split(",")[0].trim() || req.socket.remoteAddress || "unknown";
+  if (!rateLimit(ip)) return send(res, 429, { error: "Too many requests; retry shortly" }, cors);
+
+  try {
+    const body = ["GET", "HEAD"].includes(req.method) ? undefined : await readBody(req);
+    const target = new URL(requestUrl.pathname + requestUrl.search, SUPABASE_ORIGIN);
+    const headers = new Headers();
+    for (const name of REQUEST_HEADERS) {
+      const value = req.headers[name];
+      if (value) headers.set(name, Array.isArray(value) ? value.join(", ") : value);
+    }
+
+    const upstream = await fetch(target, {
+      method: req.method,
+      headers,
+      body,
+      redirect: "manual",
+      signal: AbortSignal.timeout(45_000)
+    });
+
+    const responseHeaders = { ...cors, "cache-control": "no-store", "x-content-type-options": "nosniff" };
+    for (const name of RESPONSE_HEADERS) {
+      const value = upstream.headers.get(name);
+      if (value) responseHeaders[name] = value;
+    }
+    const responseBody = ["HEAD", "204", "304"].includes(req.method) || upstream.status === 204 || upstream.status === 304
+      ? undefined
+      : Buffer.from(await upstream.arrayBuffer());
+    res.writeHead(upstream.status, responseHeaders);
+    res.end(responseBody);
+    console.info("gateway", req.method, requestUrl.pathname, upstream.status);
+  } catch (error) {
+    console.error("gateway_error", req.method, requestUrl.pathname, error?.message || String(error));
+    send(res, error.status || 502, {
+      error: error.status === 413 ? "Request body is too large" : "Upstream connection failed",
+      message: error.status === 413 ? undefined : "Please retry in a moment."
+    }, cors);
+  }
+});
+
+const port = Number(process.env.PORT || 10000);
+server.listen(port, "0.0.0.0", () => console.info("RAM TECH API gateway listening on", port));
