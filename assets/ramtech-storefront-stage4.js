@@ -52,14 +52,14 @@ ready(()=>{
  }
  // 4. Favorites shortcut: reveal the existing favorites-only filter without creating another wishlist.
  const fav=$('favoriteFilter');
- if(fav&&!$('rt4FavoritesJump')){
+ if(grid&&!$('rt4FavoritesJump')){
   const b=document.createElement('button');b.id='rt4FavoritesJump';b.type='button';b.className='rt4-quick-view';b.style.maxWidth='220px';b.style.margin='8px 0';b.textContent='♡ مشاهده علاقه‌مندی‌ها';
-  b.addEventListener('click',()=>{fav.click();$('products')?.scrollIntoView({behavior:'smooth',block:'start'});});
+  b.addEventListener('click',()=>{document.getElementById('favoriteFilter')?.click();$('products')?.scrollIntoView({behavior:'smooth',block:'start'});});
   const tools=$('rt4CatalogTools');(tools||grid?.parentElement)?.insertBefore(b,tools?tools.nextSibling:grid);
  }
  // 5. Loyalty area: clearer semantic landmarks and live result announcements.
  const loyalty=$('loyaltyLookup'),loyaltyResult=$('loyaltyResult');
- if(loyalty){loyalty.setAttribute('aria-label','باشگاه مشتریان رام‌تک');loyalty.setAttribute('aria-describedby','rt4LoyaltyNote');}
+ if(loyalty){loyalty.setAttribute('aria-label','باشگاه مشتریان رام‌تک');}
  if(loyaltyResult){loyaltyResult.setAttribute('aria-live','polite');loyaltyResult.setAttribute('aria-atomic','true');}
  // 6. Keyboard shortcuts: slash focuses search; Escape closes only open presentation dialogs.
  document.addEventListener('keydown',e=>{
