@@ -146,9 +146,15 @@ if(!window.supabase||typeof window.supabase.createClient!=="function"){document.
 const SUPABASE_URL='https://fgfeiilkzoajguabzuex.supabase.co';
 const SUPABASE_KEY='sb_publishable_pJ4jaKNQJA35B1kYmrtxWw_zPSuMMRB';
 const ADMIN_EMAIL='raminmkaleybar1363@gmail.com';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+ auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
 const $=id=>document.getElementById(id), fa=n=>new Intl.NumberFormat('fa-IR').format(n||0);
 let categories=[],products=[],orders=[];
+let adminLoginInProgress=false;
+let adminActiveUserId=null;
+let adminEnterPromise=null;
+let adminAuthBootstrapped=false;
 function message(id,text,ok=false){$(id).textContent=text;$(id).className='msg '+(ok?'good':'bad')}
 function slug(){return 'item-'+Date.now().toString(36)}
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -158,30 +164,63 @@ function withTimeout(promise,ms,label){
 async function enter(session){
  const user=session?.user;
  if(!user){showLogin();return}
- if((user.email||'').toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();showLogin();message('loginMsg','این حساب اجازه مدیریت فروشگاه را ندارد.');return}
- $('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('logout').classList.remove('hidden');$('who').textContent='مدیر: '+user.email;
- message('formMsg','ورود موفق بود؛ اطلاعات پنل در حال بارگذاری است...',true);
- try{await withTimeout(loadAll(),20000,'بارگذاری اطلاعات پنل');message('formMsg','اطلاعات پنل با موفقیت بارگذاری شد.',true)}
- catch(e){message('formMsg','ورود انجام شد اما بارگذاری پنل کامل نشد: '+(e?.message||e)+' برای تلاش دوباره دکمه «بروزرسانی اطلاعات» را بزنید.')}
- message('webhookStatus','در حال بررسی و ثبت اتصال امن ربات روبیکا...',true);
- try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/rubika-store-bridge',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'register_secure_webhook'})});
-  const result=await response.json().catch(()=>({}));
-  if(response.ok&&result.success){
-   sessionStorage.setItem('ramtechSecureWebhookRegistered','1');
-   message('webhookStatus','اتصال امن ربات روبیکا با موفقیت ثبت شد.',true);
-  }else{
-   const detail=result.message||result.error||('HTTP '+response.status);
-   message('webhookStatus','ثبت اتصال روبیکا ناموفق بود: '+detail);
-   console.warn('RAMTECH_SECURE_WEBHOOK_SETUP_FAILED',detail);
-  }
- }catch(webhookError){
-  const detail=webhookError?.message||String(webhookError);
-  message('webhookStatus','خطا در ارتباط برای ثبت روبیکا: '+detail);
-  console.warn('RAMTECH_SECURE_WEBHOOK_SETUP_FAILED',webhookError);
+ if((user.email||'').toLowerCase()!==ADMIN_EMAIL){
+  adminActiveUserId=null;
+  await db.auth.signOut();
+  showLogin();
+  message('loginMsg','این حساب اجازه مدیریت فروشگاه را ندارد.');
+  return;
  }
+ // Prevent the login click and the initial session check from opening/loading the
+ // same admin session twice when they resolve at nearly the same time.
+ if(adminEnterPromise&&adminActiveUserId===user.id)return adminEnterPromise;
+ if(adminActiveUserId===user.id&&!$('appPanel').classList.contains('hidden'))return;
+ adminActiveUserId=user.id;
+ adminEnterPromise=(async()=>{
+  $('loginPanel').classList.add('hidden');
+  $('appPanel').classList.remove('hidden');
+  $('logout').classList.remove('hidden');
+  $('who').textContent='مدیر: '+user.email;
+  message('formMsg','ورود موفق بود؛ اطلاعات پنل در حال بارگذاری است...',true);
+  try{
+   await withTimeout(loadAll(),30000,'بارگذاری اطلاعات پنل');
+   message('formMsg','اطلاعات پنل با موفقیت بارگذاری شد.',true);
+  }catch(e){
+   message('formMsg','ورود شما برقرار است، اما بارگذاری بخشی از اطلاعات کامل نشد: '+(e?.message||e)+'؛ برای تلاش دوباره «به‌روزرسانی اطلاعات» را بزنید.');
+  }
+  // Webhook registration is setup work; do not repeat it on every session refresh.
+  if(session?.access_token&&sessionStorage.getItem('ramtechSecureWebhookRegistered')!=='1'){
+   message('webhookStatus','در حال بررسی و ثبت اتصال امن ربات روبیکا...',true);
+   try{
+    const response=await fetch(SUPABASE_URL+'/functions/v1/rubika-store-bridge',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},
+     body:JSON.stringify({action:'register_secure_webhook'})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(response.ok&&result.success){
+     sessionStorage.setItem('ramtechSecureWebhookRegistered','1');
+     message('webhookStatus','اتصال امن ربات روبیکا با موفقیت ثبت شد.',true);
+    }else{
+     const detail=result.message||result.error||('HTTP '+response.status);
+     message('webhookStatus','ثبت اتصال روبیکا ناموفق بود: '+detail);
+     console.warn('RAMTECH_SECURE_WEBHOOK_SETUP_FAILED',detail);
+    }
+   }catch(webhookError){
+    const detail=webhookError?.message||String(webhookError);
+    message('webhookStatus','خطا در ارتباط برای ثبت روبیکا: '+detail);
+    console.warn('RAMTECH_SECURE_WEBHOOK_SETUP_FAILED',webhookError);
+   }
+  }
+ })();
+ try{return await adminEnterPromise}finally{adminEnterPromise=null}
 }
-function showLogin(){$('loginPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');$('logout').classList.add('hidden')}
+function showLogin(){
+ adminActiveUserId=null;
+ $('loginPanel').classList.remove('hidden');
+ $('appPanel').classList.add('hidden');
+ $('logout').classList.add('hidden');
+}
 async function loadCategories(){
  const {data,error}=await db.from('categories').select('id,name,slug,description,sort_order,is_active').order('sort_order');
  if(error)throw error;categories=data||[];
@@ -867,8 +906,34 @@ async function loadAll(){await loadCategories();await loadProducts();await loadO
 function clearForm(){$('productForm').reset();$('productId').value='';$('stock').value='0';$('purchasePrice').value='';$('compareAtPrice').value='';$('formTitle').textContent='ثبت کالای جدید';$('save').textContent='ذخیره کالا'}
 function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$('productId').value=p.id;$('name').value=p.name;$('category').value=p.category_id||'';$('price').value=p.price;$('compareAtPrice').value=p.compare_at_price??'';$('purchasePrice').value=p.purchase_price??'';$('stock').value=p.stock_quantity;$('sku').value=p.sku||'';$('image').value=p.image_url||'';$('description').value=p.description||'';$('warranty').value=p.warranty||'';$('galleryUrls').value=Array.isArray(p.gallery_urls)?p.gallery_urls.join('\n'):'';$('technicalSpecs').value=Object.entries(p.technical_specs||{}).map(([k,v])=>k+': '+v).join('\n');$('active').checked=p.is_active;$('featured').checked=!!p.is_featured;$('formTitle').textContent='ویرایش کالا';$('save').textContent='ذخیره تغییرات';window.scrollTo({top:0,behavior:'smooth'})}
 async function deleteProduct(id){const p=products.find(x=>x.id===id);if(!p||!confirm('کالای «'+p.name+'» از فروشگاه غیرفعال شود؟ اطلاعات و سوابق سفارش آن حفظ می‌شود.'))return;const {error}=await db.from('products').update({is_active:false,is_featured:false,updated_at:new Date().toISOString()}).eq('id',id);if(error){message('formMsg','غیرفعال‌سازی انجام نشد: '+error.message);return}await loadProducts();message('formMsg','کالا بدون حذف سوابق، غیرفعال شد.',true)}
-$('login').onclick=async()=>{const email=$('email').value.trim().toLowerCase(),password=$('password').value;if(email!==ADMIN_EMAIL){message('loginMsg','ایمیل مدیر صحیح نیست.');return}if(!password){message('loginMsg','رمز عبور را وارد کنید.');return}$('login').disabled=true;message('loginMsg','در حال بررسی حساب و اتصال به سرور...',true);try{const {data,error}=await withTimeout(db.auth.signInWithPassword({email,password}),15000,'ورود به حساب');if(error)throw error;if(!data?.session)throw new Error('نشست ورود از سرور دریافت نشد.');await enter(data.session)}catch(e){message('loginMsg','ورود کامل نشد: '+(e?.message||e));}finally{$('login').disabled=false}};
-$('logout').onclick=async()=>{await db.auth.signOut();showLogin();message('loginMsg','از حساب خارج شدید.',true)};
+$('login').onclick=async()=>{
+ if(adminLoginInProgress)return;
+ const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+ if(email!==ADMIN_EMAIL){message('loginMsg','ایمیل مدیر صحیح نیست.');return}
+ if(!password){message('loginMsg','رمز عبور را وارد کنید.');return}
+ adminLoginInProgress=true;
+ $('login').disabled=true;
+ message('loginMsg','در حال بررسی حساب و اتصال به سرور...',true);
+ try{
+  const {data,error}=await withTimeout(db.auth.signInWithPassword({email,password}),20000,'ورود به حساب');
+  if(error)throw error;
+  if(!data?.session)throw new Error('نشست ورود از سرور دریافت نشد.');
+  await enter(data.session);
+  $('password').value='';
+  message('loginMsg','ورود مدیر با موفقیت انجام شد.',true);
+ }catch(e){
+  message('loginMsg','ورود کامل نشد: '+(e?.message||e));
+ }finally{
+  adminLoginInProgress=false;
+  $('login').disabled=false;
+ }
+};
+$('logout').onclick=async()=>{
+ $('logout').disabled=true;
+ try{await db.auth.signOut();showLogin();message('loginMsg','از حساب خارج شدید.',true)}
+ catch(e){message('formMsg','خروج از حساب کامل نشد: '+(e?.message||e))}
+ finally{$('logout').disabled=false}
+};
 $('productForm').onsubmit=async e=>{e.preventDefault();const id=$('productId').value;const name=$('name').value.trim();const price=Number($('price').value),stock=Number($('stock').value),compareAtRaw=$('compareAtPrice').value.trim(),compareAt=compareAtRaw===''?null:Number(compareAtRaw);if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0||(compareAt!==null&&(!Number.isFinite(compareAt)||compareAt<=price))){message('formMsg','نام، قیمت و موجودی را درست وارد کنید.');return}const file=$('imageFile').files?.[0];const galleryFiles=[...($('galleryFiles').files||[])];if([...(file?[file]:[]),...galleryFiles].some(f=>f.size>5*1024*1024||!f.type.startsWith('image/'))){message('formMsg','همه فایل‌ها باید عکس و حداکثر ۵ مگابایت باشند.');return}$('save').disabled=true;let imageUrl=$('image').value.trim()||null;if(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path='products/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;const uploaded=await db.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});if(uploaded.error){$('save').disabled=false;message('formMsg','بارگذاری عکس اصلی انجام نشد: '+uploaded.error.message);return}imageUrl=db.storage.from('product-images').getPublicUrl(path).data.publicUrl}const galleryUrls=$('galleryUrls').value.split(/\r?\n/).map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x)).slice(0,12);for(const photo of galleryFiles){const ext=(photo.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path='products/gallery-'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;const uploaded=await db.storage.from('product-images').upload(path,photo,{upsert:false,contentType:photo.type,cacheControl:'3600'});if(uploaded.error){$('save').disabled=false;message('formMsg','یکی از تصاویر تکمیلی بارگذاری نشد: '+uploaded.error.message);return}galleryUrls.push(db.storage.from('product-images').getPublicUrl(path).data.publicUrl)}$('save').disabled=false;const oldProduct=id?products.find(p=>p.id===id):null;const oldStock=Number(oldProduct?.stock_quantity||0);const row={name,compare_at_price:compareAt,slug:id?(oldProduct?.slug||slug()):slug(),category_id:$('category').value||null,price,purchase_price:Number($('purchasePrice').value)||null,sku:$('sku').value.trim()||null,image_url:imageUrl,description:$('description').value.trim()||null,warranty:$('warranty').value.trim()||null,gallery_urls:galleryUrls.slice(0,12),technical_specs:Object.fromEntries($('technicalSpecs').value.split(/\r?\n/).map(line=>line.split(':')).filter(parts=>parts.length>=2&&parts[0].trim()&&parts.slice(1).join(':').trim()).map(parts=>[parts[0].trim(),parts.slice(1).join(':').trim()]).slice(0,40)),is_active:$('active').checked,is_featured:$('featured').checked};$('save').disabled=true;let result;if(id){result=await db.from('products').update(row).eq('id',id)}else{result=await db.from('products').insert({...row,stock_quantity:0}).select('id').single()}$('save').disabled=false;if(result.error){message('formMsg','ذخیره انجام نشد: '+result.error.message);return}const productId=id||result.data.id;const delta=stock-oldStock;if(delta!==0){const adjusted=await db.rpc('adjust_store_stock',{p_product_id:productId,p_quantity_change:delta,p_reason:id?'correction':'purchase',p_note:id?'اصلاح موجودی از فرم ویرایش کالا':'موجودی اولیه هنگام ثبت کالا'});if(adjusted.error){clearForm();await loadProducts();message('formMsg','مشخصات کالا ذخیره شد، اما تغییر موجودی ثبت نشد: '+adjusted.error.message);return}}clearForm();await loadProducts();await loadInventory();message('formMsg','اطلاعات کالا و گردش موجودی با موفقیت ذخیره شد.',true)};
 $('reset').onclick=clearForm;$('refresh').onclick=()=>loadAll().then(()=>message('formMsg','اطلاعات پنل به‌روزرسانی شد.',true)).catch(e=>message('formMsg','به‌روزرسانی کامل نشد: '+(e?.message||e)));$('complementForm').onsubmit=async e=>{e.preventDefault();const a=$('complementMain').value,b=$('complementChoice').value;if(!a||!b||a===b){message('complementAdminMsg','دو محصول متفاوت انتخاب کنید.');return}const {error}=await db.from('product_complements').upsert({product_id:a,complement_product_id:b},{onConflict:'product_id,complement_product_id'});if(error){message('complementAdminMsg','ثبت پیشنهاد انجام نشد: '+error.message);return}message('complementAdminMsg','پیشنهاد مکمل ثبت شد.',true);await loadAdminComplements()};
 $('complementAdminRows').addEventListener('click',async e=>{const b=e.target.closest('[data-remove-complement]');if(!b)return;const {error}=await db.from('product_complements').delete().eq('product_id',b.dataset.removeComplement).eq('complement_product_id',b.dataset.removeComplementTo);if(error){message('complementAdminMsg','حذف ارتباط ناموفق بود: '+error.message);return}await loadAdminComplements()});
@@ -891,7 +956,27 @@ $('stockProduct').onchange=updateStockCurrent;
 $('refreshReturns').onclick=loadReturns;$('refreshPurchases').onclick=async()=>{await loadSuppliers();await loadPurchases();await loadSupplierAccounts();await loadFinancialDashboard()};
 
 $('purchaseDate').value=new Date().toISOString().slice(0,10);$('supplierPaymentDate').value=new Date().toISOString().slice(0,10);addPurchaseRow();
-db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')showLogin()});
-db.auth.getSession().then(({data:{session}})=>{if(session)return enter(session)}).catch(e=>{showLogin();message('loginMsg','بررسی نشست ورود ناموفق بود: '+(e?.message||e))});
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'){
+  adminActiveUserId=null;
+  showLogin();
+  if(!adminLoginInProgress)message('loginMsg','نشست مدیر پایان یافته است؛ دوباره وارد شوید.');
+ }
+ // Ignore SIGNED_IN here: the login handler enters using the exact session returned
+ // by signInWithPassword, avoiding duplicate entry/load races.
+});
+db.auth.getSession().then(({data:{session},error})=>{
+ adminAuthBootstrapped=true;
+ if(error)throw error;
+ if(session)return enter(session);
+ if(!adminLoginInProgress&&!adminActiveUserId)showLogin();
+}).catch(e=>{
+ adminAuthBootstrapped=true;
+ // A delayed initial-session lookup must never hide a successful login.
+ if(!adminLoginInProgress&&!adminActiveUserId){
+  showLogin();
+  message('loginMsg','بررسی نشست ورود ناموفق بود: '+(e?.message||e)+'؛ رمز را دوباره وارد کنید.');
+ }
+});
 </script>
 </body></html>
