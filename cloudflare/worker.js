@@ -1,3 +1,4 @@
+// RAM TECH API proxy deployment refresh: keep storefront and API release in sync.
 const SUPABASE_ORIGIN = "https://fgfeiilkzoajguabzuex.supabase.co";
 const PUBLISHABLE_KEY = "sb_publishable_pJ4jaKNQJA35B1kYmrtxWw_zPSuMMRB";
 const ALLOWED_ORIGINS = new Set([
