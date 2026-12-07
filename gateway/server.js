@@ -78,6 +78,58 @@ const server = createServer(async (req, res) => {
     return send(res, 200, { ok: true, service: "ramtech-supabase-gateway" });
   }
 
+  // Serve the pinned Supabase browser SDK through this gateway.
+  // Browsers no longer need direct access to public CDN hosts.
+  if (requestUrl.pathname === "/vendor/supabase-js-2.86.0.js") {
+    const origin = req.headers.origin || "";
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      return send(res, 403, { error: "Origin is not allowed" });
+    }
+    if (!["GET", "HEAD"].includes(req.method)) {
+      return send(res, 405, { error: "Method not allowed" });
+    }
+    const forwarded = String(req.headers["x-forwarded-for"] || "");
+    const ip = forwarded.split(",")[0].trim() || req.socket.remoteAddress || "unknown";
+    if (!rateLimit(ip)) return send(res, 429, { error: "Too many requests; retry shortly" });
+    try {
+      const mirrors = [
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.86.0/dist/umd/supabase.js",
+        "https://unpkg.com/@supabase/supabase-js@2.86.0/dist/umd/supabase.js"
+      ];
+      let upstream;
+      let lastError;
+      for (const mirror of mirrors) {
+        try {
+          upstream = await fetch(mirror, {
+            method: req.method,
+            headers: { "user-agent": "RAM-TECH-Gateway/1.0", "accept": "application/javascript,*/*;q=0.8" },
+            signal: AbortSignal.timeout(30_000)
+          });
+          if (upstream.ok) break;
+          lastError = new Error("SDK mirror returned HTTP " + upstream.status);
+          upstream = undefined;
+        } catch (error) {
+          lastError = error;
+          upstream = undefined;
+        }
+      }
+      if (!upstream) throw lastError || new Error("SDK mirrors unavailable");
+      const headers = {
+        "content-type": upstream.headers.get("content-type") || "application/javascript; charset=utf-8",
+        "cache-control": "public, max-age=86400, stale-while-revalidate=604800",
+        "x-content-type-options": "nosniff"
+      };
+      const body = req.method === "HEAD" ? undefined : Buffer.from(await upstream.arrayBuffer());
+      res.writeHead(200, headers);
+      res.end(body);
+      console.info("gateway_sdk", req.method, "served", body?.length || 0);
+      return;
+    } catch (error) {
+      console.error("gateway_sdk_error", error?.message || String(error));
+      return send(res, 502, { error: "Admin browser library is temporarily unavailable" });
+    }
+  }
+
   const origin = req.headers.origin || "";
   if (!ALLOWED_ORIGINS.has(origin)) {
     return send(res, 403, { error: "Origin is not allowed" });
