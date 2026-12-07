@@ -1781,6 +1781,51 @@ html.ramtech-force-mobile .hero-earbuds{left:22%!important;bottom:0!important;wi
 .hero-laptop{content-visibility:auto}
 img{height:auto}
 </style>
+
+<style id="ramtech-six-upgrades">
+:root{--rt-gold:#c6a15b;--rt-gold-light:#f2dfad;--rt-silver:#e8edf3;--rt-night:#111827}
+body{padding-bottom:0}
+.hero-box{border:1px solid rgba(198,161,91,.42)!important;box-shadow:0 20px 50px rgba(17,24,39,.12),inset 0 1px rgba(255,255,255,.55)!important}
+.hero-brand-name{background:linear-gradient(110deg,#f8f8f8,#c5ccd5 42%,#fff 58%,#b58a43);color:#4b3b20!important;border:1px solid #c6a15b!important;box-shadow:0 8px 25px #0b14221c!important}
+.rt-hero-promo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;min-height:36px;color:#705522;font-size:12px;font-weight:800}
+.rt-hero-promo span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #d9c18c;border-radius:30px;background:linear-gradient(120deg,#fff,#f8f1df);box-shadow:0 5px 15px #101b2d0b}
+.rt-hero-promo [data-promo-slide]{transition:opacity .25s}
+#categoryGrid .cat{position:relative;overflow:hidden;border-color:#e1d5b9;background:linear-gradient(145deg,#fff,#f6f7f9)}
+#categoryGrid .cat-art{display:block;height:105px;margin:-7px -3px 10px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#e9edf2,#fff)}
+#categoryGrid .cat-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+#categoryGrid .cat:hover .cat-art img{transform:scale(1.06)}
+#categoryGrid .cat strong{display:block;color:#273247}
+.product{border-color:#e4e0d6;background:linear-gradient(155deg,#fff,#fbfbfa)}
+.product-visual{background:radial-gradient(circle at 50% 35%,#fff 0,#edf0f4 70%,#e5e9ef 100%)!important}
+.product-visual>img:not(.image-fallback){width:100%;height:100%;object-fit:contain;padding:12px}
+.rt-stock-badge{position:absolute;left:9px;top:9px;z-index:2;border-radius:30px;padding:4px 9px;background:#edf7ef;color:#267344;border:1px solid #cbe8d2;font-size:10px;font-weight:800}
+.rt-stock-badge.is-out{background:#fff0ef;color:#a33d36;border-color:#f1d0cc}
+.product .price{color:#8b672b;font-size:15px}
+.product .add{background:linear-gradient(115deg,#d8bb78,#b88a3d)!important;color:#241b0b!important;box-shadow:0 5px 12px #b88a3d24}
+.product .detail,.product .compare-toggle{border:1px solid #d9dee6;background:#f7f8fa;color:#344258}
+#specialOffers:not([hidden]),#rtGrowthOffers .rt-sale{border-color:#c6a15b}
+#specialOffers .rt-special-heading{color:#273247}
+#specialOffers .product{border-color:#ddc994}
+.rt-trust-strip{width:min(1160px,92%);margin:2px auto 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rt-trust-item{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e6dfd0;border-radius:14px;background:linear-gradient(135deg,#fff,#f7f8fa);box-shadow:0 7px 18px #17203309}
+.rt-trust-item .rt-trust-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#fff5d9,#e9edf2);font-size:19px}
+.rt-trust-item strong{display:block;font-size:12px;color:#273247}
+.rt-trust-item small{display:block;font-size:10px;color:#778195;line-height:1.6}
+.rt-bottom-nav{display:none}
+@media(max-width:640px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .rt-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 auto 10px}
+ .rt-trust-item{padding:9px;gap:7px;border-radius:12px}
+ .rt-trust-item .rt-trust-icon{width:32px;height:32px;flex-basis:32px;font-size:16px}
+ .rt-trust-item strong{font-size:10px}.rt-trust-item small{font-size:9px}
+ .rt-hero-promo{font-size:10px;margin-top:12px}
+ .rt-bottom-nav{position:fixed;z-index:45;bottom:0;right:0;left:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(17,24,39,.97);border-top:1px solid #c6a15b88;box-shadow:0 -8px 28px #07101e22;backdrop-filter:blur(14px)}
+ .rt-bottom-nav a,.rt-bottom-nav button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;background:transparent;color:#e8edf3;text-decoration:none;font:inherit;font-size:9px;padding:3px 1px}
+ .rt-bottom-nav .rt-nav-icon{font-size:18px;line-height:1.3;color:#e4c47d}
+ .rt-bottom-nav a:active,.rt-bottom-nav button:active{color:#f2dfad}
+}
+@media(prefers-reduced-motion:reduce){.rt-hero-promo [data-promo-slide],#categoryGrid .cat-art img{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="topline"><div class="wrap utility-links">
@@ -3339,4 +3384,49 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<script id="ramtech-six-upgrades-script">
+(()=>{'use strict';
+function mount(){
+ const hero=document.querySelector('.hero-copy');
+ if(hero&&!document.getElementById('rtHeroPromo')){
+  const p=document.createElement('div');p.id='rtHeroPromo';p.className='rt-hero-promo';p.setAttribute('aria-live','polite');
+  p.innerHTML='<span data-promo-slide>🚚 ارسال با پست و تیپاکس</span><span>☎️ پشتیبانی و هماهنگی سفارش</span>';
+  const cta=hero.querySelector('.hero-cta');(cta||hero).insertAdjacentElement('afterend',p);
+ }
+ const cats=document.getElementById('categories');
+ if(cats&&!document.getElementById('rtTrustStrip')){
+  const strip=document.createElement('section');strip.id='rtTrustStrip';strip.className='rt-trust-strip';strip.setAttribute('aria-label','مزایای خرید از رام‌تک');
+  strip.innerHTML='<div class="rt-trust-item"><span class="rt-trust-icon">🛡️</span><div><strong>هماهنگی پیش از پرداخت</strong><small>تأیید سفارش پیش از واریز وجه</small></div></div><div class="rt-trust-item"><span class="rt-trust-icon">🚚</span><div><strong>ارسال قابل انتخاب</strong><small>پست یا تیپاکس با هماهنگی</small></div></div><div class="rt-trust-item"><span class="rt-trust-icon">💬</span><div><strong>پشتیبانی روبیکا</strong><small>ارتباط مستقیم با فروشگاه</small></div></div><div class="rt-trust-item"><span class="rt-trust-icon">📦</span><div><strong>پیگیری سفارش</strong><small>دسترسی به صفحه رهگیری</small></div></div>';
+  cats.insertAdjacentElement('beforebegin',strip);
+ }
+ if(!document.getElementById('rtBottomNav')){
+  const nav=document.createElement('nav');nav.id='rtBottomNav';nav.className='rt-bottom-nav';nav.setAttribute('aria-label','دسترسی سریع موبایل');
+  nav.innerHTML='<a href="#home"><span class="rt-nav-icon">⌂</span><span>خانه</span></a><a href="#categories"><span class="rt-nav-icon">▦</span><span>دسته‌ها</span></a><button type="button" data-rt-search><span class="rt-nav-icon">⌕</span><span>جستجو</span></button><button type="button" data-rt-fav><span class="rt-nav-icon">♡</span><span>علاقه‌مندی</span></button><button type="button" data-rt-cart><span class="rt-nav-icon">🛒</span><span>سبد خرید</span></button>';
+  document.body.appendChild(nav);
+  nav.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.hasAttribute('data-rt-search')){document.getElementById('search')?.focus();document.getElementById('search')?.scrollIntoView({behavior:'smooth',block:'center'});}
+   if(b.hasAttribute('data-rt-fav')){document.querySelector('#filters .favorite-filter')?.click();document.getElementById('products')?.scrollIntoView({behavior:'smooth'});}
+   if(b.hasAttribute('data-rt-cart'))document.getElementById('cartBtn')?.click();
+  });
+ }
+ function decorateProducts(){
+  document.querySelectorAll('#productGrid .product').forEach(card=>{
+   const visual=card.querySelector('.product-visual');if(!visual||visual.querySelector('.rt-stock-badge'))return;
+   const stockText=card.querySelector('.product-body .product-cat:nth-of-type(2)')?.textContent||'';
+   const isOut=/موجودی:\s*۰(?:\D|$)/.test(stockText)||/موجودی:\s*0(?:\D|$)/.test(stockText);
+   const badge=document.createElement('span');badge.className='rt-stock-badge'+(isOut?' is-out':'');badge.textContent=isOut?'ناموجود':'موجود';
+   visual.appendChild(badge);
+  });
+ }
+ const grid=document.getElementById('productGrid');
+ if(grid){new MutationObserver(decorateProducts).observe(grid,{childList:true,subtree:true});decorateProducts();}
+ const promos=['🚚 ارسال با پست و تیپاکس','🛡️ هماهنگی سفارش پیش از پرداخت','💬 پشتیبانی مستقیم در روبیکا'];
+ const promo=document.querySelector('#rtHeroPromo [data-promo-slide]');let ix=0;
+ if(promo&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.setInterval(()=>{ix=(ix+1)%promos.length;promo.style.opacity='0';window.setTimeout(()=>{promo.textContent=promos[ix];promo.style.opacity='1'},220)},4200);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
 </body></html>
