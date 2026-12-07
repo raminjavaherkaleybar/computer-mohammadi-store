@@ -106,32 +106,6 @@
 <link rel="stylesheet" href="assets/ramtech-royal-stage2.css?v=2">
 <link rel="stylesheet" href="assets/ramtech-royal-stage3.css?v=1">
 <link rel="stylesheet" href="assets/ramtech-royal-stage4.css?v=1">
-<style id="rt-real-photo-hero">
-.hero-box{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)!important;align-items:center!important}
-.rt-hero-gallery{display:block!important;position:relative!important;min-height:clamp(230px,27vw,350px)!important;height:clamp(230px,27vw,350px)!important;overflow:hidden!important;border-radius:22px!important;background:linear-gradient(145deg,#f7f8fa,#e7ebf0)!important;border:1px solid #d5dbe3!important;box-shadow:0 16px 38px #1d29391c!important}
-.rt-hero-slides{position:absolute;inset:0}
-.rt-hero-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateX(24px) scale(.985);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.7,.2,1),visibility .75s;text-decoration:none!important}
-.rt-hero-slide.is-active{opacity:1;visibility:visible;transform:translateX(0) scale(1);z-index:1}
-.rt-hero-slide img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;padding:18px 22px 34px!important;filter:drop-shadow(0 12px 12px #172b4624)!important;animation:rtHeroFloat 5s ease-in-out infinite alternate}
-.rt-hero-caption{position:absolute;right:14px;bottom:12px;z-index:2;padding:7px 13px;border-radius:30px;background:#ffffffed;color:#263241;font-size:12px;font-weight:800;box-shadow:0 4px 16px #172b4620}
-.rt-hero-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1px solid #d3dae2;border-radius:50%;background:#ffffffdf;color:#263241;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 4px 12px #172b4620}
-.rt-hero-prev{right:10px}.rt-hero-next{left:10px}
-.rt-hero-dots{position:absolute;z-index:4;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:center}
-.rt-hero-dots button{width:7px;height:7px;border:0;border-radius:20px;padding:0;background:#8793a2;cursor:pointer;transition:width .25s,background .25s}
-.rt-hero-dots button.is-active{width:22px;background:#b58a43}
-@keyframes rtHeroFloat{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
-@media(max-width:700px){.hero-box{grid-template-columns:minmax(0,1fr)!important}.rt-hero-gallery{width:100%!important;height:clamp(190px,56vw,250px)!important;min-height:190px!important;border-radius:16px!important}.rt-hero-slide img{padding:10px 12px 29px!important}.rt-hero-caption{font-size:10px;right:9px;bottom:9px}.rt-hero-dots{bottom:13px}.rt-hero-arrow{width:30px;height:30px}}
-@media(prefers-reduced-motion:reduce){.rt-hero-slide,.rt-hero-slide img,.rt-hero-dots button{transition:none!important;animation:none!important}}
-
-/* Mobile/legacy theme stacking override: keep real photos above the gallery background */
-.rt-hero-gallery{isolation:isolate!important;position:relative!important;z-index:1!important}
-.rt-hero-gallery .rt-hero-slides{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;overflow:hidden!important}
-.rt-hero-gallery .rt-hero-slide{position:absolute!important;inset:0!important;z-index:3!important;display:flex!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;opacity:0!important;visibility:hidden!important}
-.rt-hero-gallery .rt-hero-slide.is-active{z-index:5!important;opacity:1!important;visibility:visible!important}
-.rt-hero-gallery .rt-hero-slide img{position:relative!important;z-index:6!important;display:block!important;visibility:visible!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;opacity:1!important;margin:auto!important}
-.rt-hero-gallery .rt-hero-caption{z-index:8!important}
-.rt-hero-gallery .rt-hero-arrow,.rt-hero-gallery .rt-hero-dots{z-index:9!important}
-</style>
 </head>
 <body>
 <div class="topline"><div class="wrap utility-links">
@@ -151,32 +125,14 @@
 <main>
 <section class="hero wrap" id="home"><div class="hero-box">
  <div class="hero-copy"><span class="eyebrow">فروشگاه اینترنتی لوازم جانبی</span><h1>موبایل و کامپیوتر</h1><strong class="hero-brand-name"><span class="brand-en">RAM TECH</span><span class="brand-fa">رام‌تک</span></strong><div class="hero-benefits"><span>🛡️ خرید مطمئن</span><span>🚚 ارسال سریع</span><span>🏷️ قیمت مناسب</span></div><div class="hero-cta"><a class="btn btn-primary" href="#products" style="text-decoration:none">مشاهده محصولات</a><a class="btn btn-ghost" href="https://rubika.ir/RamTechShopBot" target="_blank" rel="noopener noreferrer" style="text-decoration:none">مشاوره در روبیکا</a></div></div>
- <div class="hero-art rt-hero-gallery" aria-label="گالری تصاویر واقعی محصولات کامپیوتری">
-  <div class="rt-hero-slides">
-   <a class="rt-hero-slide is-active" href="#products" aria-label="مشاهده کیس‌های گیمینگ">
-    <img src="https://www.technolife.com/image/color_image_TLP-131267_573de871-60b0-11f0-aba2-33c4e03c9e17.png" alt="کیس کامپیوتر گیمینگ با نورپردازی RGB" fetchpriority="high" decoding="async">
-    <span class="rt-hero-caption">سیستم و کیس‌های گیمینگ</span>
-   </a>
-   <a class="rt-hero-slide" href="#products" aria-label="مشاهده لپ‌تاپ‌ها">
-    <img src="https://www.technolife.com/image/gallery-3-TLP-274322_943247c7-95ed-41ff-a2da-633c0777ea49.png" alt="لپ‌تاپ گیمینگ ایسوس TUF" loading="lazy" decoding="async">
-    <span class="rt-hero-caption">لپ‌تاپ و تجهیزات حرفه‌ای</span>
-   </a>
-   <a class="rt-hero-slide" href="#products" aria-label="مشاهده کیبوردها">
-    <img src="https://sedastore.com/images/keyboard/ELEVEN/GK102/1_1000x1000.jpg" alt="کیبورد گیمینگ RGB الون" loading="lazy" decoding="async">
-    <span class="rt-hero-caption">کیبورد و لوازم جانبی</span>
-   </a>
-   <a class="rt-hero-slide" href="#products" aria-label="مشاهده مانیتورها">
-    <img src="https://www.technolife.com/image/gallery-1-TLP-123798_7020e88f-bf09-41ee-9a07-48222823136c.png" alt="مانیتور جی پلاس ۲۷ اینچ" loading="lazy" decoding="async">
-    <span class="rt-hero-caption">مانیتور و تجهیزات نمایش</span>
-   </a>
-  </div>
-  <button class="rt-hero-arrow rt-hero-prev" type="button" aria-label="تصویر قبلی">‹</button>
-  <button class="rt-hero-arrow rt-hero-next" type="button" aria-label="تصویر بعدی">›</button>
-  <div class="rt-hero-dots" role="tablist" aria-label="انتخاب تصویر">
-   <button type="button" class="is-active" aria-label="تصویر ۱" aria-current="true"></button>
-   <button type="button" aria-label="تصویر ۲"></button>
-   <button type="button" aria-label="تصویر ۳"></button>
-   <button type="button" aria-label="تصویر ۴"></button>
+ <div class="hero-art">
+  <div class="hero-products" aria-label="محصولات دیجیتال">
+   <img crossorigin="anonymous" class="hero-laptop" src="assets/products/keyboard-usb.svg" alt="لپ‌تاپ" fetchpriority="high" decoding="async">
+   <img crossorigin="anonymous" class="hero-phone" src="assets/products/phone-holder.svg" alt="موبایل" decoding="async" loading="lazy">
+   <img crossorigin="anonymous" class="hero-headphones" src="assets/products/earphones-wired.svg" alt="هدفون" decoding="async" loading="lazy">
+   <img crossorigin="anonymous" class="hero-keyboard" src="assets/products/keyboard-usb.svg" alt="کیبورد" decoding="async" loading="lazy">
+   <img crossorigin="anonymous" class="hero-mouse" src="assets/products/mouse-usb.svg" alt="ماوس" decoding="async" loading="lazy">
+   <img crossorigin="anonymous" class="hero-earbuds" src="assets/products/earphones-wired.svg" alt="هندزفری" decoding="async" loading="lazy">
   </div>
  </div>
 </div></section>
@@ -1892,7 +1848,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="assets/ramtech-storefront-experience.js?v=2" defer></script>
 <script src="assets/ramtech-storefront-stage3.js?v=2" defer></script>
 <script src="assets/ramtech-storefront-stage4.js?v=1" defer></script>
-<script id="rt-real-photo-hero-script">
-(()=>{const init=()=>{const root=document.querySelector('.rt-hero-gallery');if(!root||root.dataset.ready)return;root.dataset.ready='1';const slides=[...root.querySelectorAll('.rt-hero-slide')],dots=[...root.querySelectorAll('.rt-hero-dots button')];if(slides.length!==4)return;let index=0,timer=null;const show=n=>{index=(n+slides.length)%slides.length;slides.forEach((el,i)=>{el.classList.toggle('is-active',i===index);el.setAttribute('aria-hidden',i===index?'false':'true')});dots.forEach((el,i)=>{el.classList.toggle('is-active',i===index);if(i===index)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')})};const stop=()=>{if(timer)clearInterval(timer);timer=null};const start=()=>{stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(index+1),4600)};root.querySelector('.rt-hero-prev')?.addEventListener('click',()=>{show(index-1);start()});root.querySelector('.rt-hero-next')?.addEventListener('click',()=>{show(index+1);start()});dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start()}));root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);root.addEventListener('focusin',stop);root.addEventListener('focusout',start);show(0);start()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
-</script>
 </body></html>
