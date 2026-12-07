@@ -1142,14 +1142,12 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  const close=document.getElementById('ramtechInstallClose');
  if(!bar||!btn)return;
  let installPrompt=null;
- const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
- if(standalone()||localStorage.getItem('ramtech-install-dismissed')==='1'){bar.hidden=true;return;}
+ // Keep the banner visible even after installation; only the customer may close it.
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;btn.textContent='نصب رام‌تک';});
- window.addEventListener('appinstalled',()=>{bar.hidden=true;localStorage.setItem('ramtech-install-dismissed','1');});
  btn.addEventListener('click',async()=>{
    if(installPrompt){
      installPrompt.prompt();
-     try{const choice=await installPrompt.userChoice;if(choice&&choice.outcome==='accepted'){bar.hidden=true;}}catch(_){}
+     try{await installPrompt.userChoice;}catch(_){}
      installPrompt=null;
      return;
    }
@@ -1160,7 +1158,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
      alert('برای نصب رام‌تک: از منوی سه‌نقطه مرورگر Chrome گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید. اگر این گزینه را نمی‌بینید، صفحه را با Chrome باز کنید.');
    }
  });
- close.addEventListener('click',()=>{bar.hidden=true;localStorage.setItem('ramtech-install-dismissed','1');});
+ if(close) close.addEventListener('click',()=>{bar.hidden=true;});
 })();
 </script>
 
