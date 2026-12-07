@@ -332,15 +332,7 @@ function productImageFor(p){
 }
 function storeImageUrl(value,p){
  const raw=String(value||"").trim();if(!raw)return productImageFor(p);
- try{
-  const u=new URL(raw,location.href);
-  if(u.hostname==="fgfeiilkzoajguabzuex.supabase.co"){
-   if(!u.pathname.startsWith("/storage/v1/"))return productImageFor(p);
-   return "https://api.ramtak.ir"+u.pathname+u.search;
-  }
-  if(u.origin===location.origin)return u.href;
-  return productImageFor(p);
- }catch(_){return productImageFor(p);}
+ try{const u=new URL(raw,location.href);if(u.origin===location.origin)return u.href;return productImageFor(p);}catch(_){return productImageFor(p);}
 }
 function productEmojiFor(p){
  const n=(String(p?.name||"")+" "+String(p?.label||"")).toLocaleLowerCase("fa");
