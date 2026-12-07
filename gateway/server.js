@@ -141,11 +141,17 @@ const server = createServer(async (req, res) => {
   }
 
   const origin = req.headers.origin || "";
-  if (!ALLOWED_ORIGINS.has(origin)) {
+  // Browsers commonly omit Origin on same-origin image navigations. Permit
+  // only tokenized, read-only signed receipt downloads in that case.
+  const signedReceiptRead =
+    req.method === "GET" &&
+    requestUrl.pathname.startsWith("/storage/v1/object/sign/payment-receipts/") &&
+    Boolean(requestUrl.searchParams.get("token"));
+  if (!ALLOWED_ORIGINS.has(origin) && !(origin === "" && signedReceiptRead)) {
     console.warn("gateway_origin_denied", req.method, requestUrl.pathname, JSON.stringify(origin));
     return send(res, 403, { error: "Origin is not allowed" });
   }
-  const cors = corsHeaders(origin);
+  const cors = origin ? corsHeaders(origin) : {};
 
   if (req.method === "OPTIONS") {
     res.writeHead(204, cors);
@@ -157,7 +163,7 @@ const server = createServer(async (req, res) => {
   if (!allowedPath(requestUrl.pathname)) {
     return send(res, 404, { error: "Endpoint not found" }, cors);
   }
-  if (req.headers.apikey !== PUBLISHABLE_KEY) {
+  if (!signedReceiptRead && req.headers.apikey !== PUBLISHABLE_KEY) {
     return send(res, 401, { error: "A valid public API key is required" }, cors);
   }
 
