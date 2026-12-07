@@ -28,7 +28,7 @@ ready(()=>{
  const loyalty=$('loyaltyLookup');if(loyalty){loyalty.setAttribute('aria-label','باشگاه مشتریان رام‌تک و استعلام امتیاز');const result=$('loyaltyResult');if(result){result.setAttribute('role','status');result.setAttribute('aria-live','polite');}}
  // 10) Installable mobile experience: show install only after browser confirms support.
  let installEvent=null;const installButton=document.createElement('button');installButton.type='button';installButton.id='rt3InstallApp';installButton.hidden=true;installButton.innerHTML='<span aria-hidden="true">⬇</span><span>نصب اپ رام‌تک</span>';
- const actions=document.querySelector('.head-actions');if(actions)actions.appendChild(installButton);
+ const actions=document.querySelector('.head-actions')||document.querySelector('header .wrap');if(actions){actions.appendChild(installButton);installButton.setAttribute('aria-label','نصب اپلیکیشن رام‌تک');}
  const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  if(isStandalone())installButton.hidden=true;
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;if(!isStandalone())installButton.hidden=false;});
