@@ -2327,7 +2327,7 @@ async function loadCatalog(options={}){
   // Products load independently from categories so a category request cannot hide the whole catalog.
   const [cr,pr]=await Promise.all([
    db.from("categories").select("id,name,slug").eq("is_active",true).order("sort_order").abortSignal(controller.signal),
-   db.from("products").select("id,name,slug,price,compare_at_price,is_featured,stock_quantity,image_url,description,category_id,created_at").eq("is_active",true).order("created_at",{ascending:false}).abortSignal(controller.signal)
+   db.from("products").select("id,name,slug,price,compare_at_price,is_featured,stock_quantity,image_url,description,category_id,created_at,sku,warranty,technical_specs").eq("is_active",true).order("created_at",{ascending:false}).abortSignal(controller.signal)
   ]);
   if(pr.error)throw pr.error;
   const categoryRows=cr.error?[]:(cr.data||[]);
@@ -2336,7 +2336,7 @@ async function loadCatalog(options={}){
   categories=[["all","همه کالاها","🛒"],...categoryRows.map(c=>[c.slug,c.name,"📦"])];
   products=(pr.data||[]).map(p=>{
    const category=categoryById.get(String(p.category_id));
-   return {id:p.id,name:p.name,slug:p.slug||null,cat:category?.slug||"all",label:category?.name||"سایر کالاها",emoji:"📦",price:Number(p.price),compare_at_price:p.compare_at_price==null?null:Number(p.compare_at_price),is_featured:!!p.is_featured,view_count:0,stock_quantity:Number(p.stock_quantity),image_url:p.image_url,description:p.description,created_at:p.created_at||null};
+   return {id:p.id,name:p.name,slug:p.slug||null,cat:category?.slug||"all",label:category?.name||"سایر کالاها",emoji:"📦",price:Number(p.price),compare_at_price:p.compare_at_price==null?null:Number(p.compare_at_price),is_featured:!!p.is_featured,view_count:0,stock_quantity:Number(p.stock_quantity),image_url:p.image_url,description:p.description,sku:p.sku||null,warranty:p.warranty||null,technical_specs:p.technical_specs||{},created_at:p.created_at||null};
   });
   await loadProductViewCounts();
   for(const id of Object.keys(cart)){const p=products.find(x=>String(x.id)===id);if(!p||p.stock_quantity<1)delete cart[id];else cart[id]=Math.min(Number(cart[id])||0,Number(p.stock_quantity));}
