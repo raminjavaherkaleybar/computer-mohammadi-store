@@ -122,6 +122,15 @@
 @keyframes rtHeroFloat{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
 @media(max-width:700px){.hero-box{grid-template-columns:minmax(0,1fr)!important}.rt-hero-gallery{width:100%!important;height:clamp(190px,56vw,250px)!important;min-height:190px!important;border-radius:16px!important}.rt-hero-slide img{padding:10px 12px 29px!important}.rt-hero-caption{font-size:10px;right:9px;bottom:9px}.rt-hero-dots{bottom:13px}.rt-hero-arrow{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.rt-hero-slide,.rt-hero-slide img,.rt-hero-dots button{transition:none!important;animation:none!important}}
+
+/* Mobile/legacy theme stacking override: keep real photos above the gallery background */
+.rt-hero-gallery{isolation:isolate!important;position:relative!important;z-index:1!important}
+.rt-hero-gallery .rt-hero-slides{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;overflow:hidden!important}
+.rt-hero-gallery .rt-hero-slide{position:absolute!important;inset:0!important;z-index:3!important;display:flex!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;opacity:0!important;visibility:hidden!important}
+.rt-hero-gallery .rt-hero-slide.is-active{z-index:5!important;opacity:1!important;visibility:visible!important}
+.rt-hero-gallery .rt-hero-slide img{position:relative!important;z-index:6!important;display:block!important;visibility:visible!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;opacity:1!important;margin:auto!important}
+.rt-hero-gallery .rt-hero-caption{z-index:8!important}
+.rt-hero-gallery .rt-hero-arrow,.rt-hero-gallery .rt-hero-dots{z-index:9!important}
 </style>
 </head>
 <body>
