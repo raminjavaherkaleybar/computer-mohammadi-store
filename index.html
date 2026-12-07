@@ -3429,4 +3429,55 @@ function mount(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
 </script>
+
+<style id="ramtech-checkout-mobile-polish">
+/* Isolated checkout improvements: no order API, pricing rules, or product data changes. */
+#checkoutForm{scroll-margin-bottom:90px}
+#checkoutForm>label{display:block;font-weight:700;color:inherit;margin-top:8px}
+#checkoutForm input:not([type=checkbox]),#checkoutForm select,#checkoutForm textarea{min-height:46px;max-width:100%;font:inherit;line-height:1.6}
+#checkoutForm textarea{min-height:84px;resize:vertical}
+#rtShippingClarity{display:block;margin:7px 0 12px;padding:11px 13px;border:1px solid rgba(212,175,55,.38);border-radius:11px;background:rgba(212,175,55,.075);font-size:12px;line-height:1.8}
+#rtShippingClarity strong{display:block;margin-bottom:3px;color:#d9b66d}
+#checkoutMessage{overflow-wrap:anywhere;line-height:1.9}
+@media(max-width:600px){
+ #checkoutForm{padding-bottom:18px}
+ #checkoutForm h3{font-size:17px}
+ #checkoutForm>label{font-size:13px}
+ #checkoutForm input:not([type=checkbox]),#checkoutForm select,#checkoutForm textarea{width:100%;min-height:48px;padding:11px!important;border-radius:11px!important}
+ #submitOrder{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));z-index:5;min-height:50px;box-shadow:0 7px 22px rgba(0,0,0,.24)}
+ #rtShippingClarity{font-size:12px}
+}
+</style>
+<script id="ramtech-checkout-mobile-polish-script">
+(()=>{'use strict';
+function mount(){
+ const method=document.getElementById('shippingMethod');
+ if(method&&!document.getElementById('rtShippingClarity')){
+  const hint=document.createElement('div');
+  hint.id='rtShippingClarity';hint.setAttribute('role','status');hint.setAttribute('aria-live','polite');
+  method.insertAdjacentElement('afterend',hint);
+  const update=()=>{
+   if(method.value==='post'){
+    hint.innerHTML='<strong>هزینه ارسال با پست</strong>تعرفه پایه فعلی ۱۷۰٬۰۰۰ تومان است. مبلغ نهایی ممکن است پس از بررسی نشانی و شرایط مرسوله توسط فروشگاه اصلاح شود.';
+   }else if(method.value==='tipax'){
+    hint.innerHTML='<strong>هزینه ارسال با تیپاکس</strong>هزینه تیپاکس ثابت نیست و پس از بررسی شهر مقصد و وزن مرسوله استعلام و پیش از پرداخت به شما اعلام می‌شود.';
+   }else{
+    hint.innerHTML='<strong>انتخاب روش ارسال</strong>پست یا تیپاکس را انتخاب کنید تا توضیح هزینه و نحوه محاسبه نمایش داده شود.';
+   }
+  };
+  method.addEventListener('change',update);update();
+ }
+ const toggle=document.getElementById('checkoutToggle'),form=document.getElementById('checkoutForm');
+ if(toggle&&form&&!toggle.dataset.rtScrollBound){
+  toggle.dataset.rtScrollBound='1';
+  toggle.addEventListener('click',()=>{
+   window.setTimeout(()=>{
+    if(!form.classList.contains('hidden'))form.scrollIntoView({behavior:'smooth',block:'start'});
+   },80);
+  });
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
 </body></html>
