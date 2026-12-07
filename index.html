@@ -1586,6 +1586,62 @@ html.ramtech-force-mobile .hero-earbuds{left:22%!important;bottom:0!important;wi
 }
 
 
+
+/* RAM TECH 7-PART VISUAL UPGRADE — 2026 */
+.hero-box{isolation:isolate;perspective:1100px}
+.hero-box:before{content:"";position:absolute;inset:-35%;z-index:-1;background:conic-gradient(from 130deg at 50% 50%,transparent 0 24%,#d6b66b22 30%,transparent 39% 62%,#7bc8ff22 70%,transparent 78%);animation:rtHeroAura 18s linear infinite}
+.hero-products img{filter:drop-shadow(0 18px 22px #0005);transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s}
+.hero-products img:hover{filter:drop-shadow(0 24px 28px #0008) brightness(1.06)}
+.hero-laptop{animation:rtFloatA 6s ease-in-out infinite}
+.hero-phone{animation:rtFloatB 5.2s ease-in-out infinite}
+.hero-headphones{animation:rtFloatC 6.6s ease-in-out infinite}
+.hero-keyboard{animation:rtFloatB 7s ease-in-out infinite reverse}
+.product{position:relative}
+.product-visual{position:relative}
+.product-visual>img{transition:transform .35s ease,filter .35s ease}
+.product:hover .product-visual>img{transform:scale(1.055);filter:drop-shadow(0 12px 14px #0003)}
+.product-stock-pill{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:4px 9px;border-radius:30px;font-size:10px;font-weight:800;margin:3px 0 8px}
+.product-stock-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.product-stock-pill.in{background:#e8f7ef;color:#187344}
+.product-stock-pill.out{background:#fff0ed;color:#b43c2d}
+.product-actions button{transition:transform .18s,box-shadow .18s,filter .18s}
+.product-actions button:active{transform:scale(.97)}
+.product .favorite-toggle{z-index:2;box-shadow:0 4px 14px #0002}
+.cat-art img{transition:transform .35s ease,filter .35s ease}
+.cat:hover .cat-art img{transform:scale(1.08) translateY(-2px);filter:drop-shadow(0 8px 10px #0002)}
+.rt-special-offers{position:relative;overflow:hidden;padding:24px;border:1px solid #b9934b66;border-radius:22px;background:radial-gradient(ellipse at 90% 0,#c6a45a22,transparent 42%),linear-gradient(145deg,#101b2c,#17263b);box-shadow:0 18px 40px #0003}
+.rt-special-heading h2{color:#f7e6bd}
+.rt-special-heading p,.rt-special-kicker{color:#c8b78f}
+.rt-special-icon{color:#e4c47d}
+.rt-special-offers .product{border-color:#b997554d}
+.rt-special-offers .product-visual{background:linear-gradient(145deg,#f7f8fa,#e6eaf0)}
+.rt-special-offers .price{color:#d7b76d}
+.rt-special-offers .add{background:linear-gradient(110deg,#b58a3d,#e0c47b);color:#171d29}
+.rt-special-empty{padding:18px;border:1px dashed #b9975577;border-radius:14px;color:#e5d4ad;text-align:center}
+#productDetailModal .detail-card{max-width:850px;border:1px solid #c6a45a66;box-shadow:0 28px 90px #0009}
+#productDetailModal .detail-price{color:#c39b4e;font-weight:900}
+.rt-reviews{margin:26px auto;padding:24px;border:1px solid #d6bd82;border-radius:20px;background:linear-gradient(135deg,#fff,#f8f5ed);box-shadow:0 12px 32px #1a2a4010;color:#253044}
+.rt-reviews-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.rt-reviews-head h2{margin:4px 0;color:#172338;font-size:22px}
+.rt-reviews-head p{margin:0;color:#687386;font-size:12px}
+.rt-review-empty{margin-top:16px;padding:18px;border:1px dashed #c6ad72;border-radius:14px;background:#fffdf8;display:flex;align-items:center;gap:14px}
+.rt-review-empty .star{font-size:30px;color:#b58a3d}
+.rt-review-empty strong{display:block;color:#27364c}
+.rt-review-empty small{display:block;color:#778195}
+.rt-review-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:11px;background:linear-gradient(110deg,#9b7431,#d7b76d);color:#171d29;text-decoration:none;font-size:12px;font-weight:900;white-space:nowrap}
+footer{position:relative;overflow:hidden}
+footer:before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,#b58a3d,#f0d99c,#b58a3d,transparent)}
+footer .rt-contact-brand{border-left:1px solid #ffffff20;padding-left:18px}
+footer .rt-contact-brand h3{font-size:19px}
+footer .rt-contact-action{display:inline-flex;padding:9px 13px;border:1px solid #d4b56d66;border-radius:10px;background:#d4b56d16;color:#f0d99c}
+footer a:hover{color:#f3d991;text-decoration:underline}
+@keyframes rtHeroAura{to{transform:rotate(360deg)}}
+@keyframes rtFloatA{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes rtFloatB{0%,100%{translate:0 0}50%{translate:0 6px}}
+@keyframes rtFloatC{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(max-width:650px){.rt-special-offers{padding:15px 11px;margin-left:auto;margin-right:auto}.rt-reviews{padding:16px;margin-top:18px}.rt-review-empty{align-items:flex-start;flex-wrap:wrap}.rt-review-cta{width:100%}footer .rt-contact-brand{border-left:0;padding-left:0}}
+@media(prefers-reduced-motion:reduce){.hero-box:before,.hero-products img{animation:none!important;transition:none!important}}
+
 </style>
 
 
@@ -1844,7 +1900,7 @@ body{padding-bottom:0}
 
 <main>
 <section class="hero wrap" id="home"><div class="hero-box">
- <div class="hero-copy"><span class="eyebrow">فروشگاه اینترنتی لوازم جانبی</span><h1>موبایل و کامپیوتر</h1><strong class="hero-brand-name"><span class="brand-en">RAM TECH</span><span class="brand-fa">رام‌تک</span></strong><div class="hero-benefits"><span>🛡️ خرید مطمئن</span><span>🚚 ارسال سریع</span><span>🏷️ قیمت مناسب</span></div><div class="hero-cta"><a class="btn btn-primary" href="#products" style="text-decoration:none">مشاهده محصولات</a></div></div>
+ <div class="hero-copy"><span class="eyebrow">فروشگاه اینترنتی لوازم جانبی</span><h1>موبایل و کامپیوتر</h1><strong class="hero-brand-name"><span class="brand-en">RAM TECH</span><span class="brand-fa">رام‌تک</span></strong><div class="hero-benefits"><span>🛡️ خرید مطمئن</span><span>🚚 ارسال سریع</span><span>🏷️ قیمت مناسب</span></div><div class="hero-cta"><a class="btn btn-primary" href="#products" style="text-decoration:none">مشاهده محصولات</a><a class="btn btn-ghost" href="https://rubika.ir/RamTechShopBot" target="_blank" rel="noopener noreferrer" style="text-decoration:none">مشاوره در روبیکا</a></div></div>
  <div class="hero-art">
   <div class="hero-products" aria-label="محصولات دیجیتال">
    <img class="hero-laptop" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=650&q=72" alt="لپ‌تاپ" fetchpriority="high" decoding="async">
@@ -1925,9 +1981,13 @@ body{padding-bottom:0}
 <!-- ramtech-static-product-links-2026 -->
 <section class="rt-shipping-payment wrap" id="shipping-payment"><div class="rt-guide-head"><span>راهنمای خرید رام‌تک</span><h2>مراحل سفارش، ارسال و پرداخت</h2><p>از ثبت درخواست تا دریافت مرسوله، همه مراحل روشن و قابل پیگیری است.</p></div><div class="rt-guide-grid"><article><b>۱</b><h3>ثبت سفارش</h3><p>محصولات را به سبد اضافه کنید، مشخصات و نشانی را وارد کنید و درخواست را ثبت کنید.</p></article><article><b>۲</b><h3>بررسی و تأیید</h3><p>مدیریت موجودی، مبلغ نهایی و هزینه ارسال را بررسی می‌کند و با شماره ثبت‌شده تماس می‌گیرد.</p></article><article><b>۳</b><h3>پرداخت</h3><p>در حال حاضر درگاه آنلاین فعال نیست؛ روش و اطلاعات پرداخت فقط پس از تأیید سفارش از مدیریت دریافت می‌شود. پیش از تأیید، وجهی واریز نکنید.</p></article><article><b>۴</b><h3>ارسال و رهگیری</h3><p>ارسال با پست یا تیپاکس طبق انتخاب مشتری و هماهنگی فروشگاه انجام می‌شود؛ پس از ارسال، کد رهگیری در صفحه پیگیری سفارش درج می‌شود.</p></article></div><div class="rt-payment-note"><strong>روش‌های ارسال:</strong> پست جمهوری اسلامی ایران و تیپاکس. <strong>روش پرداخت فعلی:</strong> هماهنگی مستقیم با مدیریت پس از تأیید سفارش؛ پرداخت اینترنتی هنوز فعال نشده است.</div></section>
 <section class="section wrap" id="benefits"><div class="section-head"><div><h2>تجربه خرید بهتر</h2><p>فروشگاه برای استفاده راحت در موبایل و کامپیوتر طراحی شده است</p></div></div><div class="features"><div class="feature"><i>🛍️</i><div><strong>تنوع محصولات</strong><small>دسته‌بندی منظم کالاها</small></div></div><div class="feature"><i>📦</i><div><strong>بررسی موجودی</strong><small>نمایش موجودی ثبت‌شده و بررسی هنگام تأیید سفارش</small></div></div><div class="feature"><i>🔒</i><div><strong>خرید مطمئن</strong><small>اتصال امن در مرحله نهایی</small></div></div><div class="feature"><i>📱</i><div><strong>طراحی واکنش‌گرا</strong><small>مناسب موبایل و دسکتاپ</small></div></div></div></section>
+<section class="rt-reviews wrap" id="customer-reviews" aria-labelledby="rt-reviews-title">
+ <div class="rt-reviews-head"><div><span class="rt-kicker">RAM TECH • صداقت و اعتماد</span><h2 id="rt-reviews-title">تجربه مشتریان رام‌تک</h2><p>نظرها فقط پس از دریافت و بررسی تجربه واقعی خریداران منتشر می‌شوند.</p></div><span aria-hidden="true" style="font-size:28px;color:#b58a3d">★★★★★</span></div>
+ <div class="rt-review-empty"><span class="star" aria-hidden="true">✧</span><div style="flex:1;min-width:180px"><strong>نظرات تأییدشده در حال جمع‌آوری است</strong><small>برای جلوگیری از نمایش نظر یا امتیاز ساختگی، فعلاً امتیاز غیرواقعی درج نشده است.</small></div><a class="rt-review-cta" href="https://rubika.ir/RamTechShopBot" target="_blank" rel="noopener noreferrer">ارسال تجربه خرید در روبیکا</a></div>
+</section>
 <section class="section wrap" id="faq"><div class="section-head"><div><h2>سوالات متداول خرید</h2><p>پاسخ پرسش‌های مهم پیش از ثبت سفارش</p></div></div><div class="faq-list"><details><summary>چطور سفارش خودم را ثبت کنم؟</summary><p>کالای موردنظر را به سبد خرید اضافه کنید، اطلاعات تماس و نشانی را وارد کنید و درخواست سفارش را ثبت کنید. سفارش ابتدا برای بررسی فروشگاه ارسال می‌شود.</p></details><details><summary>آیا پرداخت آنلاین فعال است؟</summary><p>در حال حاضر پرداخت آنلاین فعال نیست. پس از بررسی سفارش، مبلغ نهایی و روش پرداخت از طرف فروشگاه با شما هماهنگ می‌شود؛ پیش از تأیید فروشگاه وجهی واریز نکنید.</p></details><details><summary>هزینه ارسال چقدر است؟</summary><p>هزینه ارسال بر اساس مقصد و روش انتخابی (پست یا تیپاکس) پس از بررسی سفارش اعلام و با شما هماهنگ می‌شود.</p></details><details><summary>چطور از وضعیت سفارش باخبر شوم؟</summary><p>پس از ثبت درخواست، برای تأیید سفارش و هماهنگی ارسال با شماره موبایلی که وارد کرده‌اید با شما تماس گرفته می‌شود.</p></details><details><summary>اگر کالایی ناموجود باشد چه می‌شود؟</summary><p>موجودی نمایش‌داده‌شده از اطلاعات ثبت‌شده در فروشگاه خوانده می‌شود. سفارش کالاهای ناموجود قابل ثبت نیست؛ برای اطمینان نهایی، موجودی هنگام تأیید سفارش بررسی می‌شود.</p></details></div></section>
 </main>
-<footer id="contact"><div class="wrap"><div class="footgrid"><div class="rt-contact-brand"><h3>کامپیوتر محمدی | رام‌تک</h3><p>فروشگاه لوازم جانبی موبایل و کامپیوتر؛ همراه شما برای انتخاب و تهیه تجهیزات دیجیتال.</p><p><a class="rt-contact-action" href="https://rubika.ir/RamTechShopBot" target="_blank" rel="noopener noreferrer" aria-label="ارتباط با پشتیبانی رام‌تک در روبیکا">💬 گفت‌وگو با پشتیبانی در روبیکا</a></p><p><a href="mailto:raminmkaleybar1363@gmail.com">✉️ ارسال ایمیل به پشتیبانی</a></p></div><div><h3>دسترسی سریع</h3><p><a href="#home">صفحه اصلی</a></p><p><a href="#products">مشاهده محصولات</a></p><p><a href="#categories">دسته‌بندی کالاها</a></p><p><a href="#benefits">راهنمای خرید و مزایا</a></p><p><a href="#faq">سوالات متداول</a></p><p><a href="track-order.html">📦 پیگیری سفارش</a></p><p><a href="support.html">پشتیبانی و ثبت درخواست</a></p><p><a href="support-chat.html">گفت‌وگوی پشتیبانی تیکت</a></p><p><a href="warranty.html">استعلام ضمانت‌نامه</a></p><p><a href="policies.html">قوانین خرید، مرجوعی و حریم خصوصی</a></p><p><a href="admin.html">ورود مدیر فروشگاه</a></p></div><div class="rt-contact-details"><h3>راه‌های تماس با ما</h3><p>📍 آذربایجان شرقی، شهرستان کلیبر، خیابان معلم</p><p>📱 موبایل: <a href="tel:+989387893112" dir="ltr">09387893112</a></p><p>☎️ تلفن ثابت: <a href="tel:+984144446002" dir="ltr">04144446002</a></p><p>📷 اینستاگرام: <a href="https://www.instagram.com/ramin_javaherkaleybar/" target="_blank" rel="noopener noreferrer">ramin_javaherkaleybar</a></p><p>✈️ تلگرام: <a href="https://t.me/ramin_javaherkaleybar/" target="_blank" rel="noopener noreferrer">ramin_javaherkaleybar</a></p></div></div><div class="copyright">© تمامی حقوق برای فروشگاه کامپیوتر محمدی محفوظ است.</div></div></footer>
+<footer id="contact"><div class="wrap"><div class="footgrid"><div class="rt-contact-brand"><h3>کامپیوتر محمدی | رام‌تک</h3><p>فروشگاه لوازم جانبی موبایل و کامپیوتر؛ همراه شما برای انتخاب و تهیه تجهیزات دیجیتال.</p><p>📍 فروشگاه حضوری کامپیوتر محمدی · کلیبر</p><p>☎ <a href="tel:+989387893112">۰۹۳۸۷۸۹۳۱۱۲</a></p><p><a class="rt-contact-action" href="https://rubika.ir/RamTechShopBot" target="_blank" rel="noopener noreferrer" aria-label="ارتباط با پشتیبانی رام‌تک در روبیکا">💬 گفت‌وگو با پشتیبانی در روبیکا</a></p><p><a href="mailto:raminmkaleybar1363@gmail.com">✉️ ارسال ایمیل به پشتیبانی</a></p></div><div><h3>دسترسی سریع</h3><p><a href="#home">صفحه اصلی</a></p><p><a href="#products">مشاهده محصولات</a></p><p><a href="#categories">دسته‌بندی کالاها</a></p><p><a href="#benefits">راهنمای خرید و مزایا</a></p><p><a href="#faq">سوالات متداول</a></p><p><a href="track-order.html">📦 پیگیری سفارش</a></p><p><a href="support.html">پشتیبانی و ثبت درخواست</a></p><p><a href="support-chat.html">گفت‌وگوی پشتیبانی تیکت</a></p><p><a href="warranty.html">استعلام ضمانت‌نامه</a></p><p><a href="policies.html">قوانین خرید، مرجوعی و حریم خصوصی</a></p><p><a href="admin.html">ورود مدیر فروشگاه</a></p></div><div class="rt-contact-details"><h3>راه‌های تماس با ما</h3><p>📍 آذربایجان شرقی، شهرستان کلیبر، خیابان معلم</p><p>📱 موبایل: <a href="tel:+989387893112" dir="ltr">09387893112</a></p><p>☎️ تلفن ثابت: <a href="tel:+984144446002" dir="ltr">04144446002</a></p><p>📷 اینستاگرام: <a href="https://www.instagram.com/ramin_javaherkaleybar/" target="_blank" rel="noopener noreferrer">ramin_javaherkaleybar</a></p><p>✈️ تلگرام: <a href="https://t.me/ramin_javaherkaleybar/" target="_blank" rel="noopener noreferrer">ramin_javaherkaleybar</a></p></div></div><div class="copyright">© تمامی حقوق برای فروشگاه کامپیوتر محمدی محفوظ است.</div></div></footer>
 </main>
 <button type="button" id="backToTop" aria-label="بازگشت به بالای صفحه" title="بازگشت به بالا">↑</button>
 <div id="compareBar" class="compare-bar" aria-live="polite"><span id="compareSummary">۰ محصول برای مقایسه انتخاب شده</span><button type="button" id="compareOpen" disabled>مقایسه محصولات</button><button type="button" id="compareClear">پاک کردن</button></div>
@@ -2029,7 +2089,7 @@ function renderSpecialOffers(){
   return '<article class="product"><div class="product-visual"><span class="tag">'+(discounted?fa(percent)+'٪ تخفیف':'پیشنهاد ویژه')+'</span><img src="'+safe(src)+'" alt="'+safe(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="emoji image-fallback" style="display:none">'+productEmojiFor(p)+'</span></div><div class="product-body"><span class="product-cat">'+safe(p.label)+'</span><h3>'+safe(p.name)+'</h3><div class="price">'+fa(p.price)+' تومان</div>'+(discounted?'<small style="text-decoration:line-through;color:#9aa4b2">'+fa(p.compare_at_price)+' تومان</small>':'')+'<div class="product-actions"><button type="button" class="add" data-special-add="'+safe(p.id)+'">افزودن به سبد</button><button type="button" class="detail" data-special-detail="'+safe(p.id)+'">جزئیات</button></div></div></article>';
  }).join("");
  grid.querySelectorAll("[data-special-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.specialAdd));
- grid.querySelectorAll("[data-special-detail]").forEach(b=>b.onclick=()=>location.href=productUrl(b.dataset.specialDetail));
+ grid.querySelectorAll("[data-special-detail]").forEach(b=>b.onclick=()=>openProductDetails(b.dataset.specialDetail));
 }
 function productImageFor(p){
  const n=(String(p?.name||"")+" "+String(p?.label||"")).toLocaleLowerCase("fa");
@@ -2178,7 +2238,7 @@ function renderProducts(){
  document.querySelectorAll("[data-favorite]").forEach(b=>{b.classList.toggle("is-favorite",favorites.includes(String(b.dataset.favorite)));b.textContent=favorites.includes(String(b.dataset.favorite))?"♥":"♡";b.onclick=()=>toggleFavorite(b.dataset.favorite);});
  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.add));
  document.querySelectorAll("[data-restock]").forEach(b=>b.onclick=()=>requestRestock(b.dataset.restock));
- document.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>{location.href=productUrl(b.dataset.detail)});
+ document.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openProductDetails(b.dataset.detail));
  // باز کردن صفحه مستقل جزئیات با کلیک روی بدنه کارت محصول؛ دکمه‌های خرید/مقایسه/علاقه‌مندی مستقل می‌مانند.
  document.querySelectorAll("#productGrid .product").forEach(card=>{
   const detailButton=card.querySelector("[data-detail]");
