@@ -1,0 +1,173 @@
+/* RAM TECH Premium Visual Refresh — Stage 13
+   CSS-only presentation layer. Keeps the existing hero artwork, catalog data,
+   cart, checkout, APIs and support flows unchanged. */
+:root{
+ --rt13-gold:#c9a45b;--rt13-gold-light:#f5e8c8;--rt13-ink:#111c2c;
+ --rt13-silver:#e7ebf0;--rt13-muted:#68778a;
+}
+main{isolation:isolate}
+.section,.rt-motion-section,.rt-recent-section,.rt-special-offers,.rt-shipping-payment{
+ position:relative;
+}
+.section-head{align-items:end;margin-bottom:17px}
+.section-head h2,.rt-motion-heading h2,.rt-recent-heading h2,.rt-special-heading h2{
+ color:#17263a;letter-spacing:-.25px
+}
+.section-head p,.rt-motion-heading p,.rt-recent-heading p,.rt-special-heading p{
+ color:#738094;line-height:1.8
+}
+#categories .cat{
+ min-height:132px;border-radius:20px;
+ background:linear-gradient(145deg,#fff 0%,#f7f8fa 52%,#e8edf2 100%);
+ box-shadow:0 12px 26px #14243a12,inset 0 1px 0 #fff;
+}
+#categories .cat:after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(125deg,#fff8,transparent 42%,#c9a45b0b);
+}
+#categories .cat-art{filter:drop-shadow(0 10px 8px #15223828)}
+.rt-motion-section{
+ margin-top:22px;margin-bottom:28px;padding:clamp(14px,2.5vw,24px);
+ border:1px solid #d9c18e;border-radius:24px;
+ background:radial-gradient(ellipse at 82% 0%,#f5e8c866,transparent 38%),linear-gradient(145deg,#fff,#f2f4f7);
+ box-shadow:0 16px 38px #14243a0d,inset 0 1px 0 #fff;
+ overflow:hidden;
+}
+.rt-motion-heading,.rt-recent-heading,.rt-special-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:14px
+}
+.rt-kicker,.rt-special-kicker{
+ display:inline-block;color:#98702d;font-size:10px;font-weight:900;letter-spacing:.8px
+}
+.rt-heading-mark,.rt-special-icon{
+ width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+ border:1px solid #d7bd80;border-radius:14px;
+ background:linear-gradient(145deg,#fff4d8,#d4b36e);color:#60451c;
+ box-shadow:0 7px 16px #b78c3f22;font-size:20px
+}
+.rt-featured-stage{
+ position:relative;overflow:hidden;border:1px solid #c9a45b;border-radius:22px;
+ background:radial-gradient(ellipse at 78% 45%,#34465b 0%,#1b2b40 48%,#101a29 100%);
+ box-shadow:0 18px 36px #101b2c25;
+}
+.rt-featured-stage:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 30%,#fff0 55%,#fff1 100%);
+}
+.rt-featured-copy{position:relative;z-index:1}
+.rt-featured-label{color:#f3d99e;font-weight:900}
+.rt-featured-category{display:inline-flex;padding:5px 10px;border:1px solid #d3b57566;border-radius:30px;background:#ffffff12;color:#f5e7c4;font-size:11px}
+.rt-featured-name,.rt-featured-copy h3{color:#fff}
+.rt-featured-copy p{color:#d7dfeb;line-height:1.9}
+.rt-featured-price{color:#f3d99e;text-shadow:0 2px 12px #0005}
+.rt-featured-visual{background:radial-gradient(circle,#fff 0%,#dfe5ec 68%,#aeb9c7 100%)}
+.rt-featured-visual img{filter:drop-shadow(0 18px 18px #17263b38)}
+.rt-featured-actions a,.rt-featured-actions button{
+ min-height:42px;border-radius:12px;font-weight:900
+}
+.rt-featured-detail{background:linear-gradient(120deg,#fff1c8,#c9a45b);color:#30230e}
+.rt-featured-add{border:1px solid #f0d99e!important;background:#ffffff12!important;color:#fff!important}
+.rt-carousel-heading{margin-top:20px}
+.rt-carousel-heading h3{color:#24364b}
+.rt-carousel-controls button{
+ width:38px;height:38px;border:1px solid #d1b477;border-radius:12px;
+ background:linear-gradient(145deg,#fff,#e9edf2);color:#5d4722;
+ box-shadow:0 5px 12px #17263b12
+}
+.rt-carousel-track .product{
+ border:1px solid #d8c18f;border-radius:17px;
+ background:linear-gradient(150deg,#fff,#f2f4f7);
+ box-shadow:0 9px 22px #17263b12
+}
+#productGrid,#specialOfferGrid{gap:16px}
+#productGrid .product,#specialOfferGrid .product{
+ border-radius:20px;border:1px solid #d9c18e;
+ background:linear-gradient(155deg,#fff 0%,#f7f8fa 100%);
+ box-shadow:0 10px 26px #14243a10,inset 0 1px 0 #fff;
+}
+#productGrid .product:before,#specialOfferGrid .product:before{
+ content:"";position:absolute;inset:0 0 auto;height:3px;z-index:2;
+ background:linear-gradient(90deg,transparent,#c9a45b,#f5e8c8,transparent);opacity:.8
+}
+#productGrid .product-visual,#specialOfferGrid .product-visual{
+ margin:9px;border-radius:15px;background:radial-gradient(ellipse,#fff 0%,#edf0f4 72%,#e2e7ed 100%)
+}
+#productGrid .product img,#specialOfferGrid .product img{
+ filter:drop-shadow(0 8px 7px #17263b18)
+}
+#productGrid .product-body,#specialOfferGrid .product-body{padding:12px 14px 15px}
+#productGrid .product h3,#specialOfferGrid .product h3{color:#1d2c40;line-height:1.7}
+#productGrid .product .price,#specialOfferGrid .product .price{color:#8b6424;font-weight:1000}
+#productGrid .product .product-actions button,#specialOfferGrid .product .product-actions button{
+ min-height:40px;border-radius:11px;font-weight:900
+}
+#productGrid .product .add,#specialOfferGrid .product .add{
+ background:linear-gradient(120deg,#f5e6bd,#c49a4b);color:#2e230f;border:1px solid #bd9448
+}
+#productGrid .product .detail,#specialOfferGrid .product .detail{
+ background:linear-gradient(145deg,#fff,#e9edf2);color:#26364b;border:1px solid #d3dbe4
+}
+#specialOffers{padding:20px;border:1px solid #d9c18e;border-radius:22px;background:linear-gradient(145deg,#fff,#f4f5f7);box-shadow:0 12px 30px #17263b0d}
+#specialOffers .rt-special-icon{background:linear-gradient(145deg,#fff1c8,#c9a45b)}
+#rt10TrustRibbon article{border-radius:16px;box-shadow:0 10px 24px #17263b0c,inset 0 1px 0 #fff}
+#rt10TrustRibbon article>span{box-shadow:inset 0 1px 0 #fff,0 6px 12px #9b783533}
+#productDetailModal .detail-card{
+ border-radius:22px;border-color:#d6b66b;
+ background:linear-gradient(155deg,#111d30,#1b2c42);
+}
+#productDetailModal .detail-card>div:first-child{color:#f6e8c7}
+#productDetailModal .detail-image-wrap,#productDetailModal .detail-image{border-radius:17px}
+#drawerBack .drawer{border-radius:20px 0 0 20px}
+#checkoutForm{box-shadow:0 12px 28px #17243a0b}
+.rt-shipping-payment{
+ padding:clamp(16px,2.8vw,26px);border:1px solid #d9c18e;border-radius:22px;
+ background:linear-gradient(145deg,#fff,#f1f4f7);box-shadow:0 12px 30px #17263b0c
+}
+.rt-shipping-payment .rt-guide-grid article{
+ border:1px solid #e0cfaa;border-radius:16px;background:linear-gradient(145deg,#fff,#f5f6f8);
+ box-shadow:0 7px 18px #17263b0a
+}
+.rt-shipping-payment .rt-guide-grid article>b{
+ background:linear-gradient(135deg,#fff0c4,#c89a42);color:#30230e
+}
+#benefits .feature{
+ border:1px solid #e0cfaa;border-radius:15px;background:linear-gradient(145deg,#fff,#f2f4f7);
+ box-shadow:0 8px 20px #17263b0a
+}
+#faq details, .faq details{
+ border:1px solid #e0cfaa;border-radius:13px;background:#fff;margin:8px 0;padding:12px 14px
+}
+footer{border-top:2px solid #c9a45b;background:linear-gradient(120deg,#0b1422,#1b2b40 58%,#101a29)}
+footer a{transition:color .18s ease}
+footer a:hover{color:#f5e7c4}
+#compareBar{border-radius:16px}
+#rt8MobileBar{box-shadow:0 12px 34px #07101e70}
+#rt8MobileBar a,#rt8MobileBar button{transition:background .18s ease,color .18s ease}
+#rt8MobileBar a:focus-visible,#rt8MobileBar button:focus-visible,
+#productGrid button:focus-visible,#categories a:focus-visible{
+ outline:2px solid #c9a45b;outline-offset:3px
+}
+@media(hover:hover) and (pointer:fine){
+ #productGrid .product:hover,#specialOfferGrid .product:hover{
+  transform:translateY(-5px);box-shadow:0 18px 36px #14243a20;border-color:#c9a45b
+ }
+ #productGrid .product:hover img,#specialOfferGrid .product:hover img{transform:scale(1.035)}
+}
+@media(max-width:760px){
+ #productGrid,#specialOfferGrid{gap:10px}
+ #productGrid .product,#specialOfferGrid .product{border-radius:16px}
+ #productGrid .product-visual,#specialOfferGrid .product-visual{margin:6px;border-radius:12px}
+ #productGrid .product-body,#specialOfferGrid .product-body{padding:9px 10px 12px}
+ .rt-motion-section{padding:13px;border-radius:18px}
+ .rt-featured-stage{border-radius:17px}
+ .rt-carousel-heading{align-items:center}
+ .rt-shipping-payment{border-radius:17px}
+ #drawerBack .drawer{border-radius:18px 18px 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #productGrid .product,#specialOfferGrid .product,#productGrid img,#specialOfferGrid img,
+ #categories .cat,#categories .cat-art,footer a,#rt8MobileBar a,#rt8MobileBar button{
+  transition:none!important;animation:none!important
+ }
+ #productGrid .product:hover,#specialOfferGrid .product:hover{transform:none}
+}
