@@ -11,3 +11,16 @@
  #rt8MobileBar button b{position:absolute;top:0;right:calc(50% - 23px);min-width:15px;height:15px;padding:0 3px;border-radius:10px;background:#d3b575;color:#20180b;font-size:9px;line-height:15px;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){#rt8MobileBar *{scroll-behavior:auto!important}}
+
+/* Stage 9 — product image zoom overlay */
+#detailContent .detail-image{cursor:zoom-in}
+#detailContent .detail-image-wrap{position:relative}
+#detailContent .detail-image-wrap:after{content:'⤢ بزرگ‌نمایی تصویر';position:absolute;right:9px;bottom:9px;padding:6px 10px;border:1px solid #c6a15b;border-radius:20px;background:#17263bdc;color:#f5e7c4;font-size:10px;font-weight:800;pointer-events:none}
+#rt9ImageViewer[hidden]{display:none!important}
+#rt9ImageViewer{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:58px 14px 22px;background:rgba(5,10,18,.96);backdrop-filter:blur(12px)}
+#rt9ImageViewer img{display:block;max-width:min(96vw,1100px);max-height:calc(100dvh - 120px);width:auto;height:auto;object-fit:contain;border:1px solid #d3b575;border-radius:14px;background:#fff;box-shadow:0 20px 70px #0009}
+#rt9ImageViewer p{margin:0;color:#e8dfcb;font-size:12px;text-align:center}
+#rt9ImageViewer .rt9-viewer-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border:1px solid #d3b575;border-radius:50%;background:#17263b;color:#f5e7c4;font-size:30px;line-height:1;cursor:pointer}
+body.rt9-viewer-open{overflow:hidden}
+@media(max-width:760px){#rt9ImageViewer{padding-top:calc(62px + env(safe-area-inset-top))}#rt9ImageViewer img{max-width:96vw;max-height:calc(100dvh - 140px);border-radius:10px}}
+@media(prefers-reduced-motion:reduce){#rt9ImageViewer{backdrop-filter:none}}
