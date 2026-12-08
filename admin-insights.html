@@ -73,22 +73,29 @@ let bannerPreviewObjectUrl=null;
 function resetBannerForm(){ $('bannerForm').reset();$('bannerId').value='';$('bannerOrder').value='10';$('bannerActive').checked=true;if(bannerPreviewObjectUrl){URL.revokeObjectURL(bannerPreviewObjectUrl);bannerPreviewObjectUrl=null}$('bannerPreview').textContent='پس از انتخاب عکس از گوشی، پیش‌نمایش آن نمایش داده می‌شود.';$('saveBanner').textContent='ذخیره بنر'}
 function showBannerPreview(url){const box=$('bannerPreview');if(!url){box.textContent='پس از انتخاب عکس از گوشی، پیش‌نمایش آن نمایش داده می‌شود.';return}box.innerHTML='<img src="'+esc(url)+'" alt="پیش‌نمایش بنر" style="display:block;width:min(100%,520px);max-height:180px;object-fit:contain;border-radius:12px;background:#f3f5f8" referrerpolicy="no-referrer"><span class="small">پیش‌نمایش تصویر</span>'}
 function previewBanner(){const url=$('bannerImage').value.trim();if(!url){showBannerPreview('');return}try{const u=new URL(url);if(!/^https?:$/.test(u.protocol))throw new Error();showBannerPreview(u.href)}catch(e){$('bannerPreview').textContent='آدرس تصویر معتبر نیست.'}}
-async function uploadBannerImage(file){if(!file)throw new Error('ابتدا یک تصویر از گوشی انتخاب کن.');if(!/^image\\/(jpeg|png|webp|gif|avif)$/.test(file.type))throw new Error('فرمت تصویر پشتیبانی نمی‌شود.');if(file.size>5*1024*1024)throw new Error('حجم تصویر باید حداکثر ۵ مگابایت باشد.');const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'})[file.type];const path=new Date().toISOString().slice(0,10)+'/'+crypto.randomUUID()+'.'+ext;const {data,error}=await db.storage.from('ramtech-promo-banners').upload(path,file,{cacheControl:'31536000',upsert:false,contentType:file.type});if(error)throw error;const {data:publicData}=db.storage.from('ramtech-promo-banners').getPublicUrl(data.path);if(!publicData?.publicUrl)throw new Error('آدرس عمومی تصویر ساخته نشد.');return publicData.publicUrl}
+async function uploadBannerImage(file){if(!file)throw new Error('ابتدا یک تصویر از گوشی انتخاب کن.');if(!/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type))throw new Error('فرمت تصویر پشتیبانی نمی‌شود.');if(file.size>5*1024*1024)throw new Error('حجم تصویر باید حداکثر ۵ مگابایت باشد.');const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'})[file.type];const path=new Date().toISOString().slice(0,10)+'/'+crypto.randomUUID()+'.'+ext;const {data,error}=await db.storage.from('ramtech-promo-banners').upload(path,file,{cacheControl:'31536000',upsert:false,contentType:file.type});if(error)throw error;const {data:publicData}=db.storage.from('ramtech-promo-banners').getPublicUrl(data.path);if(!publicData?.publicUrl)throw new Error('آدرس عمومی تصویر ساخته نشد.');return publicData.publicUrl}
 async function loadBanners(){
  const {data,error}=await db.from('store_banners').select('id,title,image_url,link_url,alt_text,sort_order,starts_at,ends_at,is_active,created_at').order('sort_order').order('created_at',{ascending:false});
  if(error)throw error;
  $('bannerRows').innerHTML=(data||[]).map(b=>'<tr><td><img src="'+esc(b.image_url)+'" alt="" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:8px"></td><td>'+esc(b.title)+'</td><td>'+fa(b.sort_order)+'</td><td>'+bannerDate(b.starts_at)+'<br>تا '+bannerDate(b.ends_at)+'</td><td>'+(b.is_active?'<span class="pill">فعال</span>':'<span class="pill">غیرفعال</span>')+'</td><td><button class="btn secondary" data-edit-banner="'+b.id+'">ویرایش</button> <button class="btn secondary" data-toggle-banner="'+b.id+'" data-active="'+b.is_active+'">'+(b.is_active?'غیرفعال‌کردن':'فعال‌کردن')+'</button> <button class="btn red" data-delete-banner="'+b.id+'">حذف</button></td></tr>').join('')||'<tr><td colspan="6">هنوز بنری ثبت نشده است.</td></tr>';
 }
-$('bannerImage').addEventListener('input',previewBanner);\n$('bannerFile').addEventListener('change',()=>{const file=$('bannerFile').files?.[0];if(!file)return;if(bannerPreviewObjectUrl)URL.revokeObjectURL(bannerPreviewObjectUrl);bannerPreviewObjectUrl=URL.createObjectURL(file);showBannerPreview(bannerPreviewObjectUrl)});
+$('bannerImage').addEventListener('input',previewBanner);
+$('bannerFile').addEventListener('change',()=>{const file=$('bannerFile').files?.[0];if(!file)return;if(bannerPreviewObjectUrl)URL.revokeObjectURL(bannerPreviewObjectUrl);bannerPreviewObjectUrl=URL.createObjectURL(file);showBannerPreview(bannerPreviewObjectUrl)});
 $('resetBanner').onclick=resetBannerForm;
 $('bannerForm').onsubmit=async e=>{
  e.preventDefault();
- const title=$('bannerTitle').value.trim(),image=$('bannerImage').value.trim(),link=$('bannerLink').value.trim(),start=$('bannerStart').value,end=$('bannerEnd').value;
- let iu,lu=null;try{iu=new URL(image);if(!/^https?:$/.test(iu.protocol))throw new Error();if(link){lu=new URL(link);if(!/^https?:$/.test(lu.protocol))throw new Error()}}catch(err){$('bannerMsg').textContent='آدرس تصویر یا لینک مقصد معتبر نیست.';return}
+ const title=$('bannerTitle').value.trim(),image=$('bannerImage').value.trim(),file=$('bannerFile').files?.[0],link=$('bannerLink').value.trim(),start=$('bannerStart').value,end=$('bannerEnd').value;
+ let imageUrl=image,lu=null;
+ try{
+  if(file){$('saveBanner').disabled=true;$('bannerMsg').textContent='در حال آپلود تصویر از گوشی…';imageUrl=await uploadBannerImage(file)}
+  if(!imageUrl)throw new Error('یک تصویر از گوشی انتخاب کن یا آدرس مستقیم تصویر را وارد کن.');
+  const iu=new URL(imageUrl);if(!/^https?:$/.test(iu.protocol))throw new Error('آدرس تصویر معتبر نیست.');
+  if(link){lu=new URL(link);if(!/^https?:$/.test(lu.protocol))throw new Error('لینک مقصد معتبر نیست.')}
+ }catch(err){$('bannerMsg').textContent='آپلود/بررسی تصویر انجام نشد: '+(err.message||err);$('saveBanner').disabled=false;return}
  const starts_at=start?new Date(start).toISOString():null,ends_at=end?new Date(end).toISOString():null;
- if(starts_at&&ends_at&&starts_at>=ends_at){$('bannerMsg').textContent='زمان پایان باید بعد از زمان شروع باشد.';return}
+ if(starts_at&&ends_at&&starts_at>=ends_at){$('bannerMsg').textContent='زمان پایان باید بعد از زمان شروع باشد.';$('saveBanner').disabled=false;return}
  const row={title,image_url:imageUrl,link_url:lu?.href||null,alt_text:$('bannerAlt').value.trim(),sort_order:Math.max(0,Math.min(9999,Number($('bannerOrder').value)||0)),starts_at,ends_at,is_active:$('bannerActive').checked,updated_at:new Date().toISOString()};
- const id=$('bannerId').value; $('saveBanner').disabled=true;
+ const id=$('bannerId').value;$('saveBanner').disabled=true;
  try{const result=id?await db.from('store_banners').update(row).eq('id',id):await db.from('store_banners').insert(row);if(result.error)throw result.error;$('bannerMsg').textContent=id?'بنر با موفقیت ویرایش شد.':'بنر با موفقیت ثبت شد.';resetBannerForm();await loadBanners()}
  catch(err){$('bannerMsg').textContent='ذخیره بنر انجام نشد: '+(err.message||err)}
  finally{$('saveBanner').disabled=false}
