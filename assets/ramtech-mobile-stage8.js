@@ -14,3 +14,25 @@ ready(()=>{
  addEventListener('hashchange',updateActive);updateActive();
 });
 })();
+
+/* Stage 9 — accessible full-screen product image viewer; no product data or API changes. */
+(()=>{'use strict';
+const ready=fn=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn,{once:true}):fn();
+ready(()=>{
+ if(document.getElementById('rt9ImageViewer'))return;
+ const viewer=document.createElement('div');viewer.id='rt9ImageViewer';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','نمایش بزرگ تصویر محصول');viewer.hidden=true;
+ viewer.innerHTML='<button type="button" class="rt9-viewer-close" aria-label="بستن تصویر">×</button><img alt=""><p>برای بستن، روی × یا فضای تیره بزنید</p>';
+ document.body.appendChild(viewer);
+ const image=viewer.querySelector('img'),close=viewer.querySelector('button');
+ const hide=()=>{viewer.hidden=true;image.removeAttribute('src');document.body.classList.remove('rt9-viewer-open');};
+ const show=source=>{if(!source)return;image.src=source;viewer.hidden=false;document.body.classList.add('rt9-viewer-open');close.focus();};
+ document.addEventListener('click',e=>{
+  const img=e.target.closest('#detailContent .detail-image');
+  if(img&&img.getAttribute('src')&&img.style.display!=='none'){e.preventDefault();show(img.currentSrc||img.src);return;}
+  if(e.target===viewer)hide();
+ });
+ close.addEventListener('click',hide);
+ viewer.addEventListener('click',e=>{if(e.target===viewer)hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.hidden){hide();}});
+});
+})();
