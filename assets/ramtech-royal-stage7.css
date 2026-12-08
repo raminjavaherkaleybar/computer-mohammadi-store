@@ -1,0 +1,57 @@
+/* RAM TECH Stage 7 — premium visual refinements; no business logic or remote assets. */
+:root{--rt7-gold:#d3b575;--rt7-gold-soft:#f5e7c4;--rt7-ink:#111b2b;--rt7-silver:#e4e9ef}
+header{background:linear-gradient(110deg,#0b1422,#1b2b40 58%,#101a29);border-bottom:1px solid #d3b57566;box-shadow:0 8px 26px #07101e55}
+header .head{min-height:76px}
+.brand-logo{filter:drop-shadow(0 3px 8px #0005)}
+header nav{border-top:1px solid #ffffff12}
+header .navlinks a{transition:background .2s ease,color .2s ease}
+header .navlinks a:hover,header .navlinks a:focus-visible{background:#d3b5751c;color:#f5e7c4;border-radius:9px}
+.head-actions .btn,.head-actions button{border-color:#d3b57588}
+.catalog-search-wrap{position:relative;z-index:4}
+.catalog-search{border:1px solid #c9a96b99!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#f1f4f7)!important;box-shadow:0 12px 30px #15223812}
+.catalog-search input{min-height:50px}
+.catalog-search:focus-within{box-shadow:0 0 0 3px #d3b57530,0 14px 32px #15223818}
+#categories .cat{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#productGrid .product{border-radius:18px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+#productGrid .product:hover{transform:translateY(-4px);border-color:#d3b575;box-shadow:0 18px 34px #07101e38}
+#productGrid .product-visual{border-radius:14px;overflow:hidden}
+#productGrid .product img{transition:transform .35s ease}
+#productGrid .product:hover .product-visual img{transform:scale(1.035)}
+#productDetailModal .detail-card{border:1px solid #d3b575aa;background:linear-gradient(145deg,#101d30,#17283d);box-shadow:0 28px 90px #000c}
+#productDetailModal .detail-layout{gap:22px}
+#productDetailModal .detail-image{background:radial-gradient(circle,#f3f5f7,#cbd3dd);border:1px solid #d3b57588;box-shadow:inset 0 0 24px #fff8}
+#productDetailModal .detail-price{color:#f3d99e}
+#productDetailModal .detail-add{background:linear-gradient(110deg,#b78c3f,#f0d99e);color:#241b0b}
+#productDetailModal .detail-share{border-color:#d3b57566}
+#drawerBack{backdrop-filter:blur(5px)}
+#drawerBack .drawer{background:linear-gradient(160deg,#fff,#f1f4f7);border-right:3px solid #d3b575;box-shadow:18px 0 55px #0003}
+#drawerBack .drawer-head{padding-bottom:12px;border-bottom:1px solid #d3b57566}
+#drawerBack #checkoutToggle{background:linear-gradient(110deg,#b78c3f,#f0d99e);color:#261d0d;border:0;font-weight:900;box-shadow:0 8px 18px #b78c3f35}
+#checkoutForm{padding:14px;border:1px solid #d3b57577;border-radius:16px;background:#fff;box-shadow:0 10px 24px #17243a0d}
+#checkoutForm h3{color:#26364b}
+#checkoutForm input,#checkoutForm select,#checkoutForm textarea{border-color:#cbd4df!important;border-radius:11px!important;min-height:43px}
+#checkoutForm input:focus,#checkoutForm select:focus,#checkoutForm textarea:focus{outline:2px solid #d3b57588;border-color:#b78c3f!important}
+#rt3SupportDock{border:1px solid #d3b57588;background:linear-gradient(145deg,#101b2c,#26374d);box-shadow:0 12px 34px #07101e55;border-radius:16px;overflow:hidden}
+#rt3SupportDock a{color:#f5e7c4;font-weight:800}
+#rt3SupportDock a+a{border-color:#d3b57555}
+#rtBottomNav{padding-bottom:env(safe-area-inset-bottom)}
+#rtScrollProgress{height:3px;background:linear-gradient(90deg,#a77b32,#f5e7c4,#d3b575);z-index:100}
+#rtScrollTop{border:1px solid #d3b575;background:linear-gradient(145deg,#17263b,#0b1422);color:#f5e7c4;box-shadow:0 8px 22px #0004}
+button:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:760px){
+ header .head{min-height:62px;padding:8px 0}
+ .brand{min-width:0}.brand-logo{width:158px;height:48px}
+ header .navlinks{gap:5px}
+ header .navlinks a{padding:8px 10px;font-size:11px}
+ #productDetailModal{padding:8px}
+ #productDetailModal .detail-card{width:100%;max-height:94dvh;padding:13px;border-radius:17px}
+ #productDetailModal .detail-layout{grid-template-columns:1fr;gap:12px}
+ #productDetailModal .detail-image{max-height:245px}
+ #drawerBack .drawer{width:min(440px,100vw);padding:15px}
+ #checkoutForm{padding:11px}
+ #rt3SupportDock{left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));width:auto;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+ #productGrid .product,#productGrid .product img,#categories .cat,header .navlinks a{transition:none!important}
+ #productGrid .product:hover{transform:none}
+}
