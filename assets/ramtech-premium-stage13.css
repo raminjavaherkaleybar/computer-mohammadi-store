@@ -171,3 +171,49 @@ footer a:hover{color:#f5e7c4}
  }
  #productGrid .product:hover,#specialOfferGrid .product:hover{transform:none}
 }
+
+
+/* Stage 13.1 — improve readability of the shopping guide */
+#shipping-payment .rt-guide-head,
+#shipping-payment .rt-guide-head *{
+ color:#18283d;
+}
+#shipping-payment .rt-guide-head>span{
+ display:inline-block;color:#79551d!important;font-size:13px;font-weight:900;
+ letter-spacing:0;opacity:1;
+}
+#shipping-payment .rt-guide-head h2{
+ color:#142238!important;font-size:clamp(21px,3vw,27px);font-weight:1000;
+ line-height:1.55;text-shadow:none;opacity:1;
+}
+#shipping-payment .rt-guide-head p{
+ color:#46566b!important;font-size:14px;font-weight:600;
+ line-height:2;opacity:1;
+}
+#shipping-payment .rt-guide-grid article{
+ color:#243449;
+}
+#shipping-payment .rt-guide-grid article>b{
+ color:#30230e!important;font-weight:1000;opacity:1;
+}
+#shipping-payment .rt-guide-grid article h3{
+ color:#17283e!important;font-size:16px;font-weight:1000;
+ line-height:1.7;opacity:1;text-shadow:none;
+}
+#shipping-payment .rt-guide-grid article p{
+ color:#405168!important;font-size:13px;font-weight:600;
+ line-height:2.05;opacity:1;text-shadow:none;
+}
+#shipping-payment .rt-payment-note{
+ color:#27384d!important;background:#fffdf8;border:1px solid #d8c18f;
+ border-radius:14px;line-height:2;font-weight:600;
+}
+#shipping-payment .rt-payment-note strong{
+ color:#72501c!important;font-weight:1000;
+}
+@media(max-width:760px){
+ #shipping-payment .rt-guide-head>span{font-size:12px}
+ #shipping-payment .rt-guide-head p{font-size:13px}
+ #shipping-payment .rt-guide-grid article h3{font-size:15px}
+ #shipping-payment .rt-guide-grid article p{font-size:12.5px}
+}
