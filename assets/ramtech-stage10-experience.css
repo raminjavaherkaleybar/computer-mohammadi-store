@@ -1,0 +1,34 @@
+/* RAM TECH Stage 10 — premium, lightweight storefront presentation. */
+#rt10TrustRibbon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px auto 22px}
+#rt10TrustRibbon article{min-width:0;display:flex;align-items:center;gap:10px;padding:13px 12px;border:1px solid #d6bd83;border-radius:15px;background:linear-gradient(145deg,#fff,#f4f6f8);box-shadow:0 9px 22px rgba(17,29,46,.07)}
+#rt10TrustRibbon article>span{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#fff3d3,#c9a45b);color:#382a12;font-size:19px;box-shadow:inset 0 1px 0 #fff,0 4px 10px #9b783533}
+#rt10TrustRibbon article div{display:grid;gap:3px;min-width:0}
+#rt10TrustRibbon b{font-size:12px;color:#1b2a3e}
+#rt10TrustRibbon small{font-size:10px;line-height:1.5;color:#68778a}
+#categories .cat{position:relative;overflow:hidden;border:1px solid #d9c18e;background:linear-gradient(145deg,#fff 0%,#f2f4f7 58%,#e6ebf0 100%);box-shadow:0 9px 20px #13223812,inset 0 1px 0 #fff}
+#categories .cat-art{filter:drop-shadow(0 8px 7px #17263b30);transition:transform .25s ease,filter .25s ease}
+#categories .cat:hover .cat-art{transform:translateY(-4px) scale(1.055);filter:drop-shadow(0 12px 9px #17263b35)}
+#productGrid .product,#specialOfferGrid .product{position:relative;overflow:hidden;border:1px solid #d8c18f;background:linear-gradient(155deg,#fff,#f7f8fa);box-shadow:0 8px 22px #17263b10}
+#productGrid .product:focus-within,#specialOfferGrid .product:focus-within{outline:2px solid #c9a45b;outline-offset:2px}
+#productGrid .product-visual,#specialOfferGrid .product-visual{background:radial-gradient(ellipse at 50% 35%,#fff 0%,#eef1f4 70%,#e2e7ed 100%)}
+#productGrid .favorite-toggle{z-index:3;box-shadow:0 4px 12px #17263b24;border:1px solid #d4b775;background:#fff;color:#8a672c}
+#productGrid .favorite-toggle.is-favorite{background:linear-gradient(135deg,#fff1f1,#f6dada);color:#b42336}
+#productGrid .compare-toggle.selected{background:linear-gradient(110deg,#b78c3f,#f0d99e);border-color:#b78c3f;color:#241b0b}
+#compareBar{border:1px solid #d3b575;background:linear-gradient(110deg,#101b2c,#26374d);box-shadow:0 12px 35px #07101e55}
+#compareBar button{border:1px solid #d3b575;background:linear-gradient(110deg,#fff0c4,#c89a42);color:#30230e;font-weight:900}
+#compareModal .compare-card{border:1px solid #d3b575;box-shadow:0 24px 70px #0008}
+#rt10CheckoutSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 15px;padding:10px;border:1px solid #dfcfaa;border-radius:14px;background:linear-gradient(145deg,#fff,#f5f6f8)}
+#rt10CheckoutSteps .rt10-step{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;color:#8490a0;font-size:11px;font-weight:800}
+#rt10CheckoutSteps .rt10-step i{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border:1px solid #cbd3dd;border-radius:50%;background:#fff;font-style:normal}
+#rt10CheckoutSteps .rt10-step.is-current{color:#60451c}
+#rt10CheckoutSteps .rt10-step.is-current i,#rt10CheckoutSteps .rt10-step.is-done i{border-color:#b78c3f;background:linear-gradient(135deg,#fff0c4,#c89a42);color:#30230e}
+@media(max-width:760px){
+ #rt10TrustRibbon{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px auto 16px}
+ #rt10TrustRibbon article{padding:10px 8px;gap:7px;border-radius:12px}
+ #rt10TrustRibbon article>span{width:32px;height:32px;flex-basis:32px;font-size:16px}
+ #rt10TrustRibbon b{font-size:11px}
+ #rt10TrustRibbon small{font-size:9px}
+ #rt10CheckoutSteps{gap:3px;padding:8px 5px}
+ #rt10CheckoutSteps .rt10-step{flex-direction:column;gap:3px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){#categories .cat-art{transition:none!important}}
