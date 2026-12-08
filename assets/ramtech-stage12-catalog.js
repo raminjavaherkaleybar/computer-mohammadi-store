@@ -30,7 +30,8 @@ function mount(){
  $('rt12Apply').addEventListener('click',apply);
  $('rt12Reset').addEventListener('click',()=>{$('rt12MinPrice').value='';$('rt12MaxPrice').value='';$('rt12Stock').value='all';$('rt12Sort').value='default';cards().forEach(x=>x.classList.remove('rt12-filter-hidden'));apply()});
  ['rt12MinPrice','rt12MaxPrice','rt12Stock','rt12Sort'].forEach(id=>$(id).addEventListener('change',apply));
- const observer=new MutationObserver(()=>{order=[];apply()});observer.observe(grid,{childList:true});
+ // Do not observe grid childList here: apply() reorders cards and would retrigger
+ // the observer indefinitely, freezing mobile browsers. Filters apply on user action.
  apply();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
