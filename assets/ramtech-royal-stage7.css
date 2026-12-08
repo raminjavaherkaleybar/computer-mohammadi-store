@@ -55,3 +55,51 @@ button:disabled{opacity:.58;cursor:not-allowed}
  #productGrid .product,#productGrid .product img,#categories .cat,header .navlinks a{transition:none!important}
  #productGrid .product:hover{transform:none}
 }
+
+
+/* Compact floating support and tracking dock; preserve the site's premium theme. */
+#rt3SupportDock{
+ position:fixed;
+ z-index:44;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:0;
+ width:max-content;
+ max-width:calc(100vw - 24px);
+ padding:4px;
+ border-radius:12px;
+}
+#rt3SupportDock a{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ min-height:34px;
+ padding:6px 11px;
+ font-size:11px;
+ line-height:1.35;
+ text-decoration:none;
+ white-space:nowrap;
+}
+#rt3SupportDock a span:first-child{font-size:14px;line-height:1}
+#rt3SupportDock a+a{border-right:1px solid #d3b57555}
+@media(max-width:760px){
+ #rt3SupportDock{
+  left:10px;
+  right:auto;
+  bottom:calc(76px + env(safe-area-inset-bottom));
+  width:max-content;
+  max-width:calc(100vw - 20px);
+  justify-content:flex-start;
+  padding:4px;
+  border-radius:11px;
+ }
+ #rt3SupportDock a{
+  min-height:32px;
+  padding:5px 9px;
+  gap:5px;
+  font-size:10px;
+ }
+ #rt3SupportDock a span:first-child{font-size:13px}
+}
