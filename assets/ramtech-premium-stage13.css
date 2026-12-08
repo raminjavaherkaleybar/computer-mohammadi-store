@@ -246,3 +246,101 @@ footer a:hover{color:#f5e7c4}
  #shipping-payment .rt-guide-grid article{padding:10px}
  #shipping-payment .rt-payment-note{padding:9px 10px}
 }
+
+
+/* Stage 13.3 — compact the three homepage information sections */
+section[aria-labelledby="ramtech-category-directory"],
+section[aria-labelledby="ramtech-product-directory"]{
+ width:calc(100% - 32px);
+ max-width:1040px;
+ margin:10px auto 12px!important;
+ padding:12px!important;
+ border-radius:14px!important;
+}
+section[aria-labelledby="ramtech-category-directory"] h2,
+section[aria-labelledby="ramtech-product-directory"] h2{
+ margin:0 0 4px!important;
+ font-size:16px!important;
+ line-height:1.55;
+}
+section[aria-labelledby="ramtech-category-directory"]>p,
+section[aria-labelledby="ramtech-product-directory"]>p{
+ margin:0 0 8px!important;
+ font-size:11.5px!important;
+ line-height:1.75;
+}
+section[aria-labelledby="ramtech-category-directory"]>div,
+section[aria-labelledby="ramtech-product-directory"]>div{
+ gap:7px!important;
+}
+section[aria-labelledby="ramtech-category-directory"]>div>a,
+section[aria-labelledby="ramtech-product-directory"]>div>a{
+ padding:8px 10px!important;
+ border-radius:9px!important;
+ font-size:12px!important;
+ line-height:1.65;
+}
+section[aria-labelledby="ramtech-category-directory"]>div>a span,
+section[aria-labelledby="ramtech-product-directory"]>div>a span{
+ font-size:10px!important;
+ line-height:1.6;
+}
+#shipping-payment.rt-shipping-payment{
+ width:calc(100% - 32px);
+ max-width:1040px;
+ margin:10px auto 12px!important;
+ padding:12px!important;
+ border-radius:14px!important;
+}
+#shipping-payment .rt-guide-head>span{font-size:11px!important}
+#shipping-payment .rt-guide-head h2{
+ margin:2px 0 4px!important;font-size:17px!important;line-height:1.5;
+}
+#shipping-payment .rt-guide-head p{
+ margin:0 0 8px!important;font-size:11.5px!important;line-height:1.7;
+}
+#shipping-payment .rt-guide-grid{gap:8px!important}
+#shipping-payment .rt-guide-grid article{
+ padding:9px!important;border-radius:11px!important;
+}
+#shipping-payment .rt-guide-grid article>b{
+ min-width:25px;min-height:25px;font-size:12px;
+}
+#shipping-payment .rt-guide-grid article h3{
+ margin:4px 0!important;font-size:13px!important;line-height:1.5;
+}
+#shipping-payment .rt-guide-grid article p{
+ margin:0!important;font-size:11px!important;line-height:1.75;
+}
+#shipping-payment .rt-payment-note{
+ margin-top:8px!important;padding:8px 10px!important;
+ border-radius:10px!important;font-size:11px!important;line-height:1.75;
+}
+@media(max-width:760px){
+ section[aria-labelledby="ramtech-category-directory"],
+ section[aria-labelledby="ramtech-product-directory"],
+ #shipping-payment.rt-shipping-payment{
+  width:calc(100% - 22px);
+  margin:8px auto 10px!important;
+  padding:10px!important;
+ }
+ section[aria-labelledby="ramtech-category-directory"] h2,
+ section[aria-labelledby="ramtech-product-directory"] h2{
+  font-size:14px!important;
+ }
+ section[aria-labelledby="ramtech-category-directory"]>p,
+ section[aria-labelledby="ramtech-product-directory"]>p{
+  font-size:10.5px!important;
+ }
+ section[aria-labelledby="ramtech-category-directory"]>div>a,
+ section[aria-labelledby="ramtech-product-directory"]>div>a{
+  padding:7px 8px!important;font-size:11px!important;
+ }
+ #shipping-payment .rt-guide-head h2{font-size:15px!important}
+ #shipping-payment .rt-guide-head p{font-size:10.5px!important}
+ #shipping-payment .rt-guide-grid{gap:7px!important}
+ #shipping-payment .rt-guide-grid article{padding:8px!important}
+ #shipping-payment .rt-guide-grid article h3{font-size:12px!important}
+ #shipping-payment .rt-guide-grid article p{font-size:10.5px!important}
+ #shipping-payment .rt-payment-note{font-size:10.5px!important}
+}
