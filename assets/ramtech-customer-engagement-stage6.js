@@ -1,7 +1,7 @@
 /* RAM TECH Stage 6 — customer reviews and real product alert requests.
    Public submissions are stored as pending; this script never sends unsolicited messages. */
 (()=>{'use strict';
-const API='https://api.ramtak.ir/rest/v1/';
+const API='https://fgfeiilkzoajguabzuex.supabase.co/rest/v1/';
 const KEY='sb_publishable_pJ4jaKNQJA35B1kYmrtxWw_zPSuMMRB';
 const headers={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
 const $=id=>document.getElementById(id);
