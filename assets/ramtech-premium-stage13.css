@@ -344,3 +344,85 @@ section[aria-labelledby="ramtech-product-directory"]>div>a span{
  #shipping-payment .rt-guide-grid article p{font-size:10.5px!important}
  #shipping-payment .rt-payment-note{font-size:10.5px!important}
 }
+
+
+/* Stage 13.4 — compact product cards and separate favorite from stock badge */
+#productGrid .product{
+ border-radius:15px;
+}
+#productGrid .product-visual{
+ height:clamp(112px,14vw,148px);
+ margin:7px;
+ border-radius:12px;
+}
+#productGrid .product-visual>img:not(.image-fallback){
+ padding:8px;
+}
+#productGrid .favorite-toggle{
+ top:8px!important;
+ right:8px!important;
+ left:auto!important;
+ width:29px!important;
+ height:29px!important;
+ font-size:17px!important;
+ z-index:4!important;
+}
+#productGrid .rt-stock-badge{
+ top:8px!important;
+ left:8px!important;
+ right:auto!important;
+ z-index:3!important;
+ padding:3px 7px;
+ font-size:9px;
+}
+#productGrid .product-body{
+ padding:9px 10px 11px!important;
+}
+#productGrid .product h3{
+ margin:3px 0 5px!important;
+ font-size:12px;
+ line-height:1.55;
+}
+#productGrid .product .price{
+ padding:4px 0;
+ font-size:13px;
+}
+#productGrid .product-stock-pill{
+ margin:2px 0 5px;
+ padding:3px 7px;
+ font-size:9px;
+}
+#productGrid .product-body>.product-cat{
+ font-size:10px;
+ line-height:1.5;
+}
+#productGrid .product .product-actions{
+ gap:5px;
+}
+#productGrid .product .product-actions button{
+ min-height:34px;
+ padding:6px 7px;
+ font-size:10px;
+ border-radius:9px;
+}
+@media(max-width:760px){
+ #productGrid{gap:8px}
+ #productGrid .product-visual{
+  height:clamp(100px,29vw,128px);
+  margin:5px;
+ }
+ #productGrid .product-body{padding:7px 8px 9px!important}
+ #productGrid .product h3{font-size:11px;line-height:1.5}
+ #productGrid .product .price{font-size:12px}
+ #productGrid .product .product-actions{gap:4px}
+ #productGrid .product .product-actions button{
+  min-height:31px;padding:5px 4px;font-size:9px
+ }
+ #productGrid .favorite-toggle{
+  top:6px!important;right:6px!important;left:auto!important;
+  width:27px!important;height:27px!important;font-size:16px!important;
+ }
+ #productGrid .rt-stock-badge{
+  top:6px!important;left:6px!important;padding:2px 6px;font-size:8px;
+ }
+}
