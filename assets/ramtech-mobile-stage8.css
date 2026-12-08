@@ -1,0 +1,13 @@
+/* RAM TECH Stage 8 — fixed thumb-friendly navigation. */
+#rt8MobileBar{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ #rt8MobileBar{position:fixed;z-index:45;left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:7px 5px;background:linear-gradient(145deg,#101b2c,#26374d);border:1px solid #d3b575aa;border-radius:17px;box-shadow:0 10px 32px #07101e66;backdrop-filter:blur(12px)}
+ #rt8MobileBar a,#rt8MobileBar button{position:relative;min-width:0;min-height:47px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;border-radius:11px;background:transparent;color:#e7edf5;text-decoration:none;font:inherit;padding:4px 1px}
+ #rt8MobileBar a>span,#rt8MobileBar button>span{font-size:19px;line-height:1.15}
+ #rt8MobileBar small{font-size:10px;white-space:nowrap;color:#d9e0e9}
+ #rt8MobileBar .is-active{background:#d3b57525;color:#f5e7c4}
+ #rt8MobileBar .is-active small{color:#f5e7c4}
+ #rt8MobileBar button b{position:absolute;top:0;right:calc(50% - 23px);min-width:15px;height:15px;padding:0 3px;border-radius:10px;background:#d3b575;color:#20180b;font-size:9px;line-height:15px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){#rt8MobileBar *{scroll-behavior:auto!important}}
