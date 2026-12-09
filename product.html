@@ -235,7 +235,14 @@ $("imageViewer").addEventListener("click",e=>{if(e.target===$("imageViewer"))clo
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("imageViewer").hidden)closeImageViewer()});
 async function init(){
  const id=new URLSearchParams(location.search).get("id");
- if(!id){$("state").innerHTML='<span class="error">شناسه محصول در لینک وجود ندارد.</span>';return}
+ if(!id||!/^[0-9a-f-]{36}$/i.test(id)){
+  document.querySelector('meta[name="robots"]')?.setAttribute("content","noindex,follow");
+  document.title="شناسه محصول یافت نشد | رام‌تک";
+  const description=document.querySelector('meta[name="description"]');
+  if(description)description.content="برای مشاهده محصولات رام‌تک، از صفحه اصلی یا دسته‌بندی‌های فروشگاه وارد شوید.";
+  $("state").innerHTML='<strong>این لینک شناسه محصول معتبر ندارد.</strong><p>برای مشاهده و انتخاب کالا، یکی از دسته‌بندی‌های فروشگاه را باز کنید:</p><p><a href="/categories/mobile-accessories/">لوازم جانبی موبایل</a> · <a href="/categories/computer-accessories/">لوازم جانبی کامپیوتر</a> · <a href="/">صفحه اصلی فروشگاه</a></p>';
+  return;
+ }
  const response=await fetch(SUPABASE_URL+"/rest/v1/products?select=id,name,slug,sku,description,price,stock_quantity,image_url,gallery_urls,technical_specs,warranty,is_active,category_id,categories(name)&id=eq."+encodeURIComponent(id)+"&is_active=eq.true",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
  if(!response.ok)throw new Error("دریافت محصول ناموفق بود: HTTP "+response.status);
  const rows=await response.json();const p=rows&&rows[0];
