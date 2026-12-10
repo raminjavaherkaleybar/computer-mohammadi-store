@@ -125,7 +125,7 @@
 <link rel="stylesheet" href="assets/ramtech-stage12-catalog.css?v=1">
 <link rel="stylesheet" href="assets/ramtech-premium-stage13.css?v=5">
 <link rel="stylesheet" href="assets/ramtech-premium-hero-refresh.css?v=1">
-<link rel="stylesheet" href="assets/ramtech-compact-slider.css?v=6">
+<link rel="stylesheet" href="assets/ramtech-compact-slider.css?v=7">
 <link rel="stylesheet" href="assets/ramtech-global-graphite-theme.css?v=1">
 <link rel="stylesheet" href="assets/ramtech-atelier-noir.css?v=2">
 </head>
@@ -143,7 +143,7 @@
   <a class="brand" href="#home" aria-label="رام‌تک، صفحه اصلی"><img crossorigin="anonymous" class="brand-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH | رام‌تک"></a>
   <div class="head-actions"><button class="btn btn-ghost cart-header" id="cartBtn">🛒 <span>سبد خرید</span><strong id="cartCount">۰</strong></button></div>
  </div>
- <nav><div class="wrap navlinks"><a class="nav-home" href="#home">⌂ خانه</a><a href="#categories">▦ دسته‌بندی محصولات</a><a href="#products">٪ محصولات فروشگاه</a><a href="#specialOffers">✦ شگفت‌انگیزها</a><a href="#benefits">ⓘ درباره ما</a><a href="#contact">☎ تماس با ما</a><a href="track-order.html">پیگیری سفارش</a><a href="admin.html" class="admin-nav-link" aria-label="ورود مدیر به پنل مدیریت">⚙ مدیریت فروشگاه</a><a href="#benefits">؟ راهنمای خرید</a><a href="#contact">همکاری با ما</a></div></nav>
+ <nav><div class="wrap navlinks"><a class="nav-home" href="#home">⌂ خانه</a><a href="#categories">▦ دسته‌بندی محصولات</a><a href="#products">٪ محصولات فروشگاه</a><a href="#specialOffers">✦ شگفت‌انگیزها</a><a href="#benefits">ⓘ درباره ما</a><a href="#contact">☎ تماس با ما</a><a href="track-order.html">پیگیری سفارش</a><a href="admin.html" class="admin-nav-link" aria-label="ورود مدیر به پنل مدیریت">⚙ مدیریت فروشگاه</a><a href="#contact">همکاری با ما</a></div></nav>
 </header>
 
 
@@ -1882,9 +1882,11 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSO
 function mount(){
  const actions=document.querySelector('.head-actions');
  if(actions&&!$('rtFavoritesShortcut')){
+  const guide=document.createElement('a');guide.id='rtHeaderGuide';guide.href='#shipping-payment';guide.textContent='راهنمای خرید';
+  actions.insertBefore(guide,actions.firstChild);
   const button=document.createElement('button');button.type='button';button.id='rtFavoritesShortcut';button.innerHTML='♡ علاقه‌مندی‌ها <b id="rtFavoritesCount">۰</b>';
   button.addEventListener('click',()=>{document.querySelector('#filters .favorite-filter')?.click();$('products')?.scrollIntoView({behavior:'smooth',block:'start'});});
-  actions.insertBefore(button,actions.firstChild);
+  actions.insertBefore(button,guide);
  }
  const header=$('rtCartRecovery')||document.createElement('section');
  if(!header.id){header.id='rtCartRecovery';header.hidden=true;header.setAttribute('aria-label','بازیابی سبد خرید ذخیره‌شده');header.innerHTML='<div><strong>🛒 سبد خرید قبلی شما محفوظ مانده است</strong><p id="rtCartRecoveryText">می‌توانید خریدتان را از همان‌جا ادامه دهید.</p></div><div class="rt-recovery-actions"><button type="button" data-open>ادامه خرید</button><button type="button" data-dismiss>فعلاً بستن</button></div>';const h=document.querySelector('header');if(h)h.insertAdjacentElement('afterend',header);}
