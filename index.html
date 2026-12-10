@@ -153,19 +153,19 @@
   <div class="rt-slides" aria-live="polite">
    <article class="rt-slide is-active" data-slide="0">
     <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">تازه‌های دنیای دیجیتال</span><h1>تجهیزات کامپیوتر</h1><p>کیبورد و ماوس؛ برای میز کار حرفه‌ای‌تر</p><a href="#products">مشاهده محصولات <span>←</span></a></div>
-    <div class="rt-slide-visual"><img src="assets/products/keyboard-usb.svg" alt="کیبورد کامپیوتر" fetchpriority="high"><img src="assets/products/mouse-usb.svg" alt="ماوس کامپیوتر" loading="lazy"></div>
+    <div class="rt-slide-visual"><img src="https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90" alt="کیبورد کامپیوتر" fetchpriority="high"><img src="https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90" alt="ماوس کامپیوتر" loading="lazy"></div>
    </article>
    <article class="rt-slide" data-slide="1">
     <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">همراه همیشگی گوشی شما</span><h2>لوازم جانبی موبایل</h2><p>پایه نگهدارنده و لوازم کاربردی روزمره</p><a href="#products">دیدن لوازم موبایل <span>←</span></a></div>
-    <div class="rt-slide-visual"><img src="assets/products/phone-holder.svg" alt="پایه نگهدارنده موبایل" loading="lazy"></div>
+    <div class="rt-slide-visual"><img src="https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg" alt="پایه نگهدارنده موبایل" loading="lazy"></div>
    </article>
    <article class="rt-slide" data-slide="2">
     <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">صدای باکیفیت، هرجا که هستی</span><h2>هدفون و هندزفری</h2><p>برای موسیقی، تماس و تمرکز بیشتر</p><a href="#products">مشاهده محصولات صوتی <span>←</span></a></div>
-    <div class="rt-slide-visual"><img src="assets/products/earphones-wired.svg" alt="هدفون و هندزفری" loading="lazy"></div>
+    <div class="rt-slide-visual"><img src="https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90" alt="هدفون و هندزفری" loading="lazy"></div>
    </article>
    <article class="rt-slide" data-slide="3">
     <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">انتخاب هوشمندانه برای خرید</span><h2>لوازم دیجیتال کاربردی</h2><p>کالاهای منتخب موبایل و کامپیوتر در رام‌تک</p><a href="#products">همه محصولات <span>←</span></a></div>
-    <div class="rt-slide-visual rt-slide-visual-duo"><img src="assets/products/keyboard-usb.svg" alt="کیبورد" loading="lazy"><img src="assets/products/earphones-wired.svg" alt="هندزفری" loading="lazy"></div>
+    <div class="rt-slide-visual rt-slide-visual-duo"><img src="https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90" alt="کیبورد" loading="lazy"><img src="https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90" alt="هندزفری" loading="lazy"></div>
    </article>
   </div>
   <button class="rt-slider-arrow rt-slider-prev" type="button" aria-label="اسلاید قبلی">‹</button>
@@ -364,13 +364,13 @@ function renderSpecialOffers(){
 function productImageFor(p){
  const n=(String(p?.name||"")+" "+String(p?.label||"")).toLocaleLowerCase("fa");
  if(/بازی|گیم|کنسول/.test(n))return "./assets/products/speaker-bluetooth.svg";
- if(/هندز|هدفون|هدست|ایرپاد/.test(n))return "./assets/products/earphones-wired.svg";
+ if(/هندز|هدفون|هدست|ایرپاد/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
  if(/پاوربانک|پاور بانک/.test(n))return "./assets/products/powerbank-10000.svg";
  if(/شارژ|آداپتور/.test(n))return "./assets/products/charger-usb.svg";
  if(/کابل/.test(n))return "./assets/products/cable-typec.svg";
- if(/ماوس|موس/.test(n))return "./assets/products/mouse-usb.svg";
- if(/کیبورد|صفحه.?کلید|لپ.?تاپ|کامپیوتر/.test(n))return "./assets/products/keyboard-usb.svg";
- if(/موبایل|گوشی|قاب|گلس/.test(n))return "./assets/products/phone-holder.svg";
+ if(/ماوس|موس/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+ if(/کیبورد|صفحه.?کلید|لپ.?تاپ|کامپیوتر/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+ if(/موبایل|گوشی|قاب|گلس/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg";
  return "./assets/products/flash-32gb.svg";
 }
 function storeImageUrl(value,p){
@@ -393,12 +393,12 @@ function renderCategories(){
  const imageFor=name=>{
   const n=(name||"").toLocaleLowerCase("fa");
   if(/بازی|گیم|کنسول/.test(n))return "./assets/products/speaker-bluetooth.svg";
-  if(/هندز|هدفون|هدست/.test(n))return "./assets/products/earphones-wired.svg";
+  if(/هندز|هدفون|هدست/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
   if(/پاوربانک|پاور بانک/.test(n))return "./assets/products/powerbank-10000.svg";
   if(/شارژ|آداپتور|کابل/.test(n))return "./assets/products/charger-usb.svg";
-  if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "./assets/products/mouse-usb.svg";
-  if(/لپ.?تاپ|کامپیوتر/.test(n))return "./assets/products/keyboard-usb.svg";
-  if(/موبایل|گوشی/.test(n))return "./assets/products/phone-holder.svg";
+  if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+  if(/لپ.?تاپ|کامپیوتر/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+  if(/موبایل|گوشی/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg";
   return "./assets/products/flash-32gb.svg";
  };
  const rank=name=>{const n=(name||"").toLocaleLowerCase("fa");if(/موبایل|گوشی/.test(n))return 0;if(/لپ.?تاپ|کامپیوتر/.test(n))return 1;if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return 2;if(/شارژ|آداپتور|کابل/.test(n))return 3;if(/پاوربانک|پاور بانک/.test(n))return 4;if(/هندز|هدفون|هدست/.test(n))return 5;if(/بازی|گیم|کنسول/.test(n))return 6;return 7;};
@@ -1920,5 +1920,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="assets/ramtech-stage10-experience.js?v=1" defer></script>
 <script src="assets/ramtech-promo-banners.js?v=1" defer></script>
 <script src="assets/ramtech-stage12-catalog.js?v=2" defer></script>
-<script src="assets/ramtech-compact-slider.js?v=1" defer></script>
+<script src="assets/ramtech-compact-slider.js?v=2" defer></script>
 </body></html>
