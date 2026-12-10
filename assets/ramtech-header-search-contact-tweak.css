@@ -195,3 +195,284 @@ header .head .head-actions{grid-column:3;grid-row:1}
   }
   #ramtech-live-usd-widget .rt-usd-meta{font-size:9px!important}
 }
+
+
+/* Final contact visibility correction: manager name and corrected phone. */
+.topline .utility-right .rt-manager-label{
+  display:inline-flex!important;
+  align-items:center!important;
+  color:#f4d58d!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+  white-space:nowrap!important;
+}
+.topline .utility-right>a[href^="tel:"],
+header .head .rt-brand-contact>a[href^="tel:"]{
+  color:#f3d58c!important;
+  font-weight:900!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.55)!important;
+}
+header .head .rt-brand-contact{
+  color:#f7e6bd!important;
+  background:linear-gradient(120deg,rgba(24,35,51,.96),rgba(48,59,72,.96))!important;
+  border:1px solid rgba(213,178,105,.58)!important;
+  border-radius:12px!important;
+  padding:7px 12px!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.16)!important;
+}
+header .head .rt-brand-contact .rt-brand-manager{
+  color:#fff!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+  opacity:1!important;
+  visibility:visible!important;
+  white-space:normal!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+}
+@media(max-width:680px){
+  .topline .utility-right .rt-manager-label{display:none!important}
+  header .head .rt-brand-contact{
+    padding:6px 8px!important;
+    gap:2px!important;
+  }
+  header .head .rt-brand-contact .rt-brand-manager{
+    font-size:10px!important;
+    line-height:1.7!important;
+  }
+  header .head .rt-brand-contact>a[href^="tel:"] strong{
+    color:#ffe3a0!important;
+    font-size:13px!important;
+  }
+}
+
+
+/* Shipping and payment guide: high-contrast readable typography in both themes. */
+#shipping-payment.rt-shipping-payment{
+  color:#f7f3e8!important;
+  background:linear-gradient(135deg,#111d2d 0%,#24364b 58%,#172638 100%)!important;
+  border:1px solid rgba(218,184,112,.55)!important;
+  border-radius:20px!important;
+  padding:clamp(18px,3vw,30px)!important;
+  box-shadow:0 12px 30px rgba(8,18,32,.18)!important;
+}
+#shipping-payment .rt-guide-head>span{
+  display:inline-block!important;
+  color:#f3d58d!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+}
+#shipping-payment .rt-guide-head h2{
+  color:#fff!important;
+  font-size:clamp(21px,3vw,28px)!important;
+  font-weight:900!important;
+  line-height:1.7!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.35)!important;
+}
+#shipping-payment .rt-guide-head p{
+  color:#e2e9f1!important;
+  font-size:14px!important;
+  font-weight:600!important;
+  line-height:2!important;
+}
+#shipping-payment .rt-guide-grid article{
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+  border:1px solid rgba(226,196,133,.34)!important;
+  border-radius:15px!important;
+  padding:16px!important;
+  color:#f7f3e8!important;
+}
+#shipping-payment .rt-guide-grid article>b{
+  display:inline-grid!important;
+  place-items:center!important;
+  width:34px!important;height:34px!important;
+  border-radius:50%!important;
+  background:linear-gradient(135deg,#f8e4ad,#c69a4c)!important;
+  color:#263244!important;
+  font-size:16px!important;
+  font-weight:900!important;
+}
+#shipping-payment .rt-guide-grid article h3{
+  color:#ffe3a0!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+}
+#shipping-payment .rt-guide-grid article p{
+  color:#f0f3f7!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  line-height:2.05!important;
+  opacity:1!important;
+}
+#shipping-payment .rt-payment-note{
+  color:#f5f0e5!important;
+  background:rgba(5,13,24,.48)!important;
+  border:1px solid rgba(218,184,112,.38)!important;
+  border-radius:12px!important;
+  padding:12px 15px!important;
+  font-size:12px!important;
+  line-height:2!important;
+}
+#shipping-payment .rt-payment-note strong{color:#ffe09a!important;font-weight:900!important}
+@media(max-width:600px){
+  #shipping-payment.rt-shipping-payment{padding:16px 12px!important;border-radius:15px!important}
+  #shipping-payment .rt-guide-head p{font-size:12px!important}
+  #shipping-payment .rt-guide-grid article{padding:13px!important}
+  #shipping-payment .rt-guide-grid article h3{font-size:14px!important}
+  #shipping-payment .rt-guide-grid article p{font-size:12px!important;line-height:1.95!important}
+}
+
+
+/* FAQ and footer: stronger contrast, tighter spacing, responsive compact layout. */
+#faq.section{
+  width:min(100% - 28px,1120px)!important;
+  margin:22px auto!important;
+  padding:clamp(14px,2.2vw,22px)!important;
+  color:#f7f3e9!important;
+  background:linear-gradient(135deg,#152235 0%,#26384d 55%,#18283b 100%)!important;
+  border:1px solid rgba(218,184,112,.52)!important;
+  border-radius:17px!important;
+  box-shadow:0 10px 26px rgba(7,17,30,.16)!important;
+}
+#faq .section-head{margin:0 0 10px!important}
+#faq .section-head h2{
+  color:#ffe2a0!important;font-size:clamp(18px,2.3vw,23px)!important;
+  font-weight:900!important;line-height:1.6!important;
+}
+#faq .section-head p{color:#e5ebf2!important;font-size:12px!important;line-height:1.8!important;margin:2px 0 0!important}
+#faq .faq-list{display:grid!important;gap:7px!important}
+#faq .faq-list details{
+  margin:0!important;padding:0 12px!important;
+  color:#f7f3e9!important;
+  background:rgba(255,255,255,.075)!important;
+  border:1px solid rgba(226,196,133,.30)!important;
+  border-radius:10px!important;
+}
+#faq .faq-list summary{
+  padding:10px 2px!important;min-height:0!important;
+  color:#fff!important;font-size:13px!important;font-weight:800!important;
+  line-height:1.8!important;cursor:pointer!important;
+}
+#faq .faq-list details[open]{background:rgba(255,255,255,.11)!important;border-color:rgba(235,204,139,.58)!important}
+#faq .faq-list details p{
+  margin:0!important;padding:0 2px 10px!important;
+  color:#e8edf4!important;font-size:12px!important;font-weight:500!important;
+  line-height:1.95!important;opacity:1!important;
+}
+#contact footer,#contact{color:#f4f0e6!important}
+#contact .footgrid{gap:clamp(14px,2vw,24px)!important;padding-block:22px!important}
+#contact .footgrid>div{min-width:0!important;padding:0!important}
+#contact .footgrid h3{
+  color:#f2d38b!important;font-size:15px!important;font-weight:900!important;
+  line-height:1.7!important;margin:0 0 8px!important;
+}
+#contact .footgrid p{
+  color:#e8edf3!important;font-size:12px!important;font-weight:500!important;
+  line-height:1.85!important;margin:4px 0!important;overflow-wrap:anywhere!important;
+}
+#contact .footgrid a{color:#ffe2a0!important;font-weight:700!important;text-decoration-color:rgba(255,226,160,.45)!important}
+#contact .footgrid a:hover{color:#fff!important;text-decoration:underline!important}
+#contact .copyright{color:#dce3eb!important;font-size:11px!important;line-height:1.8!important;padding:10px 0!important;border-top:1px solid rgba(218,184,112,.25)!important}
+@media(max-width:680px){
+  #faq.section{width:calc(100% - 20px)!important;margin:14px auto!important;padding:13px 10px!important;border-radius:13px!important}
+  #faq .section-head{margin-bottom:8px!important}
+  #faq .section-head h2{font-size:18px!important}
+  #faq .section-head p{font-size:11px!important}
+  #faq .faq-list{gap:6px!important}
+  #faq .faq-list details{padding-inline:10px!important;border-radius:9px!important}
+  #faq .faq-list summary{padding:9px 1px!important;font-size:12px!important}
+  #faq .faq-list details p{font-size:11px!important;line-height:1.9!important;padding-bottom:9px!important}
+  #contact .footgrid{grid-template-columns:1fr!important;gap:13px!important;padding-block:17px!important}
+  #contact .footgrid h3{font-size:14px!important;margin-bottom:5px!important}
+  #contact .footgrid p{font-size:11px!important;line-height:1.8!important;margin:3px 0!important}
+  #contact .copyright{font-size:10px!important;padding:8px 0!important}
+}
+
+
+/* Price filter panel: polished compact controls with clear Persian labels. */
+#products .rt-price-filter{
+  width:min(100%,780px)!important;
+  margin:10px 0 14px!important;
+  padding:10px 12px!important;
+  display:flex!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:flex-start!important;
+  gap:8px 10px!important;
+  color:#f7f3e9!important;
+  background:linear-gradient(120deg,#17263a,#26394f)!important;
+  border:1px solid rgba(218,184,112,.48)!important;
+  border-radius:13px!important;
+  box-shadow:0 6px 16px rgba(8,18,32,.12)!important;
+}
+#products .rt-price-filter>strong{
+  flex:0 0 auto!important;display:block!important;
+  color:#f4d995!important;font-size:12px!important;
+  font-weight:900!important;line-height:1.7!important;
+  margin-inline-end:3px!important;
+}
+#products .rt-price-filter>label{
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;gap:6px!important;
+  color:#e8edf4!important;font-size:11px!important;
+  font-weight:800!important;white-space:nowrap!important;
+}
+#products .rt-price-filter input{
+  width:125px!important;max-width:32vw!important;
+  min-height:36px!important;padding:6px 9px!important;
+  color:#243247!important;background:#fff!important;
+  border:1px solid #d7c18d!important;border-radius:8px!important;
+  font:700 12px/1.5 inherit!important;outline:none!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.05)!important;
+}
+#products .rt-price-filter input::placeholder{color:#788596!important;opacity:1!important}
+#products .rt-price-filter input:focus{
+  border-color:#f0cc79!important;
+  box-shadow:0 0 0 3px rgba(232,194,111,.2)!important;
+}
+#products #clearProductFilters{
+  min-height:35px!important;padding:7px 12px!important;
+  color:#2d2617!important;
+  background:linear-gradient(135deg,#f5e2b1,#cba65e)!important;
+  border:1px solid #e1c27d!important;border-radius:8px!important;
+  font-size:11px!important;font-weight:900!important;
+  white-space:nowrap!important;cursor:pointer!important;
+}
+#products #clearProductFilters:hover{filter:brightness(1.06)!important}
+#products #priceFilterHint{
+  flex:1 0 100%!important;display:block!important;
+  margin:0!important;padding-inline-start:2px!important;
+  color:#dce5ef!important;font-size:10px!important;
+  font-weight:500!important;line-height:1.7!important;
+}
+@media(max-width:600px){
+  #products .rt-price-filter{
+    width:100%!important;margin:8px 0 12px!important;
+    padding:9px!important;gap:7px!important;
+    border-radius:11px!important;
+  }
+  #products .rt-price-filter>strong{
+    flex:1 0 100%!important;font-size:11px!important;
+  }
+  #products .rt-price-filter>label{
+    flex:1 1 calc(50% - 8px)!important;
+    min-width:0!important;justify-content:space-between!important;
+    gap:4px!important;font-size:10px!important;
+  }
+  #products .rt-price-filter input{
+    width:min(100%,116px)!important;max-width:100%!important;
+    min-width:0!important;min-height:35px!important;
+    padding:6px 7px!important;font-size:11px!important;
+  }
+  #products #clearProductFilters{
+    flex:1 0 100%!important;min-height:34px!important;
+    margin-top:1px!important;
+  }
+  #products #priceFilterHint{font-size:10px!important;line-height:1.65!important}
+}
