@@ -81,3 +81,13 @@
  .rt-slide-copy{padding:5px 0}
  .rt-slide-kicker{padding:2px 6px}
 }
+
+/* Remove the decorative image tiles behind real product photos in the hero */
+.rt-slide-visual img,.rt-slide-visual img+img{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ padding:0!important;
+ filter:drop-shadow(0 18px 22px rgba(0,0,0,.42));
+}
