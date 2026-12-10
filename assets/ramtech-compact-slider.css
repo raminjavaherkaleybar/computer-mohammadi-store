@@ -49,3 +49,35 @@
  .rt-slider-dots button.is-active{width:17px}
 }
 @media(prefers-reduced-motion:reduce){.rt-slide,.rt-slider-dots button{transition:none!important}.rt-slider.is-playing .rt-slider-progress span{animation:none!important}}
+
+/* Premium tech-art backdrop: circuit traces, glass geometry, glow rings */
+.rt-slider{background:#0b1421!important;border-color:rgba(224,190,119,.78)!important;box-shadow:0 18px 42px rgba(8,15,27,.28),inset 0 1px rgba(255,255,255,.16)!important}
+.rt-slide{isolation:isolate;overflow:hidden}
+.rt-slide:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;opacity:.72;background:
+ radial-gradient(circle at 76% 48%,transparent 0 17%,rgba(255,255,255,.11) 17.2% 17.5%,transparent 17.8% 25%,rgba(255,255,255,.07) 25.2% 25.5%,transparent 25.8%),
+ linear-gradient(135deg,transparent 0 34%,rgba(255,255,255,.055) 34.2% 34.5%,transparent 34.7% 100%),
+ repeating-linear-gradient(90deg,transparent 0 42px,rgba(255,255,255,.035) 43px 44px),
+ repeating-linear-gradient(0deg,transparent 0 42px,rgba(255,255,255,.025) 43px 44px)}
+.rt-slide:after{content:"";position:absolute;z-index:0;pointer-events:none;width:260px;height:260px;left:13%;top:-155px;border:1px solid rgba(226,196,135,.23);border-radius:50%;box-shadow:0 0 0 18px rgba(226,196,135,.035),0 0 0 38px rgba(226,196,135,.025),0 0 55px rgba(109,184,220,.16);transform:rotate(-25deg)}
+.rt-slide:nth-child(2):before{background:
+ radial-gradient(circle at 78% 52%,transparent 0 20%,rgba(113,211,239,.22) 20.2% 20.5%,transparent 20.8% 29%,rgba(113,211,239,.12) 29.2% 29.5%,transparent 29.8%),
+ linear-gradient(35deg,transparent 0 43%,rgba(91,204,229,.13) 43.2% 43.5%,transparent 43.7%),
+ repeating-linear-gradient(90deg,transparent 0 38px,rgba(120,210,239,.045) 39px 40px)}
+.rt-slide:nth-child(3):before{background:
+ radial-gradient(circle at 76% 48%,transparent 0 16%,rgba(203,171,242,.23) 16.2% 16.5%,transparent 16.8% 27%,rgba(203,171,242,.11) 27.2% 27.5%,transparent 27.8%),
+ repeating-linear-gradient(135deg,transparent 0 27px,rgba(211,188,244,.06) 28px 29px)}
+.rt-slide:nth-child(4):before{background:
+ radial-gradient(circle at 77% 49%,transparent 0 18%,rgba(236,199,127,.23) 18.2% 18.5%,transparent 18.8% 30%,rgba(236,199,127,.11) 30.2% 30.5%,transparent 30.8%),
+ linear-gradient(135deg,transparent 0 47%,rgba(236,199,127,.1) 47.2% 47.5%,transparent 47.7%),
+ repeating-linear-gradient(45deg,transparent 0 31px,rgba(255,255,255,.035) 32px 33px)}
+.rt-slide-copy,.rt-slide-visual{z-index:2}
+.rt-slide-copy{padding:10px 0}
+.rt-slide-visual img{box-shadow:0 18px 36px rgba(0,0,0,.4),0 0 0 5px rgba(255,255,255,.035);border-color:rgba(255,255,255,.62)}
+.rt-slide-kicker{padding:4px 10px;border:1px solid rgba(232,205,151,.36);border-radius:999px;background:rgba(10,17,27,.32);backdrop-filter:blur(8px)}
+.rt-slider-arrow{backdrop-filter:blur(8px);box-shadow:0 4px 14px #0005}
+.rt-slider-dots button{box-shadow:0 1px 5px #0007}
+@media(max-width:600px){
+ .rt-slide:after{width:180px;height:180px;left:7%;top:-105px;box-shadow:0 0 0 12px rgba(226,196,135,.035),0 0 0 25px rgba(226,196,135,.025),0 0 35px rgba(109,184,220,.14)}
+ .rt-slide-copy{padding:5px 0}
+ .rt-slide-kicker{padding:2px 6px}
+}
