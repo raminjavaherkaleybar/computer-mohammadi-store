@@ -153,3 +153,14 @@
  .rt-slide-visual{padding:5px 7px 5px 0!important}
  .rt-slide-visual img{max-height:140px!important}
 }
+
+
+/* Hero-only correction: let the white photo field blend into the slide background.
+   This selector is intentionally scoped to the main four-slide banner only. */
+.rt-slide-visual{isolation:auto!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.rt-slide-visual img,.rt-slide-visual img+img{
+ mix-blend-mode:multiply!important;
+ background:transparent!important;border:0!important;outline:0!important;
+ border-radius:0!important;box-shadow:none!important;padding:0!important;
+ object-fit:contain!important;filter:drop-shadow(0 16px 18px rgba(0,0,0,.4))!important;
+}
