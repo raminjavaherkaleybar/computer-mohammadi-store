@@ -395,3 +395,84 @@ header .head .rt-brand-contact .rt-brand-manager{
   #contact .footgrid p{font-size:11px!important;line-height:1.8!important;margin:3px 0!important}
   #contact .copyright{font-size:10px!important;padding:8px 0!important}
 }
+
+
+/* Price filter panel: polished compact controls with clear Persian labels. */
+#products .rt-price-filter{
+  width:min(100%,780px)!important;
+  margin:10px 0 14px!important;
+  padding:10px 12px!important;
+  display:flex!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:flex-start!important;
+  gap:8px 10px!important;
+  color:#f7f3e9!important;
+  background:linear-gradient(120deg,#17263a,#26394f)!important;
+  border:1px solid rgba(218,184,112,.48)!important;
+  border-radius:13px!important;
+  box-shadow:0 6px 16px rgba(8,18,32,.12)!important;
+}
+#products .rt-price-filter>strong{
+  flex:0 0 auto!important;display:block!important;
+  color:#f4d995!important;font-size:12px!important;
+  font-weight:900!important;line-height:1.7!important;
+  margin-inline-end:3px!important;
+}
+#products .rt-price-filter>label{
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;gap:6px!important;
+  color:#e8edf4!important;font-size:11px!important;
+  font-weight:800!important;white-space:nowrap!important;
+}
+#products .rt-price-filter input{
+  width:125px!important;max-width:32vw!important;
+  min-height:36px!important;padding:6px 9px!important;
+  color:#243247!important;background:#fff!important;
+  border:1px solid #d7c18d!important;border-radius:8px!important;
+  font:700 12px/1.5 inherit!important;outline:none!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.05)!important;
+}
+#products .rt-price-filter input::placeholder{color:#788596!important;opacity:1!important}
+#products .rt-price-filter input:focus{
+  border-color:#f0cc79!important;
+  box-shadow:0 0 0 3px rgba(232,194,111,.2)!important;
+}
+#products #clearProductFilters{
+  min-height:35px!important;padding:7px 12px!important;
+  color:#2d2617!important;
+  background:linear-gradient(135deg,#f5e2b1,#cba65e)!important;
+  border:1px solid #e1c27d!important;border-radius:8px!important;
+  font-size:11px!important;font-weight:900!important;
+  white-space:nowrap!important;cursor:pointer!important;
+}
+#products #clearProductFilters:hover{filter:brightness(1.06)!important}
+#products #priceFilterHint{
+  flex:1 0 100%!important;display:block!important;
+  margin:0!important;padding-inline-start:2px!important;
+  color:#dce5ef!important;font-size:10px!important;
+  font-weight:500!important;line-height:1.7!important;
+}
+@media(max-width:600px){
+  #products .rt-price-filter{
+    width:100%!important;margin:8px 0 12px!important;
+    padding:9px!important;gap:7px!important;
+    border-radius:11px!important;
+  }
+  #products .rt-price-filter>strong{
+    flex:1 0 100%!important;font-size:11px!important;
+  }
+  #products .rt-price-filter>label{
+    flex:1 1 calc(50% - 8px)!important;
+    min-width:0!important;justify-content:space-between!important;
+    gap:4px!important;font-size:10px!important;
+  }
+  #products .rt-price-filter input{
+    width:min(100%,116px)!important;max-width:100%!important;
+    min-width:0!important;min-height:35px!important;
+    padding:6px 7px!important;font-size:11px!important;
+  }
+  #products #clearProductFilters{
+    flex:1 0 100%!important;min-height:34px!important;
+    margin-top:1px!important;
+  }
+  #products #priceFilterHint{font-size:10px!important;line-height:1.65!important}
+}
