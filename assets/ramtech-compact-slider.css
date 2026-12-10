@@ -108,3 +108,48 @@
 @media(max-width:600px){
  .rt-slide-visual img,.rt-slide-visual img+img{padding:0!important;border:0!important;box-shadow:none!important}
 }
+
+
+/* RAM TECH hero: product cutout presentation on one unified banner backdrop */
+.rt-slider{background:#0b1421!important}
+.rt-slide,
+.rt-slide:nth-child(2),
+.rt-slide:nth-child(3),
+.rt-slide:nth-child(4){
+ background:
+  radial-gradient(ellipse at 76% 48%,rgba(220,190,126,.13),transparent 42%),
+  linear-gradient(112deg,#111b2a 0%,#26364a 54%,#0b1421 100%)!important;
+}
+.rt-slide:before{
+ opacity:.62!important;
+ background:
+  radial-gradient(circle at 76% 48%,transparent 0 17%,rgba(255,255,255,.09) 17.2% 17.5%,transparent 17.8% 25%,rgba(255,255,255,.055) 25.2% 25.5%,transparent 25.8%),
+  repeating-linear-gradient(90deg,transparent 0 42px,rgba(255,255,255,.028) 43px 44px),
+  repeating-linear-gradient(0deg,transparent 0 42px,rgba(255,255,255,.02) 43px 44px)!important;
+}
+.rt-slide-visual{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ padding:8px 18px 8px 0!important;
+}
+.rt-slide-visual img,
+.rt-slide-visual img+img{
+ display:block!important;
+ background:transparent!important;
+ border:0!important;
+ outline:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ padding:0!important;
+ mix-blend-mode:multiply!important;
+ object-fit:contain!important;
+ filter:drop-shadow(0 16px 18px rgba(0,0,0,.4))!important;
+}
+.rt-slide-visual-duo{gap:0!important}
+.rt-slide-visual-duo img{width:53%!important}
+.rt-slide-visual-duo img+img{width:46%!important;margin-right:-10px!important}
+@media(max-width:600px){
+ .rt-slide-visual{padding:5px 7px 5px 0!important}
+ .rt-slide-visual img{max-height:140px!important}
+}
