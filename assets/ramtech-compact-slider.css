@@ -164,3 +164,28 @@
  border-radius:0!important;box-shadow:none!important;padding:0!important;
  object-fit:contain!important;filter:drop-shadow(0 16px 18px rgba(0,0,0,.4))!important;
 }
+
+
+/* Final hero photo blend: applies ONLY to the four main banner images */
+.rt-slide-visual{
+ background:linear-gradient(112deg,#111b2a 0%,#26364a 54%,#0b1421 100%)!important;
+ border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+ isolation:isolate!important;
+}
+.rt-slide-visual img{
+ display:block!important;
+ mix-blend-mode:darken!important;
+ background:transparent!important;
+ border:0!important;outline:0!important;border-radius:0!important;
+ box-shadow:none!important;padding:0!important;
+ filter:drop-shadow(0 14px 18px rgba(0,0,0,.38))!important;
+}
+#rtHeaderGuide{
+ display:inline-flex;align-items:center;justify-content:center;min-height:40px;
+ padding:8px 13px;border:1px solid #c6a45e;border-radius:11px;
+ background:linear-gradient(135deg,#f3dfb0,#c59b50);color:#302713;
+ font-weight:850;text-decoration:none;white-space:nowrap;
+}
+@media(max-width:600px){
+ #rtHeaderGuide{min-height:36px;padding:6px 9px;font-size:11px}
+}
