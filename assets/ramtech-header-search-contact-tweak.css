@@ -476,3 +476,32 @@ header .head .rt-brand-contact .rt-brand-manager{
   }
   #products #priceFilterHint{font-size:10px!important;line-height:1.65!important}
 }
+
+
+/* Compact shipping/payment guide cards and section spacing. */
+#shipping-payment.rt-shipping-payment{
+  width:min(100% - 32px,1080px)!important;
+  margin:18px auto!important;
+  padding:18px 20px!important;
+  border-radius:16px!important;
+}
+#shipping-payment .rt-guide-head{margin:0 0 12px!important}
+#shipping-payment .rt-guide-head>span{font-size:11px!important;line-height:1.55!important}
+#shipping-payment .rt-guide-head h2{font-size:clamp(18px,2.2vw,23px)!important;line-height:1.45!important;margin:3px 0 4px!important}
+#shipping-payment .rt-guide-head p{font-size:12px!important;line-height:1.7!important;margin:0!important}
+#shipping-payment .rt-guide-grid{gap:10px!important}
+#shipping-payment .rt-guide-grid article{padding:11px 12px!important;border-radius:11px!important}
+#shipping-payment .rt-guide-grid article>b{width:27px!important;height:27px!important;font-size:13px!important}
+#shipping-payment .rt-guide-grid article h3{font-size:14px!important;line-height:1.5!important;margin:6px 0 3px!important}
+#shipping-payment .rt-guide-grid article p{font-size:12px!important;line-height:1.75!important;margin:0!important}
+#shipping-payment .rt-payment-note{margin-top:10px!important;padding:9px 11px!important;border-radius:9px!important;font-size:11px!important;line-height:1.75!important}
+@media(max-width:600px){
+  #shipping-payment.rt-shipping-payment{width:calc(100% - 20px)!important;margin:12px auto!important;padding:12px 10px!important;border-radius:12px!important}
+  #shipping-payment .rt-guide-head{margin-bottom:9px!important}
+  #shipping-payment .rt-guide-head h2{font-size:17px!important}
+  #shipping-payment .rt-guide-grid{gap:8px!important}
+  #shipping-payment .rt-guide-grid article{padding:9px!important}
+  #shipping-payment .rt-guide-grid article h3{font-size:13px!important;margin:4px 0 2px!important}
+  #shipping-payment .rt-guide-grid article p{font-size:11px!important;line-height:1.7!important}
+  #shipping-payment .rt-payment-note{padding:8px 9px!important;font-size:10.5px!important}
+}
