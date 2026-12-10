@@ -1,0 +1,44 @@
+/* RAM TECH — high-visibility Signature Atelier v2 */
+:root{--rt-gold:#e7c77f;--rt-gold-bright:#ffe8ad;--rt-ink:#090e16;--rt-panel:#121d2b;--rt-panel-hi:#1b2a3c;--rt-line:rgba(231,199,127,.42)}
+html,body{background:#080d15!important;color:#f5f2eb!important}
+body{background-image:radial-gradient(ellipse at 12% 4%,rgba(231,199,127,.20),transparent 28%),radial-gradient(ellipse at 90% 24%,rgba(79,125,170,.16),transparent 30%),linear-gradient(145deg,#070b12 0%,#142235 48%,#080d15 100%)!important;background-attachment:fixed!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(231,199,127,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(231,199,127,.08) 1px,transparent 1px);background-size:52px 52px}
+.topline,header,header nav{background:linear-gradient(105deg,#080d15 0%,#26364a 50%,#0b111b 100%)!important;color:#fff!important;border-color:rgba(231,199,127,.5)!important}
+header{box-shadow:0 12px 38px #0009!important;border-bottom:2px solid rgba(231,199,127,.58)!important}
+.brand-logo{filter:drop-shadow(0 0 12px rgba(231,199,127,.38))}
+.navlinks a{color:#f5ead1!important;border:1px solid transparent!important}
+.navlinks a:hover,.navlinks a:focus-visible{background:linear-gradient(135deg,#f6dfaa,#bd9144)!important;color:#17120a!important;border-color:#ffe8ad!important}
+#home.rt-showcase{padding:18px!important;margin-top:22px!important;margin-bottom:24px!important;border:1px solid rgba(231,199,127,.65)!important;border-radius:26px!important;background:linear-gradient(135deg,#1d2b3d,#0b121d 58%,#342817)!important;box-shadow:0 22px 55px #0009,0 0 0 5px rgba(231,199,127,.07)!important;overflow:hidden}
+#home .rt-slider{border-radius:20px!important;background:linear-gradient(120deg,#101a28,#25374b 60%,#17130d)!important}
+#home .rt-slide-copy{padding:clamp(22px,4vw,48px)!important}
+#home .rt-slide-kicker{display:inline-flex!important;padding:7px 13px!important;border:1px solid #e7c77f!important;border-radius:999px!important;background:#e7c77f20!important;color:#ffe8ad!important}
+#home .rt-slide-copy h1,#home .rt-slide-copy h2{color:#fff4d8!important;text-shadow:0 3px 18px #0009!important}
+#home .rt-slide-copy p{color:#d8e0e9!important}
+#home .rt-slide-copy>a{display:inline-flex!important;margin-top:14px!important;padding:12px 22px!important;border-radius:12px!important;background:linear-gradient(120deg,#ffedc2,#c89a4c)!important;color:#201707!important;border:1px solid #ffe6a9!important;box-shadow:0 9px 24px #0006!important}
+#home .rt-slide-visual{background:radial-gradient(ellipse at center,#40546a 0%,#172434 58%,#0b111b 100%)!important;border:1px solid rgba(231,199,127,.25)!important;border-radius:18px!important}
+.catalog-search-wrap,.catalog-search.rt-search-wrap{background:linear-gradient(120deg,#1c2a3c,#0b121d)!important;border:1px solid #d6b66e!important;border-radius:18px!important;box-shadow:0 12px 32px #0007!important;padding:12px!important}
+.catalog-search input{min-height:50px!important;background:#080e17!important;border:1px solid #e7c77f!important;color:#fff!important}
+.section-head{border-bottom:1px solid rgba(231,199,127,.35)!important;padding-bottom:12px!important}
+.section-head h2,.rt-motion-heading h2{color:#ffe8ad!important}
+.section-head h2:after,.rt-motion-heading h2:after{content:"";display:block;width:64px;height:3px;margin-top:9px;border-radius:5px;background:linear-gradient(90deg,#ffe8ad,#a77b32)}
+#categories .cat,.cat{background:linear-gradient(150deg,#23344a,#101925)!important;border:1px solid rgba(231,199,127,.48)!important;border-radius:20px!important;box-shadow:0 12px 28px #0007!important;color:#fff!important;overflow:hidden!important}
+#categories .cat:hover,.cat:hover{transform:translateY(-5px)!important;border-color:#ffe8ad!important;box-shadow:0 18px 34px #0009,0 0 0 2px #e7c77f33!important}
+.cat-art{background:radial-gradient(ellipse at center,#45566a,#101925)!important;border-bottom:1px solid #e7c77f55!important}
+.cat strong{color:#ffe8ad!important}
+#productGrid .product,.product-card,.product{background:linear-gradient(150deg,#1d2b3d,#0d1520)!important;border:1px solid rgba(231,199,127,.42)!important;border-radius:20px!important;box-shadow:0 14px 32px #0008!important;color:#f4f1e9!important;overflow:hidden!important}
+#productGrid .product:hover,.product:hover{transform:translateY(-4px)!important;border-color:#ffe8ad!important;box-shadow:0 20px 40px #000a,0 0 0 2px #e7c77f30!important}
+.product-visual,.product-image,.product .image-wrap{background:linear-gradient(145deg,#26374b,#111b29)!important;border-bottom:1px solid #e7c77f44!important}
+.product h3,.product-card h3,.product-title{color:#fff0c9!important}
+.price,.product-price,.product .price{color:#ffe09a!important;font-weight:900!important}
+.product-actions .add,.add,.btn-primary{background:linear-gradient(120deg,#ffedc2,#c89a4c)!important;color:#211807!important;border:1px solid #ffe6a9!important;border-radius:12px!important;font-weight:900!important}
+.product-actions .detail,.detail,.btn-ghost{background:linear-gradient(145deg,#2a3c52,#172536)!important;color:#f5e9cf!important;border:1px solid #d8b86f!important;border-radius:12px!important}
+#rt12CatalogFilters,.toolbar,.filters{background:linear-gradient(145deg,#1a293b,#0d1520)!important;border:1px solid #d8b86f55!important;border-radius:18px!important;color:#f5f2eb!important}
+#rt12CatalogFilters label{color:#f5e9cf!important}
+#rt12CatalogFilters input,#rt12CatalogFilters select,main input,main select,main textarea{background:#080e17!important;color:#fff!important;border:1px solid #b99551!important;border-radius:10px!important}
+.rt-featured-stage,.rt-motion-section,.rt-shipping-payment,#shipping-payment,#benefits,#customer-reviews,#faq{color:#f5f2eb!important}
+.rt-featured-stage{background:linear-gradient(125deg,#24364b,#0c1420 65%,#302619)!important;border:1px solid #d8b86f!important;border-radius:24px!important;box-shadow:0 18px 42px #0008!important}
+.rt-featured-label,.rt-featured-category{color:#ffe8ad!important}
+footer,.footer,.site-footer{background:linear-gradient(145deg,#070c13,#1a293a)!important;color:#e8edf4!important;border-top:2px solid #d8b86f!important}
+footer a,.footer a,.site-footer a{color:#ffe1a0!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffe8ad!important;outline-offset:3px!important}
+@media(max-width:700px){#home.rt-showcase{padding:8px!important;border-radius:18px!important}#home .rt-slide-copy{padding:18px!important}.cat,.product{border-radius:15px!important}}
