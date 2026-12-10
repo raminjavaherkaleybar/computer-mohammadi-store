@@ -91,3 +91,20 @@
  padding:0!important;
  filter:drop-shadow(0 18px 22px rgba(0,0,0,.42));
 }
+
+/* Product-only hero rendering: remove the white JPEG photo field visually */
+.rt-slide-visual{isolation:isolate;overflow:visible}
+.rt-slide-visual img,.rt-slide-visual img+img{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  object-fit:contain!important;
+  mix-blend-mode:multiply!important;
+  filter:drop-shadow(0 16px 18px rgba(0,0,0,.38))!important;
+}
+.rt-slide-visual-duo img{mix-blend-mode:multiply!important}
+@media(max-width:600px){
+ .rt-slide-visual img,.rt-slide-visual img+img{padding:0!important;border:0!important;box-shadow:none!important}
+}
