@@ -1,0 +1,59 @@
+/* RAM TECH premium hero refresh — visual-only, responsive, no store logic changes */
+#home.hero{width:min(1240px,94%);padding:26px 0 24px}
+#home .hero-box{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+ align-items:center;gap:clamp(18px,3vw,42px);min-height:440px;padding:clamp(28px,4.2vw,58px);
+ overflow:hidden;border:1px solid rgba(220,190,126,.72)!important;border-radius:30px!important;
+ color:#f8f5ed;background:
+ radial-gradient(ellipse at 18% 82%,rgba(196,158,83,.20),transparent 35%),
+ radial-gradient(ellipse at 78% 12%,rgba(255,255,255,.10),transparent 32%),
+ linear-gradient(125deg,#111419 0%,#24272d 52%,#11151b 100%)!important;
+ box-shadow:0 28px 75px rgba(13,15,19,.22),inset 0 1px rgba(255,255,255,.15)!important
+}
+#home .hero-box:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;background:linear-gradient(115deg,transparent 0 47%,rgba(230,204,150,.13) 48%,transparent 49% 100%),repeating-linear-gradient(0deg,transparent 0 54px,rgba(255,255,255,.025) 55px 56px)}
+#home .hero-box:after{content:"";position:absolute;inset:12px;border:1px solid rgba(235,214,170,.20);border-radius:21px;pointer-events:none}
+#home .hero-copy{position:relative;z-index:2;max-width:590px}
+#home .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(225,198,143,.55)!important;border-radius:999px;background:rgba(222,190,123,.10)!important;color:#f0d9a8!important;font-size:12px;font-weight:800;letter-spacing:.1px}
+#home .eyebrow:before{content:"✦";color:#e5c27e}
+#home .hero h1{margin:18px 0 5px;color:#fff!important;font-size:clamp(30px,4vw,49px);line-height:1.45;letter-spacing:-1px;text-shadow:0 7px 28px #0008}
+#home .hero-brand-name{display:inline-flex;align-items:center;gap:12px;margin:4px 0 17px;padding:5px 16px 7px;border:1px solid rgba(229,204,155,.45);border-radius:13px;background:linear-gradient(110deg,rgba(255,255,255,.10),rgba(205,170,103,.13));color:#f2dfb6!important;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+#home .hero-brand-name .brand-en{font-size:clamp(19px,2.4vw,28px);font-weight:1000;letter-spacing:2px;color:#f1dba9}
+#home .hero-brand-name .brand-fa{font-size:17px;font-weight:900;color:#fff}
+#home .hero-benefits{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 23px}
+#home .hero-benefits span{padding:7px 11px;border:1px solid rgba(236,219,182,.24);border-radius:999px;background:rgba(255,255,255,.065);color:#eee2c6!important;font-size:11px;font-weight:700}
+#home .hero-cta{display:flex;gap:11px;flex-wrap:wrap}
+#home .hero-cta a{min-height:48px;padding:11px 20px;border-radius:13px;font-size:13px;font-weight:900}
+#home .hero .btn-primary{background:linear-gradient(135deg,#f2dfb2,#c7a15a 58%,#a77e38)!important;color:#211b11!important;border:1px solid #f4e3bb!important;box-shadow:0 10px 24px rgba(194,154,82,.24)!important}
+#home .hero .btn-ghost{background:rgba(255,255,255,.07)!important;color:#f6e8c9!important;border:1px solid rgba(232,207,157,.55)!important}
+#home .hero-art{position:relative;z-index:1;display:grid;place-items:center;min-height:330px;overflow:visible}
+#home .hero-products{position:relative;display:grid;grid-template-columns:repeat(3,minmax(78px,1fr));grid-template-rows:repeat(2,128px);gap:12px;width:min(100%,480px);padding:23px;border:1px solid rgba(229,204,155,.32);border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035));box-shadow:0 25px 55px #0006,inset 0 1px #ffffff22;backdrop-filter:blur(8px)}
+#home .hero-products:before{content:"RAM TECH";position:absolute;top:-13px;right:24px;padding:3px 12px;border:1px solid #d6b879;border-radius:999px;background:#1b1d21;color:#e8d2a4;font-size:10px;font-weight:900;letter-spacing:2px}
+#home .hero-products img{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;max-width:100%;object-fit:contain;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:17px;background:linear-gradient(145deg,#fff,#e9e7e1);box-shadow:0 12px 24px #0005;transform:none!important;filter:drop-shadow(0 7px 8px #0002)}
+#home .hero-products img:nth-child(1){grid-column:1/3;grid-row:1/2}
+#home .hero-products img:nth-child(2){grid-column:3;grid-row:1}
+#home .hero-products img:nth-child(3){grid-column:1;grid-row:2}
+#home .hero-products img:nth-child(4){grid-column:2;grid-row:2}
+#home .hero-products img:nth-child(5){grid-column:3;grid-row:2}
+#home .hero-products img:nth-child(6){display:none}
+#home .hero-products:after{content:"ACCESSORIES • MOBILE • COMPUTER";position:absolute;bottom:-13px;left:22px;padding:3px 10px;border:1px solid rgba(220,190,126,.4);border-radius:999px;background:#191c21;color:#d9c394;font-size:9px;letter-spacing:1.1px}
+@media(max-width:760px){
+ #home.hero{width:94%;padding:13px 0 18px}
+ #home .hero-box{grid-template-columns:1fr;gap:15px;min-height:0;padding:27px 19px 25px;border-radius:22px!important}
+ #home .hero-box:after{inset:8px;border-radius:15px}
+ #home .hero-copy{text-align:center;margin:auto}
+ #home .eyebrow{font-size:10px;padding:5px 11px}
+ #home .hero h1{margin:11px 0 3px;font-size:clamp(25px,7vw,34px)}
+ #home .hero-brand-name{margin:4px auto 10px;padding:4px 12px}
+ #home .hero-brand-name .brand-en{font-size:20px}
+ #home .hero-brand-name .brand-fa{font-size:14px}
+ #home .hero-benefits{justify-content:center;gap:6px;margin:9px 0 15px}
+ #home .hero-benefits span{font-size:9px;padding:5px 8px}
+ #home .hero-cta{justify-content:center;gap:8px}
+ #home .hero-cta a{min-height:42px;padding:9px 13px;font-size:11px}
+ #home .hero-art{min-height:0;padding:4px 0 5px}
+ #home .hero-products{width:min(100%,390px);grid-template-rows:repeat(2,92px);gap:8px;padding:16px;border-radius:18px}
+ #home .hero-products img{padding:8px;border-radius:12px}
+ #home .hero-products:before{right:14px;font-size:8px}
+ #home .hero-products:after{font-size:7px;left:12px}
+}
+@media(prefers-reduced-motion:reduce){#home .hero-box:before{animation:none!important}}
