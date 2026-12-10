@@ -1,0 +1,18 @@
+/* RAM TECH — full-canvas graphite finish: remove leftover white page surfaces */
+:root{color-scheme:dark;--rt-canvas:#080c13;--rt-surface:#121a25;--rt-surface-2:#182332;--rt-gold:#d9bd82;--rt-ink:#f4f0e7}
+html,body{min-height:100%;background:#080c13!important}
+body{background:radial-gradient(ellipse at 14% 8%,rgba(196,169,112,.15),transparent 30%),radial-gradient(ellipse at 88% 20%,rgba(106,132,165,.16),transparent 32%),radial-gradient(ellipse at 50% 85%,rgba(81,103,130,.12),transparent 40%),linear-gradient(135deg,#070a10 0%,#111a27 48%,#080c13 100%)!important;background-attachment:fixed!important;color:#f4f0e7!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;background-image:linear-gradient(30deg,transparent 49.4%,rgba(222,198,145,.10) 49.8%,transparent 50.2%),linear-gradient(150deg,transparent 49.4%,rgba(171,190,215,.08) 49.8%,transparent 50.2%),linear-gradient(rgba(222,232,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(222,232,245,.035) 1px,transparent 1px);background-size:220px 220px,220px 220px,44px 44px,44px 44px}
+body:after{content:"";position:fixed;z-index:-1;pointer-events:none;width:52vw;height:52vw;min-width:340px;min-height:340px;left:-20vw;bottom:-28vw;border:1px solid rgba(217,189,130,.13);border-radius:50%;box-shadow:0 0 0 38px rgba(217,189,130,.025),0 0 0 76px rgba(217,189,130,.018),inset 0 0 90px rgba(217,189,130,.035)}
+/* Transparent structural wrappers let the dark graphic canvas show through. */
+main,main>section,main>.wrap,.wrap,.container,.page,.page-wrap,.page-container,.site-main,.site-content,.main-content,.content-wrap,.content-wrapper,.section-wrap,#home,#products,#categories,#newArrivals,#contact{background-color:transparent!important}
+section.section,.section:not(#shipping-payment):not(#benefits):not(#customer-reviews):not(#faq){background-color:transparent!important}
+main .white,.bg-white,.background-white,.light-bg,.content-white,.panel-white{background:linear-gradient(145deg,rgba(27,39,54,.96),rgba(13,20,30,.97))!important;color:#f0ede6!important;border-color:rgba(217,189,130,.22)!important}
+main h1,main h2,main h3,main p,main label{ text-shadow:0 1px 12px rgba(0,0,0,.18)}
+/* Neutralize common leftover white utility blocks without touching product photography. */
+main .card:not(.product),main .info-card,main .feature-card,main .benefit-card,main .review-card,main .faq-card,main .toolbar,main .filters,main .filter-panel,main .search-panel{background:linear-gradient(145deg,#1b2736,#101823)!important;color:#f1eee7!important;border:1px solid rgba(217,189,130,.22)!important;box-shadow:0 14px 32px rgba(0,0,0,.28)!important}
+main input,main select,main textarea{background:#0b121c!important;color:#f5f1e8!important;border-color:rgba(217,189,130,.32)!important}
+main input::placeholder,main textarea::placeholder{color:#9eabba!important}
+main a:not(.btn):not([class*=button]){color:#e3c98f}
+@media(max-width:760px){body{background-attachment:scroll!important}body:before{background-size:150px 150px,150px 150px,32px 32px,32px 32px}}
+@media(prefers-reduced-motion:reduce){body{background-attachment:scroll!important}}
