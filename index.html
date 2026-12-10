@@ -125,6 +125,7 @@
 <link rel="stylesheet" href="assets/ramtech-stage12-catalog.css?v=1">
 <link rel="stylesheet" href="assets/ramtech-premium-stage13.css?v=5">
 <link rel="stylesheet" href="assets/ramtech-premium-hero-refresh.css?v=1">
+<link rel="stylesheet" href="assets/ramtech-compact-slider.css?v=1">
 </head>
 <body>
 <div id="ramtech-install-banner" role="region" aria-label="نصب اپلیکیشن رام‌تک">
@@ -146,19 +147,34 @@
 
 
 <main>
-<section class="hero wrap" id="home"><div class="hero-box">
- <div class="hero-copy"><span class="eyebrow">فروشگاه اینترنتی لوازم جانبی</span><h1>موبایل و کامپیوتر</h1><strong class="hero-brand-name"><span class="brand-en">RAM TECH</span><span class="brand-fa">رام‌تک</span></strong><div class="hero-benefits"><span>🛡️ خرید مطمئن</span><span>🚚 ارسال سریع</span><span>🏷️ قیمت مناسب</span></div><div class="hero-cta"><a class="btn btn-primary" href="#products" style="text-decoration:none">مشاهده محصولات</a><a class="btn btn-ghost" href="https://rubika.ir/RamTechShopBot" target="_blank" rel="noopener noreferrer" style="text-decoration:none">مشاوره در روبیکا</a></div></div>
- <div class="hero-art">
-  <div class="hero-products" aria-label="محصولات دیجیتال">
-   <img crossorigin="anonymous" class="hero-laptop" src="assets/products/keyboard-usb.svg" alt="لپ‌تاپ" fetchpriority="high" decoding="async">
-   <img crossorigin="anonymous" class="hero-phone" src="assets/products/phone-holder.svg" alt="موبایل" decoding="async" loading="lazy">
-   <img crossorigin="anonymous" class="hero-headphones" src="assets/products/earphones-wired.svg" alt="هدفون" decoding="async" loading="lazy">
-   <img crossorigin="anonymous" class="hero-keyboard" src="assets/products/keyboard-usb.svg" alt="کیبورد" decoding="async" loading="lazy">
-   <img crossorigin="anonymous" class="hero-mouse" src="assets/products/mouse-usb.svg" alt="ماوس" decoding="async" loading="lazy">
-   <img crossorigin="anonymous" class="hero-earbuds" src="assets/products/earphones-wired.svg" alt="هندزفری" decoding="async" loading="lazy">
+<section class="rt-showcase wrap" id="home" aria-label="محصولات و پیشنهادهای ویژه رام‌تک">
+ <div class="rt-slider" data-rt-slider>
+  <div class="rt-slides" aria-live="polite">
+   <article class="rt-slide is-active" data-slide="0">
+    <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">تازه‌های دنیای دیجیتال</span><h1>تجهیزات کامپیوتر</h1><p>کیبورد و ماوس؛ برای میز کار حرفه‌ای‌تر</p><a href="#products">مشاهده محصولات <span>←</span></a></div>
+    <div class="rt-slide-visual"><img src="assets/products/keyboard-usb.svg" alt="کیبورد کامپیوتر" fetchpriority="high"><img src="assets/products/mouse-usb.svg" alt="ماوس کامپیوتر" loading="lazy"></div>
+   </article>
+   <article class="rt-slide" data-slide="1">
+    <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">همراه همیشگی گوشی شما</span><h2>لوازم جانبی موبایل</h2><p>پایه نگهدارنده و لوازم کاربردی روزمره</p><a href="#products">دیدن لوازم موبایل <span>←</span></a></div>
+    <div class="rt-slide-visual"><img src="assets/products/phone-holder.svg" alt="پایه نگهدارنده موبایل" loading="lazy"></div>
+   </article>
+   <article class="rt-slide" data-slide="2">
+    <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">صدای باکیفیت، هرجا که هستی</span><h2>هدفون و هندزفری</h2><p>برای موسیقی، تماس و تمرکز بیشتر</p><a href="#products">مشاهده محصولات صوتی <span>←</span></a></div>
+    <div class="rt-slide-visual"><img src="assets/products/earphones-wired.svg" alt="هدفون و هندزفری" loading="lazy"></div>
+   </article>
+   <article class="rt-slide" data-slide="3">
+    <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">انتخاب هوشمندانه برای خرید</span><h2>لوازم دیجیتال کاربردی</h2><p>کالاهای منتخب موبایل و کامپیوتر در رام‌تک</p><a href="#products">همه محصولات <span>←</span></a></div>
+    <div class="rt-slide-visual rt-slide-visual-duo"><img src="assets/products/keyboard-usb.svg" alt="کیبورد" loading="lazy"><img src="assets/products/earphones-wired.svg" alt="هندزفری" loading="lazy"></div>
+   </article>
   </div>
+  <button class="rt-slider-arrow rt-slider-prev" type="button" aria-label="اسلاید قبلی">‹</button>
+  <button class="rt-slider-arrow rt-slider-next" type="button" aria-label="اسلاید بعدی">›</button>
+  <div class="rt-slider-dots" role="group" aria-label="انتخاب اسلاید">
+   <button type="button" class="is-active" aria-label="اسلاید ۱" aria-current="true"></button><button type="button" aria-label="اسلاید ۲"></button><button type="button" aria-label="اسلاید ۳"></button><button type="button" aria-label="اسلاید ۴"></button>
+  </div>
+  <div class="rt-slider-progress" aria-hidden="true"><span></span></div>
  </div>
-</div></section>
+</section>
 <div class="catalog-search-wrap wrap"><div class="catalog-search rt-search-wrap"><input id="search" type="search" placeholder="جست‌وجوی هوشمند؛ نام محصول را بنویسید..." aria-label="جست‌وجوی محصولات" autocomplete="off" aria-controls="smartSearchSuggestions" aria-expanded="false"><span aria-hidden="true">⌕</span><div id="smartSearchSuggestions" class="rt-search-suggestions" role="listbox" hidden></div><small class="smart-search-hint">جست‌وجو با بخشی از نام کالا و حتی با اشتباه تایپی</small></div></div>
 <section class="wrap" style="margin:12px auto 18px;display:flex;flex-wrap:wrap;gap:9px;align-items:center"><a href="customer.html" style="padding:9px 13px;border-radius:10px;background:#111827;color:#fff;font-size:12px;text-decoration:none">پنل مشتری و پیگیری سفارش</a><a href="wholesale.html" style="padding:9px 13px;border-radius:10px;background:#b38a3e;color:#fff;font-size:12px;text-decoration:none">قیمت همکاری و خرید عمده</a><a href="support.html" style="padding:9px 13px;border-radius:10px;background:#e9eef5;color:#24364b;font-size:12px;text-decoration:none">پشتیبانی و تیکت</a><section id="ramtech-live-usd-widget" aria-label="قیمت لحظه‌ای دلار" data-state="loading">
   <div class="rt-usd-main">
@@ -1903,4 +1919,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="assets/ramtech-stage10-experience.js?v=1" defer></script>
 <script src="assets/ramtech-promo-banners.js?v=1" defer></script>
 <script src="assets/ramtech-stage12-catalog.js?v=2" defer></script>
+<script src="assets/ramtech-compact-slider.js?v=1" defer></script>
 </body></html>
