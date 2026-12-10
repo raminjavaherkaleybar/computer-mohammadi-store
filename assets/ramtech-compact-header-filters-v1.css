@@ -1,0 +1,46 @@
+/* RAM TECH compact catalog filters + clean top header */
+#rt12CatalogFilters{
+ width:min(1120px,94%)!important;margin:8px auto 12px!important;padding:9px 11px!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+}
+#rt12CatalogFilters>label{display:grid!important;gap:4px!important;min-width:0!important;font-size:11px!important;line-height:1.5!important;color:#dce4ed!important}
+#rt12CatalogFilters input,#rt12CatalogFilters select{
+ width:100%!important;min-width:0!important;height:36px!important;min-height:36px!important;
+ padding:5px 9px!important;font:inherit!important;font-size:11px!important;border-radius:8px!important;
+}
+#rt12CatalogFilters .rt12-filter-actions{display:flex!important;align-items:center!important;gap:7px!important;grid-column:1/-1!important}
+#rt12CatalogFilters .rt12-filter-actions button{min-height:33px!important;padding:6px 13px!important;font-size:11px!important;border-radius:8px!important}
+#rt12CatalogFilters #rt12Count{grid-column:1/-1!important;display:block!important;margin:0!important;padding:0!important;font-size:11px!important;line-height:1.5!important;color:#aab7c6!important}
+#rt12CatalogFilters.rt12-filter-hidden{display:none!important}
+#rt12CatalogFilters~#productGrid .rt12-filter-hidden{display:none!important}
+/* Put the brand and all shopping shortcuts in one clean compact top row. */
+.topline{display:none!important}
+header{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(105deg,#090e16,#1a293a 52%,#090e16)!important}
+header .head{width:min(1240px,96%)!important;min-height:72px!important;padding:8px 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+header .brand{display:flex!important;align-items:center!important;flex:0 0 auto!important;margin:0!important}
+header .brand-logo{display:block!important;width:auto!important;height:48px!important;max-width:min(190px,32vw)!important;object-fit:contain!important}
+header .head-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:7px!important;margin-inline-start:auto!important}
+#rtHeaderGuide,#rtFavoritesShortcut,#cartBtn{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+ min-height:36px!important;height:auto!important;padding:7px 10px!important;margin:0!important;
+ border-radius:9px!important;font-size:11px!important;white-space:nowrap!important;box-shadow:none!important
+}
+#rtFavoritesShortcut b{min-width:18px!important;height:18px!important;font-size:10px!important}
+#cartBtn #cartCount{font-size:10px!important}
+header nav{border-top:1px solid rgba(215,185,120,.12)!important}
+@media(max-width:650px){
+ header .head{min-height:62px!important;gap:7px!important;padding:7px 0!important}
+ header .brand-logo{height:39px!important;max-width:112px!important}
+ header .head-actions{gap:4px!important}
+ #rtHeaderGuide,#rtFavoritesShortcut,#cartBtn{min-height:32px!important;padding:5px 7px!important;font-size:10px!important}
+ #rtFavoritesShortcut b{min-width:16px!important;height:16px!important}
+ #rt12CatalogFilters{width:96%!important;padding:6px 2px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ #rt12CatalogFilters>label{font-size:10px!important}
+ #rt12CatalogFilters input,#rt12CatalogFilters select{height:34px!important;min-height:34px!important;font-size:10px!important}
+ #rt12CatalogFilters .rt12-filter-actions button{flex:1!important;min-height:32px!important}
+}
+@media(max-width:360px){
+ header .brand-logo{max-width:88px!important}
+ #rtHeaderGuide,#rtFavoritesShortcut,#cartBtn{padding:4px 5px!important;font-size:9px!important}
+}
