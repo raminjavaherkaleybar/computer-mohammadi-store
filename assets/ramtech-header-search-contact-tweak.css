@@ -75,3 +75,123 @@ header .head .head-actions{grid-column:3;grid-row:1}
   header .head .brand-logo{max-width:100px}
   .rt-brand-contact .rt-brand-manager{font-size:9px}
 }
+
+
+/* Compact quick links and make every USD quote line clearly readable. */
+.rt-quick-links-market{
+  width:min(100% - 28px,920px)!important;
+  margin:10px auto 14px!important;
+  padding:9px 11px!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:7px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:14px!important;
+}
+.rt-quick-links-market>a{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:34px!important;
+  padding:6px 10px!important;
+  border-radius:9px!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+  white-space:nowrap!important;
+}
+#ramtech-live-usd-widget{
+  flex:1 1 290px!important;
+  min-width:min(100%,260px)!important;
+  max-width:440px!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:6px 12px!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  border:1px solid rgba(215,184,117,.42)!important;
+  border-radius:11px!important;
+  background:linear-gradient(135deg,#101c2c,#17283b)!important;
+  color:#f7f4ec!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.16)!important;
+}
+#ramtech-live-usd-widget .rt-usd-main{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:5px 10px!important;
+  min-width:0!important;
+}
+#ramtech-live-usd-widget .rt-usd-label{
+  display:inline-block!important;
+  color:#f4e6c3!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  line-height:1.6!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+#ramtech-live-usd-widget .rt-usd-value{
+  display:inline-block!important;
+  color:#ffe09a!important;
+  font-size:clamp(15px,2vw,19px)!important;
+  font-weight:900!important;
+  line-height:1.5!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.45)!important;
+  overflow-wrap:anywhere!important;
+}
+#ramtech-live-usd-widget .rt-usd-meta{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:3px 9px!important;
+  min-width:0!important;
+  color:#d6dfeb!important;
+  font-size:9px!important;
+  line-height:1.6!important;
+}
+#ramtech-live-usd-widget .rt-usd-status,
+#ramtech-live-usd-widget #rtUsdStatus,
+#ramtech-live-usd-widget #rtUsdUpdated{
+  color:#d6dfeb!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+#ramtech-live-usd-widget a{
+  color:#ffe09a!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+#ramtech-live-usd-widget .rt-usd-dot{
+  background:#57d89a!important;
+  box-shadow:0 0 0 3px rgba(87,216,154,.15)!important;
+}
+@media(max-width:600px){
+  .rt-quick-links-market{
+    width:calc(100% - 20px)!important;
+    padding:8px!important;
+    gap:6px!important;
+  }
+  .rt-quick-links-market>a{
+    flex:1 1 calc(50% - 6px)!important;
+    white-space:normal!important;
+    text-align:center!important;
+    font-size:10px!important;
+    padding:6px 7px!important;
+  }
+  #ramtech-live-usd-widget{
+    flex:1 1 100%!important;
+    max-width:none!important;
+    padding:8px 10px!important;
+  }
+  #ramtech-live-usd-widget .rt-usd-main{
+    justify-content:space-between!important;
+    width:100%!important;
+  }
+  #ramtech-live-usd-widget .rt-usd-meta{font-size:9px!important}
+}
