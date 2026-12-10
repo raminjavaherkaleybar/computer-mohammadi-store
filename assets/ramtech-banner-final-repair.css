@@ -1,0 +1,29 @@
+/* Final banner repair: restore visible slide copy and full-color product photos */
+#home .rt-slider{background:#0b1421!important}
+#home .rt-slides{position:relative!important;min-height:100%!important}
+#home .rt-slide{display:grid!important;grid-template-columns:1.04fr .96fr!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#home .rt-slide.is-active{visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:3!important}
+#home .rt-slide.is-active .rt-slide-copy,
+#home .rt-slide.is-active .rt-slide-visual{visibility:visible!important;opacity:1!important;display:flex}
+#home .rt-slide.is-active .rt-slide-copy{display:block!important;color:#fff!important}
+#home .rt-slide.is-active .rt-slide-copy h1,
+#home .rt-slide.is-active .rt-slide-copy h2,
+#home .rt-slide.is-active .rt-slide-copy p,
+#home .rt-slide.is-active .rt-slide-kicker{color:#fff!important}
+#home .rt-slide.is-active .rt-slide-visual{display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;isolation:auto!important}
+#home .rt-slide-visual img,#home .rt-slide-visual img+img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ mix-blend-mode:normal!important;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))!important;
+ object-fit:contain!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;
+}
+#home .rt-slide-visual-duo img{width:53%!important}
+#home .rt-slide-visual-duo img+img{width:46%!important;margin-right:-10px!important}
+#home .rt-slide-copy{z-index:5!important}
+#home .rt-slider-arrow,#home .rt-slider-dots{z-index:8!important}
+@media(max-width:600px){
+ #home .rt-slide{grid-template-columns:1.08fr .92fr!important;padding:13px 22px 18px!important}
+ #home .rt-slide-visual img{max-height:140px!important;width:88%!important}
+ #home .rt-slide-visual-duo img{width:54%!important}
+ #home .rt-slide-visual-duo img+img{width:48%!important}
+}
