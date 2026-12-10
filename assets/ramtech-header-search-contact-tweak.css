@@ -195,3 +195,59 @@ header .head .head-actions{grid-column:3;grid-row:1}
   }
   #ramtech-live-usd-widget .rt-usd-meta{font-size:9px!important}
 }
+
+
+/* Final contact visibility correction: manager name and corrected phone. */
+.topline .utility-right .rt-manager-label{
+  display:inline-flex!important;
+  align-items:center!important;
+  color:#f4d58d!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+  white-space:nowrap!important;
+}
+.topline .utility-right>a[href^="tel:"],
+header .head .rt-brand-contact>a[href^="tel:"]{
+  color:#f3d58c!important;
+  font-weight:900!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.55)!important;
+}
+header .head .rt-brand-contact{
+  color:#f7e6bd!important;
+  background:linear-gradient(120deg,rgba(24,35,51,.96),rgba(48,59,72,.96))!important;
+  border:1px solid rgba(213,178,105,.58)!important;
+  border-radius:12px!important;
+  padding:7px 12px!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.16)!important;
+}
+header .head .rt-brand-contact .rt-brand-manager{
+  color:#fff!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+  opacity:1!important;
+  visibility:visible!important;
+  white-space:normal!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+}
+@media(max-width:680px){
+  .topline .utility-right .rt-manager-label{display:none!important}
+  header .head .rt-brand-contact{
+    padding:6px 8px!important;
+    gap:2px!important;
+  }
+  header .head .rt-brand-contact .rt-brand-manager{
+    font-size:10px!important;
+    line-height:1.7!important;
+  }
+  header .head .rt-brand-contact>a[href^="tel:"] strong{
+    color:#ffe3a0!important;
+    font-size:13px!important;
+  }
+}
