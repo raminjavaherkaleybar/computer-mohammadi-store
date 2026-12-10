@@ -365,18 +365,18 @@ function renderSpecialOffers(){
 function productImageFor(p){
  const n=(String(p?.name||"")+" "+String(p?.label||"")).toLocaleLowerCase("fa");
  if(/بازی|گیم|کنسول/.test(n))return "./assets/products/speaker-bluetooth.svg";
- if(/هندز|هدفون|هدست|ایرپاد/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+ if(/هندز|هدفون|هدست|ایرپاد/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
  if(/پاوربانک|پاور بانک/.test(n))return "./assets/products/powerbank-10000.svg";
  if(/شارژ|آداپتور/.test(n))return "./assets/products/charger-usb.svg";
  if(/کابل/.test(n))return "./assets/products/cable-typec.svg";
- if(/ماوس|موس/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
- if(/کیبورد|صفحه.?کلید|لپ.?تاپ|کامپیوتر/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
- if(/موبایل|گوشی|قاب|گلس/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg";
+ if(/ماوس|موس/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+ if(/کیبورد|صفحه.?کلید|لپ.?تاپ|کامپیوتر/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+ if(/موبایل|گوشی|قاب|گلس/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg";
  return "./assets/products/flash-32gb.svg";
 }
 function storeImageUrl(value,p){
  const raw=String(value||"").trim();if(!raw)return productImageFor(p);
- try{const u=new URL(raw,location.href);if(u.origin===location.origin)return u.href;return productImageFor(p);}catch(_){return productImageFor(p);}
+ try{const u=new URL(raw,location.href);if(u.origin===location.origin)return u.href;if(u.protocol==="https:"&&(u.hostname==="dkstatics-public.digikala.com"||u.hostname.endsWith(".digikala.com")))return u.href;return productImageFor(p);}catch(_){return productImageFor(p);}
 }
 function productEmojiFor(p){
  const n=(String(p?.name||"")+" "+String(p?.label||"")).toLocaleLowerCase("fa");
@@ -394,12 +394,12 @@ function renderCategories(){
  const imageFor=name=>{
   const n=(name||"").toLocaleLowerCase("fa");
   if(/بازی|گیم|کنسول/.test(n))return "./assets/products/speaker-bluetooth.svg";
-  if(/هندز|هدفون|هدست/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+  if(/هندز|هدفون|هدست/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
   if(/پاوربانک|پاور بانک/.test(n))return "./assets/products/powerbank-10000.svg";
   if(/شارژ|آداپتور|کابل/.test(n))return "./assets/products/charger-usb.svg";
-  if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
-  if(/لپ.?تاپ|کامپیوتر/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
-  if(/موبایل|گوشی/.test(n))return "./https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg";
+  if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+  if(/لپ.?تاپ|کامپیوتر/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+  if(/موبایل|گوشی/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg";
   return "./assets/products/flash-32gb.svg";
  };
  const rank=name=>{const n=(name||"").toLocaleLowerCase("fa");if(/موبایل|گوشی/.test(n))return 0;if(/لپ.?تاپ|کامپیوتر/.test(n))return 1;if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return 2;if(/شارژ|آداپتور|کابل/.test(n))return 3;if(/پاوربانک|پاور بانک/.test(n))return 4;if(/هندز|هدفون|هدست/.test(n))return 5;if(/بازی|گیم|کنسول/.test(n))return 6;return 7;};
