@@ -251,3 +251,81 @@ header .head .rt-brand-contact .rt-brand-manager{
     font-size:13px!important;
   }
 }
+
+
+/* Shipping and payment guide: high-contrast readable typography in both themes. */
+#shipping-payment.rt-shipping-payment{
+  color:#f7f3e8!important;
+  background:linear-gradient(135deg,#111d2d 0%,#24364b 58%,#172638 100%)!important;
+  border:1px solid rgba(218,184,112,.55)!important;
+  border-radius:20px!important;
+  padding:clamp(18px,3vw,30px)!important;
+  box-shadow:0 12px 30px rgba(8,18,32,.18)!important;
+}
+#shipping-payment .rt-guide-head>span{
+  display:inline-block!important;
+  color:#f3d58d!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+}
+#shipping-payment .rt-guide-head h2{
+  color:#fff!important;
+  font-size:clamp(21px,3vw,28px)!important;
+  font-weight:900!important;
+  line-height:1.7!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.35)!important;
+}
+#shipping-payment .rt-guide-head p{
+  color:#e2e9f1!important;
+  font-size:14px!important;
+  font-weight:600!important;
+  line-height:2!important;
+}
+#shipping-payment .rt-guide-grid article{
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+  border:1px solid rgba(226,196,133,.34)!important;
+  border-radius:15px!important;
+  padding:16px!important;
+  color:#f7f3e8!important;
+}
+#shipping-payment .rt-guide-grid article>b{
+  display:inline-grid!important;
+  place-items:center!important;
+  width:34px!important;height:34px!important;
+  border-radius:50%!important;
+  background:linear-gradient(135deg,#f8e4ad,#c69a4c)!important;
+  color:#263244!important;
+  font-size:16px!important;
+  font-weight:900!important;
+}
+#shipping-payment .rt-guide-grid article h3{
+  color:#ffe3a0!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+}
+#shipping-payment .rt-guide-grid article p{
+  color:#f0f3f7!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  line-height:2.05!important;
+  opacity:1!important;
+}
+#shipping-payment .rt-payment-note{
+  color:#f5f0e5!important;
+  background:rgba(5,13,24,.48)!important;
+  border:1px solid rgba(218,184,112,.38)!important;
+  border-radius:12px!important;
+  padding:12px 15px!important;
+  font-size:12px!important;
+  line-height:2!important;
+}
+#shipping-payment .rt-payment-note strong{color:#ffe09a!important;font-weight:900!important}
+@media(max-width:600px){
+  #shipping-payment.rt-shipping-payment{padding:16px 12px!important;border-radius:15px!important}
+  #shipping-payment .rt-guide-head p{font-size:12px!important}
+  #shipping-payment .rt-guide-grid article{padding:13px!important}
+  #shipping-payment .rt-guide-grid article h3{font-size:14px!important}
+  #shipping-payment .rt-guide-grid article p{font-size:12px!important;line-height:1.95!important}
+}
