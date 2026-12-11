@@ -364,3 +364,66 @@ html body #products #productGrid .product img,
 html body #specialOfferGrid .product img{
   background:transparent!important;
 }
+
+
+/* FINAL DETAIL FIX — catalog note, FAQ accordion and complete footer */
+html body #products .note,
+html body #products .note *,
+html body #products .products-note,
+html body #products .products-note *{
+  background:linear-gradient(135deg,#ffffff 0%,#e8edf2 52%,#d7dfe7 100%)!important;
+  color:#344255!important;-webkit-text-fill-color:#344255!important;
+  border:1px solid #aeb9c7!important;
+  border-radius:12px!important;
+  box-shadow:0 6px 16px rgba(39,53,70,.09),inset 0 1px 0 #fff!important;
+  text-shadow:none!important;
+}
+html body #faq,
+html body section#faq.section,
+html body #faq .section-head,
+html body #faq .faq-list,
+html body #faq details{
+  background:linear-gradient(145deg,#f8fafc 0%,#e4eaf0 48%,#ffffff 100%)!important;
+  color:#263344!important;
+  border-color:#aeb9c7!important;
+}
+html body #faq .section-head h2,
+html body #faq .section-head p,
+html body #faq details,
+html body #faq details summary,
+html body #faq details p,
+html body #faq details *{
+  color:#344255!important;-webkit-text-fill-color:#344255!important;
+  text-shadow:none!important;opacity:1!important;
+}
+html body #faq details{
+  background:linear-gradient(135deg,#ffffff 0%,#edf1f5 55%,#dce3eb 100%)!important;
+  border:1px solid #aeb9c7!important;border-radius:13px!important;
+  box-shadow:0 5px 14px rgba(39,53,70,.08),inset 0 1px 0 #fff!important;
+}
+html body #faq details summary{font-weight:800!important;cursor:pointer}
+html body #faq details p{background:transparent!important;line-height:1.95!important}
+html body footer#contact,
+html body footer#contact>.wrap,
+html body footer#contact .footgrid,
+html body footer#contact .footgrid>div,
+html body footer#contact .copyright{
+  background:linear-gradient(145deg,#f8fafc 0%,#e1e7ee 50%,#ffffff 100%)!important;
+  color:#344255!important;border-color:#aeb9c7!important;
+}
+html body footer#contact h3,
+html body footer#contact p,
+html body footer#contact a,
+html body footer#contact .copyright,
+html body footer#contact *{
+  color:#344255!important;-webkit-text-fill-color:#344255!important;
+  text-shadow:none!important;opacity:1!important;
+}
+html body footer#contact a{
+  text-decoration-color:#8998a9!important;
+}
+html body footer#contact a:hover{color:#172638!important;-webkit-text-fill-color:#172638!important}
+@media(max-width:650px){
+ html body #faq details{margin:8px 0!important}
+ html body footer#contact .footgrid{gap:18px!important}
+}
