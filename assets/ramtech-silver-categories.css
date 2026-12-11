@@ -1,0 +1,79 @@
+/* RAM TECH — premium silver category section */
+html body main #categories{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ padding:clamp(18px,3vw,30px)!important;
+ border:1px solid #aeb8c4!important;border-radius:24px!important;
+ background:linear-gradient(135deg,#f8fafc 0%,#dce2e9 22%,#fdfefe 48%,#cbd3dc 74%,#f7f9fb 100%)!important;
+ box-shadow:0 18px 42px rgba(37,49,64,.16),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(104,119,137,.22)!important;
+}
+html body main #categories:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.95),transparent 40%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.48) 49%,transparent 62%);
+}
+html body main #categories .section-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ margin:0 0 18px!important;padding:0 0 13px!important;
+ border-bottom:1px solid rgba(106,121,140,.3)!important;
+}
+html body main #categories .section-head h2{
+ color:#273343!important;-webkit-text-fill-color:#273343!important;
+ font-size:clamp(19px,2.3vw,25px)!important;font-weight:900!important;
+ letter-spacing:-.35px!important;text-shadow:0 1px 0 #fff!important;
+}
+html body main #categories .section-head p{
+ color:#4d5b6b!important;-webkit-text-fill-color:#4d5b6b!important;
+ font-size:13px!important;font-weight:650!important;line-height:1.9!important;
+}
+html body main #categories .section-head h2:after{
+ background:linear-gradient(90deg,#fff,#9daaba,#fdfefe)!important;
+ box-shadow:0 0 12px rgba(255,255,255,.85)!important;
+}
+html body main #categoryGrid{position:relative!important;z-index:1!important;gap:12px!important}
+html body main #categoryGrid .cat{
+ min-width:0!important;overflow:hidden!important;position:relative!important;
+ background:linear-gradient(150deg,#ffffff 0%,#edf1f5 35%,#d5dce4 68%,#fdfefe 100%)!important;
+ border:1px solid #aeb9c7!important;border-radius:17px!important;
+ color:#263344!important;
+ box-shadow:0 9px 22px rgba(39,53,70,.13),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(93,108,126,.12)!important;
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+html body main #categoryGrid .cat:before{
+ content:"";position:absolute;inset:1px 1px auto;height:42%;border-radius:15px 15px 45% 45%;
+ background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,0));pointer-events:none;
+}
+html body main #categoryGrid .cat:hover{
+ transform:translateY(-4px)!important;border-color:#8c9caf!important;
+ box-shadow:0 15px 28px rgba(39,53,70,.2),inset 0 1px 0 #fff!important;
+}
+html body main #categoryGrid .cat-art{
+ position:relative!important;z-index:1!important;
+ background:linear-gradient(145deg,#fff 0%,#e8edf2 55%,#d1d9e2 100%)!important;
+ border:1px solid rgba(150,164,181,.42)!important;border-radius:13px!important;
+ box-shadow:inset 0 1px 5px rgba(255,255,255,.95),0 3px 9px rgba(55,69,87,.08)!important;
+}
+html body main #categoryGrid .cat-art img{filter:drop-shadow(0 5px 5px rgba(35,48,64,.12))!important}
+html body main #categoryGrid .cat strong,
+html body main #categoryGrid .cat b,
+html body main #categoryGrid .cat span:not(.cat-art span){
+ color:#273343!important;-webkit-text-fill-color:#273343!important;
+ text-shadow:none!important;font-weight:850!important;opacity:1!important;
+}
+html body main #categoryGrid .cat small{
+ color:#566477!important;-webkit-text-fill-color:#566477!important;
+ font-weight:650!important;opacity:1!important;
+}
+html body main #categoryGrid .cat-icon{
+ background:linear-gradient(145deg,#fff,#dce3eb)!important;
+ color:#596b80!important;border:1px solid #b5c0ce!important;
+ box-shadow:0 4px 10px rgba(45,60,78,.12),inset 0 1px 0 #fff!important;
+}
+@media(max-width:650px){
+ html body main #categories{padding:15px 12px!important;border-radius:18px!important}
+ html body main #categories .section-head{margin-bottom:12px!important}
+ html body main #categories .section-head h2{font-size:18px!important}
+ html body main #categories .section-head p{font-size:11px!important}
+ html body main #categoryGrid{gap:8px!important}
+ html body main #categoryGrid .cat{border-radius:14px!important;padding:10px 6px!important}
+ html body main #categoryGrid .cat-art{border-radius:10px!important}
+}
+@media(prefers-reduced-motion:reduce){html body main #categoryGrid .cat{transition:none!important}}
