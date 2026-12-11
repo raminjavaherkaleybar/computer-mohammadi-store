@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+(()=>{try{
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id)return;
+ const key="ramtechRecentlyViewed";
+ let ids=JSON.parse(localStorage.getItem(key)||"[]");
+ if(!Array.isArray(ids))ids=[];
+ ids=ids.filter(x=>String(x)!==String(id));
+ ids.unshift(String(id));
+ localStorage.setItem(key,JSON.stringify(ids.slice(0,12)));
+}catch(e){console.warn("RAMTECH recent history unavailable",e);}})();
+</script>
 <meta name="theme-color" content="#111827">
 <title>خرید لوازم جانبی موبایل و کامپیوتر | مشخصات و قیمت | رام‌تک</title>
 <meta name="description" content="مشاهده و خرید لوازم جانبی موبایل و کامپیوتر از رام‌تک؛ بررسی قیمت، موجودی، مشخصات فنی، تصاویر کالا و شرایط سفارش هر محصول.">

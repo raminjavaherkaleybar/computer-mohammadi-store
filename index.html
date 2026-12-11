@@ -531,7 +531,7 @@ function renderProducts(){
   card.style.cursor="pointer";
   card.addEventListener("click",event=>{
    if(event.target.closest("button,a,input,select,textarea"))return;
-   location.href=productUrl(productId);
+   rememberRecentlyViewed(productId);location.href=productUrl(productId);
   });
   card.addEventListener("keydown",event=>{
    if((event.key==="Enter"||event.key===" ")&&event.target===card){
