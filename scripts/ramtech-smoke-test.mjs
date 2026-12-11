@@ -75,7 +75,9 @@ passed++;
 
 const orderFunction = fs.readFileSync(path.join(root, 'supabase/functions/create-store-order/index.ts'), 'utf8');
 assert.match(index, /class="cf-turnstile"/, 'Checkout must render the Turnstile widget');
-assert.match(index, /data-action="ramtech_order"/, 'Checkout widget must use the expected action');
+assert.ok(index.includes('action: "ramtech_order"'), 'Checkout widget must use the expected action');
+assert.ok(index.includes('render=explicit&onload=ramTechTurnstileApiReady'), 'Turnstile must initialize explicitly after the hidden checkout form opens');
+assert.ok(index.includes('window.renderRamTechTurnstile?.()'), 'Opening checkout must render the hidden-form challenge');
 assert.match(index, /turnstile_token:turnstileToken/, 'Checkout must send the verification token');
 assert.ok(orderFunction.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify'), 'Order function must validate Turnstile server-side');
 assert.match(orderFunction, /get_ramtech_turnstile_secret/, 'Order function must retrieve its secret from the restricted Vault accessor');
