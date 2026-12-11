@@ -78,7 +78,8 @@ assert.match(index, /data-action="ramtech_order"/, 'Checkout widget must use the
 assert.match(index, /turnstile_token:turnstileToken/, 'Checkout must send the verification token');
 assert.ok(orderFunction.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify'), 'Order function must validate Turnstile server-side');
 assert.match(orderFunction, /get_ramtech_turnstile_secret/, 'Order function must retrieve its secret from the restricted Vault accessor');
-assert.ok(orderFunction.includes('verification.hostname !== "ramtak.ir"'), 'Order function must validate the widget hostname');
+assert.ok(orderFunction.includes('allowedTurnstileHostnames.has(verification.hostname)'), 'Order function must validate the widget hostname for the apex, www, and approved preview host');
+assert.ok(orderFunction.includes('Access-Control-Allow-Origin'), 'Order function must return CORS for the actual approved request origin');
 assert.ok(orderFunction.includes('verification.action !== "ramtech_order"'), 'Order function must validate the widget action');
 assert.doesNotMatch(orderFunction, /0x4AAAAAAGq3ESgaA1aHeu9o/, 'Secret credentials must never be committed to source');
 passed += 8;
