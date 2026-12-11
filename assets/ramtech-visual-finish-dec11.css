@@ -1023,3 +1023,21 @@ header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border
  #newArrivals .rt-slide-image{padding:6px!important}
  #newArrivals .rt-slide-image img{width:82%!important;height:82%!important;max-width:82%!important;max-height:82%!important}
 }
+
+
+/* RAM TECH — smaller photos in the New Arrivals browse carousel */
+#newArrivals .rt-slide-image{
+ display:grid!important;place-items:center!important;
+ padding:10px!important;overflow:hidden!important;
+}
+#newArrivals .rt-slide-image img{
+ display:block!important;width:68%!important;height:68%!important;
+ max-width:68%!important;max-height:68%!important;
+ object-fit:contain!important;object-position:center!important;
+}
+@media(max-width:650px){
+ #newArrivals .rt-slide-image{padding:8px!important}
+ #newArrivals .rt-slide-image img{
+  width:68%!important;height:68%!important;max-width:68%!important;max-height:68%!important;
+ }
+}
