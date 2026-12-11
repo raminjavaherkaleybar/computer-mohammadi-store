@@ -140,8 +140,10 @@ begin
      or char_length(coalesce(p_customer_name,'')) not between 2 and 100 then
     return false;
   end if;
-  if jsonb_typeof(p_cart_snapshot) is distinct from 'array'
-     or jsonb_array_length(p_cart_snapshot)>30
+  if jsonb_typeof(p_cart_snapshot) is distinct from 'array' then
+    return false;
+  end if;
+  if jsonb_array_length(p_cart_snapshot)>30
      or octet_length(p_cart_snapshot::text)>12000 then
     return false;
   end if;
