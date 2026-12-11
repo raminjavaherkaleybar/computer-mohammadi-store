@@ -85,6 +85,6 @@ assert.ok(orderFunction.includes('allowedTurnstileHostnames.has(verification.hos
 assert.ok(orderFunction.includes('Access-Control-Allow-Origin'), 'Order function must return CORS for the actual approved request origin');
 assert.ok(orderFunction.includes('verification.action !== "ramtech_order"'), 'Order function must validate the widget action');
 assert.doesNotMatch(orderFunction, /0x4AAAAAAGq3ESgaA1aHeu9o/, 'Secret credentials must never be committed to source');
-passed += 8;
+passed += 11;
 
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);
