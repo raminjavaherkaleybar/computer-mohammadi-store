@@ -48,3 +48,21 @@ body img[loading="lazy"]{
 }
 html{scroll-padding-top:88px}
 img{decoding:async}
+
+
+/* RAM TECH image payload and layout stability: keep catalog imagery compact. */
+.product-visual img,
+.cat-art img,
+.rt-slide-image img,
+.rt-featured-visual img{
+  display:block;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  decoding:async;
+}
+.product-visual img[loading="lazy"],
+.cat-art img[loading="lazy"],
+.rt-slide-image img[loading="lazy"]{
+  content-visibility:auto;
+}
