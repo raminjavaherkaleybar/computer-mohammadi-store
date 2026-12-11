@@ -498,3 +498,78 @@ header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border
  #contact .footgrid>div:first-child{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){#contact a{transition:none!important}}
+
+
+/* RAM TECH — compact luxury product-category tiles */
+#categories.section.wrap{
+  width:min(1160px,calc(100% - 32px))!important;
+  margin:14px auto 16px!important;
+  padding:14px!important;
+  border:1px solid rgba(194,165,105,.42)!important;
+  border-radius:18px!important;
+  background:linear-gradient(135deg,#fffdf7 0%,#f2f4f6 52%,#f8f0df 100%)!important;
+  box-shadow:0 8px 22px rgba(28,39,53,.055),inset 0 1px 0 #fff!important;
+}
+#categories .section-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  margin:0 0 9px!important;padding:0 2px 8px!important;
+  border-bottom:1px solid rgba(179,145,80,.22)!important;
+}
+#categories .section-head h2{
+  position:relative!important;padding-right:10px!important;
+  font-size:clamp(15px,1.8vw,19px)!important;font-weight:850!important;
+  letter-spacing:-.2px!important;color:#263344!important;
+}
+#categories .section-head h2:before{
+  content:""!important;position:absolute!important;right:0!important;top:4px!important;bottom:4px!important;
+  width:3px!important;border-radius:5px!important;
+  background:linear-gradient(180deg,#e2c47e,#a9823d)!important;
+}
+#categories .section-head p{font-size:9px!important;color:#7a8491!important;margin-top:1px!important}
+#categories .categories{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(112px,1fr))!important;
+  gap:8px!important;align-items:stretch!important;
+}
+#categories .cat{
+  min-width:0!important;min-height:0!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;padding:8px 6px!important;
+  border:1px solid rgba(181,166,136,.42)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(235,239,243,.96))!important;
+  box-shadow:0 3px 9px rgba(30,42,57,.045),inset 0 1px 0 #fff!important;
+}
+#categories .cat:after{
+  content:""!important;width:22px!important;height:2px!important;margin-top:2px!important;
+  border-radius:9px!important;background:linear-gradient(90deg,#d9bd7d,#a9823d)!important;opacity:.65!important;
+}
+#categories .cat-art{
+  display:grid!important;place-items:center!important;
+  width:42px!important;height:42px!important;margin:0 auto 3px!important;
+  border-radius:11px!important;border:1px solid rgba(190,174,139,.25)!important;
+  background:linear-gradient(145deg,#fff,#edf0f3)!important;
+  box-shadow:0 3px 8px rgba(31,43,58,.06),inset 0 1px 0 #fff!important;
+}
+#categories .cat-art img{max-width:76%!important;max-height:76%!important;object-fit:contain!important}
+#categories .cat strong{font-size:9.5px!important;line-height:1.45!important;font-weight:800!important;color:#354052!important;text-align:center!important}
+#categories .cat small{font-size:7.5px!important;line-height:1.35!important;color:#818b98!important}
+#categories .cat:hover{transform:translateY(-2px)!important;border-color:rgba(178,143,70,.62)!important;box-shadow:0 7px 15px rgba(30,42,57,.08)!important}
+@media(max-width:650px){
+ #categories.section.wrap{width:calc(100% - 24px)!important;margin:9px auto 11px!important;padding:10px!important;border-radius:14px!important}
+ #categories .section-head{margin-bottom:7px!important;padding-bottom:6px!important}
+ #categories .section-head h2{font-size:14px!important}
+ #categories .section-head p{font-size:8px!important}
+ #categories .categories{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ #categories .cat{padding:6px 3px!important;border-radius:10px!important}
+ #categories .cat-art{width:37px!important;height:37px!important;margin-bottom:2px!important;border-radius:9px!important}
+ #categories .cat strong{font-size:8.5px!important;line-height:1.4!important}
+ #categories .cat small{font-size:7px!important}
+ #categories .cat:after{width:17px!important;margin-top:1px!important}
+}
+@media(max-width:360px){
+ #categories.section.wrap{padding:8px!important}
+ #categories .categories{gap:5px!important}
+ #categories .cat{padding:5px 2px!important}
+ #categories .cat-art{width:33px!important;height:33px!important}
+ #categories .cat strong{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#categories .cat{transition:none!important}#categories .cat:hover{transform:none!important}}
