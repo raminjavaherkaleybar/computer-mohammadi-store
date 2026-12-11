@@ -1264,3 +1264,71 @@ header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border
   line-height:1.4!important;
  }
 }
+
+
+/* RAM TECH — stronger reduction for the actual .product cards */
+@media(max-width:600px){
+ #productGrid>.product,
+ html body #productGrid .product{
+  padding:6px!important;
+  gap:4px!important;
+  min-height:0!important;
+  height:auto!important;
+  align-content:start!important;
+  border-radius:14px!important;
+ }
+ #productGrid>.product>.product-visual,
+ #productGrid .product>.product-visual,
+ #productGrid .product .product-visual,
+ #productGrid .product .product-image,
+ #productGrid .product .image-wrap{
+  height:clamp(88px,26vw,108px)!important;
+  min-height:88px!important;
+  max-height:108px!important;
+  padding:4px!important;
+  margin:0!important;
+  overflow:hidden!important;
+ }
+ #productGrid .product>.product-visual img,
+ #productGrid .product .product-visual img,
+ #productGrid .product .product-image img{
+  width:100%!important;height:100%!important;
+  max-height:100%!important;object-fit:contain!important;
+ }
+ #productGrid .product>.product-body,
+ #productGrid .product .product-body{
+  padding:4px!important;
+  margin:0!important;
+  gap:3px!important;
+ }
+ #productGrid .product .product-cat{
+  font-size:9px!important;line-height:1.3!important;margin:1px 0!important;
+ }
+ #productGrid .product h3{
+  font-size:11px!important;line-height:1.35!important;
+  margin:2px 0!important;min-height:0!important;
+ }
+ #productGrid .product .price{
+  font-size:13px!important;line-height:1.3!important;
+  margin:3px 0!important;
+ }
+ #productGrid .product .rt-stock-badge,
+ #productGrid .product .stock-badge{
+  font-size:9px!important;line-height:1.25!important;
+  padding:3px 6px!important;margin:2px 0!important;
+ }
+ #productGrid .product .product-actions{
+  display:grid!important;grid-template-columns:1fr!important;
+  gap:4px!important;margin:4px 0 0!important;
+ }
+ #productGrid .product .product-actions button{
+  min-height:34px!important;height:auto!important;
+  padding:5px 4px!important;font-size:9px!important;
+  line-height:1.25!important;border-radius:10px!important;
+ }
+ #productGrid .product .quick-specs,
+ #productGrid .product .product-meta{
+  margin:2px 0!important;padding:0!important;
+  font-size:9px!important;line-height:1.3!important;
+ }
+}
