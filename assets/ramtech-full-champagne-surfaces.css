@@ -1,0 +1,58 @@
+/* RAM TECH — full champagne-gold surface conversion. Presentation only. */
+:root{--rtc-ink:#493719;--rtc-muted:#756346;--rtc-line:rgba(153,112,45,.34);--rtc-glow:rgba(206,169,99,.30)}
+html,body{background:#f7f1e5!important;background-color:#f7f1e5!important;color:var(--rtc-ink)!important}
+body{background-image:radial-gradient(ellipse at 12% 4%,rgba(255,255,255,.95),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(222,194,139,.25),transparent 35%),linear-gradient(145deg,#fffaf0,#f0e2c2 48%,#fbf6eb)!important;background-attachment:fixed!important}
+body:before{opacity:.2!important;background-image:linear-gradient(rgba(147,111,54,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(147,111,54,.075) 1px,transparent 1px)!important}
+body:after{border-color:rgba(177,137,69,.15)!important;box-shadow:0 0 0 28px rgba(177,137,69,.035),0 0 0 58px rgba(177,137,69,.025),0 0 75px rgba(177,137,69,.12)!important}
+/* Large dark panels shown across the homepage */
+#home.rt-showcase,.rt-featured-stage,.rt-motion-section,.rt-recent-section,.rt-special-offers,.rt-shipping-payment,#shipping-payment,#benefits,#customer-reviews,#faq,#specialOffers,#rtGrowthOffers,.rt-bundles,.rt-trust-strip,#products,.products-section,.catalog-section,.section-dark,.dark-section{
+ background:linear-gradient(128deg,#fff9e9 0%,#ead6aa 52%,#f9efd9 100%)!important;color:var(--rtc-ink)!important;border:1px solid var(--rtc-line)!important;border-radius:22px!important;box-shadow:0 16px 38px rgba(112,82,34,.16),inset 0 1px 0 rgba(255,255,255,.92),0 0 0 3px rgba(205,169,101,.08)!important}
+#home.rt-showcase{background:linear-gradient(135deg,#fff9e9,#e9d3a0 58%,#fff5df)!important}
+#home .rt-slider{background:linear-gradient(120deg,#fffdf6,#ecd9ad 58%,#f8edda)!important;border:1px solid #d7bd85!important;box-shadow:0 10px 28px rgba(121,88,39,.15),inset 0 1px 0 #fff!important}
+#home .rt-slide-copy h1,#home .rt-slide-copy h2,#home .rt-slide-copy p{color:var(--rtc-ink)!important;text-shadow:none!important}
+#home .rt-slide-kicker{background:#fff7e5!important;color:#805d27!important;border-color:#c6a366!important}
+#home .rt-slide-visual{background:radial-gradient(ellipse at center,#fff 0%,#f0e4c9 76%,#e7d5ae)!important;border-color:#ddc99e!important}
+/* Service tiles, trust cards and categories */
+.rt-trust-item,.rt-feature-card,.rt-benefit,.rt-service-card,#categories .cat,.cat,.category-card,.category-item{background:linear-gradient(145deg,#fffaf0,#ead7ad)!important;color:var(--rtc-ink)!important;border:1px solid rgba(160,119,52,.32)!important;box-shadow:0 9px 22px rgba(118,86,38,.13),inset 0 1px 0 #fff!important}
+.rt-trust-item strong,.rt-trust-item small,.cat strong,.feature strong{color:var(--rtc-ink)!important}
+.rt-trust-icon,.cat-icon{background:linear-gradient(145deg,#fff8e7,#dfc58f)!important;color:#8a652d!important;border:1px solid #d3b77d!important;box-shadow:0 3px 12px rgba(143,104,43,.16)!important}
+.cat-art{background:linear-gradient(145deg,#fff,#eee3ca)!important;border-color:#e1d1ad!important}
+/* Section headings and separators */
+.section-head{border-color:rgba(151,112,48,.28)!important}
+.section-head h2,.section-head p,.section>p,.rt-motion-heading h2,.rt-motion-heading p,.rt-featured-stage h2,.rt-featured-stage p,#specialOffers h2,#specialOffers p,#rtGrowthOffers h2,#rtGrowthOffers p,.rt-bundles h2,.rt-bundles p{color:var(--rtc-ink)!important;text-shadow:none!important}
+.section-head h2:after,.rt-motion-heading h2:after{background:linear-gradient(90deg,#fff1c8,#b98d48)!important;box-shadow:0 0 12px var(--rtc-glow)!important}
+/* Keep product cards and photo backgrounds bright */
+#productGrid .product,.product,.product-card{background:linear-gradient(145deg,#fffefa,#f4eddf)!important;color:#382d1c!important;border-color:#d9c69e!important;box-shadow:0 10px 25px rgba(103,78,39,.13),inset 0 1px 0 #fff!important}
+.product-body{background:transparent!important;color:var(--rtc-ink)!important}
+.product h3,.product-card h3,.product-title,.product-cat{color:var(--rtc-ink)!important}
+.product-visual,.product-image,.product .image-wrap{background:linear-gradient(145deg,#fff,#f1eadc)!important;border-color:#e5dac4!important}
+.product-visual img,.product img,.cat img{mix-blend-mode:normal!important;filter:none!important;opacity:1!important}
+/* Search, catalog toolbar and filter panels */
+.toolbar,.filters,#rt12CatalogFilters,.catalog-search-wrap,.catalog-search,.catalog-search.rt-search-wrap,.search,.rt-search-wrap{background:linear-gradient(120deg,#fffaf0,#ead8b2)!important;color:var(--rtc-ink)!important;border:1px solid #d5bd8c!important;box-shadow:0 9px 24px rgba(112,82,34,.12),inset 0 1px 0 #fff!important}
+.filter,.sort,#rt12CatalogFilters input,#rt12CatalogFilters select,.catalog-search input,.catalog-search-wrap input,main input,main select,main textarea{background:#fffdf8!important;color:var(--rtc-ink)!important;border:1px solid #d8c59e!important}
+#rt12CatalogFilters label,.toolbar label,.filters label{color:#66502b!important}
+.filter.active,#rt12CatalogFilters button{background:linear-gradient(120deg,#fff3d3,#d8b875)!important;color:var(--rtc-ink)!important;border-color:#b88e4c!important;box-shadow:0 4px 13px rgba(149,108,44,.18)!important}
+/* Offers, benefits, FAQ, reviews and shipping/payment cards */
+.feature,.features,.note,.info-card,.feature-card,.benefit-card,.review-card,.faq-card,.section-card,.rt-shipping-payment article,#shipping-payment article,#benefits .feature,#faq details,#customer-reviews article,.rt-sale,.rt-bundle{background:linear-gradient(145deg,#fffaf0,#efdfbc)!important;color:var(--rtc-ink)!important;border:1px solid rgba(160,119,52,.3)!important;box-shadow:0 8px 20px rgba(112,82,34,.11),inset 0 1px 0 #fff!important}
+#shipping-payment *,#benefits *,#customer-reviews *,#faq *{color:inherit}
+#shipping-payment h2,#benefits h2,#customer-reviews h2,#faq h2,#shipping-payment strong,#benefits strong,#customer-reviews strong{color:#765321!important}
+#shipping-payment p,#benefits p,#customer-reviews p,#faq p{color:#6e5b3c!important}
+.note{background:linear-gradient(135deg,#fff4d9,#e7d09d)!important;color:var(--rtc-ink)!important}
+/* Footer, cart recovery, mobile nav and floating support bars */
+footer,.footer,.site-footer,#rtCartRecovery,#rt3SupportDock,#rt8MobileBar,#rtScrollTop,#compareBar,#rtBottomNav{background:linear-gradient(110deg,#fff5dc 0%,#e5cb91 48%,#fff8e8 100%)!important;color:var(--rtc-ink)!important;border-color:#c5a064!important;box-shadow:0 9px 26px rgba(126,91,37,.17),inset 0 1px 0 rgba(255,255,255,.88)!important}
+footer h2,footer h3,footer strong,.footer h2,.footer h3,.footer strong,.site-footer h2,.site-footer h3,footer p,footer small,.footer p,.footer small,.site-footer p,.site-footer small,footer a,.footer a,.site-footer a,#rt3SupportDock a,#rt8MobileBar a,#rt8MobileBar button,#rtBottomNav a,#rtBottomNav button,#rtCartRecovery p{color:var(--rtc-ink)!important}
+#rtCartRecovery button,.rt-bundles button,#rtGrowthOffers button{background:linear-gradient(120deg,#fff2cc,#d1ad69)!important;color:var(--rtc-ink)!important;border:1px solid #b78d49!important}
+#rtBottomNav{border-top:1px solid #c5a064!important}
+/* Modal, drawer and checkout surfaces */
+.drawer,.modal-content,.modal-body,.panel,.widget,#productDetailModal .detail-card,#drawerBack .drawer{background:linear-gradient(145deg,#fffaf0,#ead8b2)!important;color:var(--rtc-ink)!important;border:1px solid #c6a366!important;box-shadow:0 18px 48px rgba(103,76,35,.2)!important}
+.drawer h2,.drawer h3,.drawer label,.modal-content h2,.panel h2{color:#694c20!important}
+.drawer input,.drawer textarea,.drawer select,#checkoutForm input,#checkoutForm select,#checkoutForm textarea{background:#fffdf8!important;color:var(--rtc-ink)!important;border-color:#d6c092!important}
+.drawer .close,.close{background:#f2e4c5!important;color:var(--rtc-ink)!important;border-color:#cbb17d!important}
+.cart-row{color:var(--rtc-ink)!important;border-color:#ddc99f!important}
+.empty{background:#fffaf0!important;color:var(--rtc-muted)!important;border-color:#d5bd8c!important}
+body,main,main h1,main h2,main h3,main h4,main p,main label,.section-head h2,.section-head p{color:var(--rtc-ink)}
+main small,main .muted,.muted{color:var(--rtc-muted)!important}
+a{color:#785827}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bd9148!important;outline-offset:3px!important}
+@media(max-width:760px){body{background-attachment:scroll!important}#home.rt-showcase,.rt-motion-section,.rt-featured-stage,#products,.catalog-section{border-radius:17px!important}.toolbar,.filters,#rt12CatalogFilters{border-radius:14px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
