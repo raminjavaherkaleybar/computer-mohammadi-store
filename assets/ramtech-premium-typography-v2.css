@@ -1,0 +1,86 @@
+/* RAM TECH — premium Persian typography and high-clarity reading layer */
+:root{
+  --rt-premium-font:"Vazirmatn","IRANSansX","Dana","Yekan Bakh","Segoe UI",Tahoma,sans-serif;
+  --rt-premium-ink:#202d3d;
+  --rt-premium-body:#344255;
+  --rt-premium-muted:#59697d;
+}
+html body,
+html body :where(*):not(svg):not(path):not(i):not([class*="icon"]):not(.fa):not(.fas):not(.far):not(.fab):not([class^="ri-"]):not([class*=" ri-"]){
+  font-family:var(--rt-premium-font)!important;
+  font-optical-sizing:auto;
+  font-kerning:normal;
+  text-rendering:optimizeLegibility;
+}
+html body{
+  color:var(--rt-premium-body);
+  font-size:15.5px!important;
+  line-height:1.95!important;
+  font-weight:450;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+html body :where(p,li,dd,dt,label,summary,blockquote,.description,.product-cat,.note,.hint,.help-text){
+  line-height:1.95!important;
+  font-weight:450;
+}
+html body :where(h1,h2,h3,h4,h5,h6,.section-head h2,.rt-motion-heading h2){
+  color:var(--rt-premium-ink);
+  font-weight:850!important;
+  line-height:1.6!important;
+  text-rendering:optimizeLegibility;
+}
+html body h1{font-size:clamp(26px,3vw,38px)!important}
+html body h2,.section-head h2,.rt-motion-heading h2{font-size:clamp(22px,2.4vw,29px)!important}
+html body h3{font-size:clamp(18px,1.8vw,22px)!important}
+html body h4,html body h5,html body h6{font-size:16px!important;font-weight:800!important}
+html body :where(p,.section-head p,.rt-motion-heading p,.rt-slide-copy p,.rt-featured-copy p){
+  color:var(--rt-premium-body);
+  font-size:15px!important;
+}
+html body :where(small,.small,.muted,.hint,.help-text,.product-cat,.rt-stock-badge,.badge,.chip){
+  color:var(--rt-premium-muted);
+  font-size:12.5px!important;
+  line-height:1.85!important;
+}
+html body :where(button,.btn,a.button,input,select,textarea){
+  font-family:var(--rt-premium-font)!important;
+  font-size:14px!important;
+  line-height:1.75!important;
+  font-weight:650;
+}
+html body :where(button,.btn,a.button){font-weight:800!important}
+html body :where(input,select,textarea){font-weight:500!important}
+html body :where(input,textarea)::placeholder{opacity:1}
+html body :where(.product h3,.product-card h3,.product-title){
+  font-size:15.5px!important;
+  line-height:1.85!important;
+  font-weight:850!important;
+}
+html body :where(.price,.product-price,.product .price){
+  font-size:17px!important;
+  line-height:1.7!important;
+  font-weight:900!important;
+  font-variant-numeric:tabular-nums;
+}
+html body :where(header nav a,.nav a,header .navlinks a){
+  font-size:13.5px!important;
+  font-weight:750!important;
+  line-height:1.8!important;
+}
+html body :where(footer,footer a,.footer,.site-footer){line-height:1.9!important}
+html body :where(.rt-trust-item strong,.rt-featured-label,.rt-featured-category){font-weight:850!important}
+html body :where(#rtBottomNav,#rtBottomNav a,#rtBottomNav button){font-weight:800!important}
+@media(max-width:760px){
+  html body{font-size:15px!important;line-height:1.95!important}
+  html body h1{font-size:clamp(23px,6vw,30px)!important}
+  html body h2,.section-head h2,.rt-motion-heading h2{font-size:clamp(20px,5vw,25px)!important}
+  html body h3{font-size:18px!important}
+  html body :where(p,.section-head p,.rt-motion-heading p,.rt-slide-copy p){font-size:14px!important}
+  html body :where(button,.btn,a.button,input,select,textarea){font-size:14px!important}
+  html body :where(.product h3,.product-card h3,.product-title){font-size:14px!important}
+}
+@media(max-width:360px){
+  html body{font-size:14px!important}
+  html body :where(.product h3,.product-card h3,.product-title){font-size:13px!important}
+}
