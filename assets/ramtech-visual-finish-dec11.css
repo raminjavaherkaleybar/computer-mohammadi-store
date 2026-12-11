@@ -783,3 +783,80 @@ header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border
  #newArrivals .rt-featured-actions{gap:2px!important}
  #newArrivals .rt-featured-detail,#newArrivals .rt-featured-add{font-size:5.5px!important;padding:2px 3px!important}
 }
+
+
+/* RAM TECH — Recently Viewed compact luxe cards */
+#recentlyViewed.rt-recent-section{
+ width:calc(100% - 42px)!important;max-width:1040px!important;
+ margin:7px auto 9px!important;padding:8px!important;
+ border:1px solid rgba(190,157,91,.3)!important;border-radius:13px!important;
+ background:linear-gradient(135deg,#fffdf8 0%,#f4f2eb 55%,#edf0f3 100%)!important;
+ box-shadow:0 4px 13px rgba(24,34,46,.055),inset 0 1px 0 #fff!important;
+}
+#recentlyViewed .rt-recent-heading{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;margin:0 0 6px!important;
+}
+#recentlyViewed .rt-recent-heading .rt-kicker{font-size:7px!important;letter-spacing:.35px!important}
+#recentlyViewed .rt-recent-heading h2{font-size:13px!important;line-height:1.4!important;margin:1px 0!important}
+#recentlyViewed .rt-recent-heading p{font-size:8px!important;line-height:1.4!important;margin:1px 0 0!important}
+#recentlyViewed .rt-recent-clear{
+ min-height:25px!important;padding:4px 8px!important;border:1px solid rgba(190,157,91,.38)!important;
+ border-radius:7px!important;background:rgba(255,255,255,.72)!important;
+ color:#74603a!important;font-size:8px!important;white-space:nowrap!important;
+}
+#recentlyViewed .rt-recent-grid{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))!important;
+ gap:6px!important;
+}
+#recentlyViewed .rt-recent-card{
+ display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;align-items:center!important;
+ gap:7px!important;min-width:0!important;padding:6px!important;
+ border:1px solid rgba(140,151,163,.2)!important;border-radius:9px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(244,245,246,.92))!important;
+ box-shadow:0 2px 7px rgba(24,34,46,.045)!important;
+}
+#recentlyViewed .rt-recent-card>img,#recentlyViewed .rt-recent-fallback{
+ width:54px!important;height:54px!important;object-fit:contain!important;
+ border-radius:7px!important;background:linear-gradient(145deg,#f1f2f3,#fff)!important;
+}
+#recentlyViewed .rt-recent-fallback{display:grid;place-items:center;font-size:23px!important}
+#recentlyViewed .rt-recent-info{min-width:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+#recentlyViewed .rt-recent-info strong{
+ display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+ overflow:hidden!important;font-size:9px!important;line-height:1.5!important;
+}
+#recentlyViewed .rt-recent-info small{font-size:9px!important;font-weight:800!important;color:#92733b!important}
+#recentlyViewed .rt-recent-actions{display:flex!important;flex-wrap:wrap!important;gap:4px!important;margin-top:2px!important}
+#recentlyViewed .rt-recent-actions a,#recentlyViewed .rt-recent-actions button{
+ min-height:22px!important;padding:3px 6px!important;border-radius:6px!important;
+ font-size:7px!important;line-height:1.25!important;
+}
+#recentlyViewed .rt-recent-actions a{
+ border:1px solid rgba(190,157,91,.35)!important;background:#fff!important;color:#715a31!important;
+}
+#recentlyViewed .rt-recent-actions button{
+ border:1px solid rgba(20,31,44,.12)!important;background:linear-gradient(135deg,#263342,#111923)!important;
+ color:#f7e8c5!important;
+}
+#recentlyViewed .rt-recent-actions button:disabled{opacity:.45!important}
+@media(max-width:650px){
+ #recentlyViewed.rt-recent-section{width:calc(100% - 18px)!important;margin:5px auto 7px!important;padding:6px!important;border-radius:10px!important}
+ #recentlyViewed .rt-recent-heading{gap:5px!important;margin-bottom:4px!important}
+ #recentlyViewed .rt-recent-heading h2{font-size:11px!important}
+ #recentlyViewed .rt-recent-heading p{font-size:7px!important}
+ #recentlyViewed .rt-recent-clear{min-height:22px!important;padding:3px 6px!important;font-size:7px!important}
+ #recentlyViewed .rt-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+ #recentlyViewed .rt-recent-card{grid-template-columns:42px minmax(0,1fr)!important;gap:5px!important;padding:4px!important;border-radius:7px!important}
+ #recentlyViewed .rt-recent-card>img,#recentlyViewed .rt-recent-fallback{width:42px!important;height:42px!important;border-radius:6px!important}
+ #recentlyViewed .rt-recent-fallback{font-size:19px!important}
+ #recentlyViewed .rt-recent-info strong{font-size:7.5px!important}
+ #recentlyViewed .rt-recent-info small{font-size:7.5px!important}
+ #recentlyViewed .rt-recent-actions{gap:3px!important}
+ #recentlyViewed .rt-recent-actions a,#recentlyViewed .rt-recent-actions button{min-height:19px!important;padding:2px 4px!important;font-size:6px!important}
+}
+@media(max-width:360px){
+ #recentlyViewed .rt-recent-grid{grid-template-columns:1fr!important}
+ #recentlyViewed .rt-recent-card{grid-template-columns:40px minmax(0,1fr)!important}
+ #recentlyViewed .rt-recent-card>img,#recentlyViewed .rt-recent-fallback{width:40px!important;height:40px!important}
+}
