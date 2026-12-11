@@ -1241,7 +1241,7 @@ nav .navlinks a.nav-home,
 
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(registration => registration.update()).catch(() => {}));
 }
 </script>
 <script id="ramtech-install-banner-script">
