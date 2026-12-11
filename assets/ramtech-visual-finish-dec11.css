@@ -901,3 +901,39 @@ header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border
  #newArrivals .rt-featured-stage{grid-template-columns:minmax(0,1fr) 62px!important}
  #newArrivals .rt-featured-visual{min-height:52px!important;max-height:58px!important}
 }
+
+
+/* RAM TECH — New Arrivals gentle size lift */
+#newArrivals.rt-motion-section{
+ width:calc(100% - 32px)!important;max-width:1080px!important;
+ margin:8px auto 9px!important;padding:9px!important;border-radius:14px!important;
+}
+#newArrivals .rt-motion-heading{margin-bottom:6px!important;gap:7px!important}
+#newArrivals .rt-motion-heading h2{font-size:13px!important}
+#newArrivals .rt-heading-mark{width:24px!important;height:24px!important;font-size:13px!important}
+#newArrivals .rt-featured-stage{
+ grid-template-columns:minmax(0,1fr) 94px!important;padding:8px!important;gap:8px!important;
+}
+#newArrivals .rt-featured-copy h3{font-size:11px!important}
+#newArrivals .rt-featured-price{font-size:11px!important}
+#newArrivals .rt-featured-visual{min-height:72px!important;max-height:86px!important}
+#newArrivals .rt-featured-detail,#newArrivals .rt-featured-add{min-height:23px!important;padding:3px 6px!important;font-size:7px!important}
+#newArrivals .rt-carousel-heading{margin:7px 0 5px!important}
+#newArrivals .rt-carousel-heading h3{font-size:9px!important}
+#newArrivals .rt-slide-image{height:70px!important}
+@media(max-width:650px){
+ #newArrivals.rt-motion-section{width:calc(100% - 12px)!important;margin:6px auto 8px!important;padding:8px!important;border-radius:12px!important}
+ #newArrivals .rt-motion-heading h2{font-size:12px!important}
+ #newArrivals .rt-heading-mark{width:22px!important;height:22px!important;font-size:12px!important}
+ #newArrivals .rt-featured-stage{grid-template-columns:minmax(0,1fr) 72px!important;padding:6px!important;gap:6px!important}
+ #newArrivals .rt-featured-visual{min-height:62px!important;max-height:70px!important}
+ #newArrivals .rt-featured-copy h3{font-size:9px!important}
+ #newArrivals .rt-featured-price{font-size:9px!important}
+ #newArrivals .rt-featured-detail,#newArrivals .rt-featured-add{min-height:20px!important;padding:3px 5px!important;font-size:6.5px!important}
+ #newArrivals .rt-slide-image{height:64px!important}
+}
+@media(max-width:360px){
+ #newArrivals .rt-featured-stage{grid-template-columns:minmax(0,1fr) 60px!important}
+ #newArrivals .rt-featured-visual{min-height:54px!important;max-height:62px!important}
+ #newArrivals .rt-slide-image{height:60px!important}
+}
