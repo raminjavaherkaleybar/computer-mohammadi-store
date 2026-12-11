@@ -1,0 +1,52 @@
+/* RAM TECH — warm champagne header and borderless contact details */
+html body header,
+html body header .head,
+html body header .wrap.head{
+  background:linear-gradient(112deg,#fff5d9 0%,#e7c77f 27%,#f8e8bd 58%,#d8b36a 100%)!important;
+  color:#352713!important;
+  border-color:#b28a42!important;
+  box-shadow:0 7px 20px rgba(112,82,28,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+html body header .brand,
+html body header .brand *,
+html body header .head-actions,
+html body header .head-actions *{
+  color:#352713!important;
+  -webkit-text-fill-color:#352713!important;
+}
+html body header .rt-brand-contact{
+  background:transparent!important;
+  border:0!important;
+  border-inline-start:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  color:#352713!important;
+}
+html body header .rt-brand-contact a,
+html body header .rt-brand-contact a span,
+html body header .rt-brand-contact a strong,
+html body header .rt-brand-contact .rt-brand-manager{
+  color:#352713!important;
+  -webkit-text-fill-color:#352713!important;
+  text-shadow:none!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body header .rt-brand-contact a strong{
+  font-size:15px!important;
+  font-weight:900!important;
+}
+html body header .rt-brand-contact .rt-brand-manager{
+  font-weight:750!important;
+}
+@media(max-width:680px){
+  html body header,
+  html body header .head,
+  html body header .wrap.head{
+    background:linear-gradient(112deg,#fff5d9 0%,#e7c77f 30%,#f8e8bd 62%,#d8b36a 100%)!important;
+  }
+  html body header .rt-brand-contact{padding:0!important}
+}
