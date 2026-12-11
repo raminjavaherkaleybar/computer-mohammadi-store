@@ -192,3 +192,62 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  #productGrid .product,.cat,.product{transition:none!important;transform:none!important}
 }
+
+
+/* RAM TECH — Champagne highlight pass: replace remaining dark storefront blocks. */
+:root{
+ --rt-champagne-1:#fff4d9;
+ --rt-champagne-2:#efd9a8;
+ --rt-champagne-3:#d8b875;
+ --rt-champagne-4:#bd9148;
+ --rt-champagne-ink:#392b16;
+ --rt-champagne-glow:rgba(222,190,125,.42);
+}
+/* Formerly black brand bands become luminous champagne gold. */
+.topline,header,header nav,header .navlinks,
+footer,.footer,.site-footer,#rtCartRecovery{
+ background:linear-gradient(112deg,#f7e9c7 0%,#e6ca91 34%,#f8edcf 62%,#d9b979 100%)!important;
+ color:var(--rt-champagne-ink)!important;
+ border-color:#c6a15e!important;
+ box-shadow:0 9px 28px rgba(151,112,46,.19),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+header{border-bottom:1px solid #c9a35f!important}
+header .navlinks a,header a,header button,
+footer a,.footer a,.site-footer a,
+footer p,footer small,.footer p,.footer small,.site-footer p,.site-footer small,
+footer h2,footer h3,footer strong,.footer h2,.footer h3,.footer strong,
+.site-footer h2,.site-footer h3{
+ color:#493719!important;text-shadow:0 1px 0 rgba(255,255,255,.48)!important;
+}
+header .navlinks a:hover,header .navlinks a:focus-visible,
+footer a:hover,.footer a:hover,.site-footer a:hover{
+ background:linear-gradient(135deg,#fff8e8,#e3c27e)!important;
+ color:#2f220f!important;box-shadow:0 0 18px var(--rt-champagne-glow)!important;
+}
+.brand-logo{filter:drop-shadow(0 3px 10px rgba(127,91,33,.32))!important}
+#rtCartRecovery{border:1px solid #bd9148!important;color:#3d2c12!important}
+#rtCartRecovery p{color:#584321!important}
+#rtCartRecovery button{
+ background:linear-gradient(120deg,#fff6df,#d6b36d)!important;color:#38270f!important;
+ border:1px solid #b98c42!important;box-shadow:0 5px 16px rgba(126,88,30,.22)!important;
+}
+/* Bright champagne trims and glow on prominent interactive elements. */
+.add,.btn-primary,.product-actions .add,#rtGrowthOffers button,.rt-bundles button{
+ background:linear-gradient(120deg,#fff1c9 0%,#e4c47f 48%,#c49a52 100%)!important;
+ color:#38270f!important;border:1px solid #b88e49!important;
+ box-shadow:0 6px 18px rgba(171,128,55,.23),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+.add:hover,.btn-primary:hover,.product-actions .add:hover,
+#rtGrowthOffers button:hover,.rt-bundles button:hover{
+ filter:brightness(1.08)!important;box-shadow:0 9px 24px rgba(171,128,55,.32),0 0 0 3px rgba(222,190,125,.18)!important;
+}
+.price,.product-price,.product .price,.rt-featured-label,.rt-featured-category{
+ color:#9a702e!important;text-shadow:0 1px 0 #fff!important;
+}
+#rtBottomNav{
+ background:linear-gradient(100deg,#fff8e8,#ead5a5)!important;
+ border-top:1px solid #c8a362!important;
+ box-shadow:0 -8px 26px rgba(145,105,39,.17)!important;
+}
+#rtBottomNav a,#rtBottomNav button{color:#493719!important}
+#rtBottomNav .rt-nav-icon{color:#a8792f!important;filter:drop-shadow(0 1px 3px rgba(174,132,58,.28))}
