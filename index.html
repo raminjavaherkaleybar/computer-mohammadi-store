@@ -174,7 +174,7 @@
    </article>
    <article class="rt-slide" data-slide="3">
     <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">انتخاب هوشمندانه برای خرید</span><h2>لوازم دیجیتال کاربردی</h2><p>کالاهای منتخب موبایل و کامپیوتر در رام‌تک</p><a href="#products">همه محصولات <span>←</span></a></div>
-    <div class="rt-slide-visual rt-slide-visual-duo"><img src="https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90" alt="کیبورد" loading="lazy"><img src="https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90" alt="هندزفری" loading="lazy"></div>
+    <div class="rt-slide-visual rt-slide-visual-duo"><img src="https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_480,w_480/quality,q_80" alt="کیبورد" loading="lazy"><img src="https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_480,w_480/quality,q_80" alt="هندزفری" loading="lazy"></div>
    </article>
   </div>
   <button class="rt-slider-arrow rt-slider-prev" type="button" aria-label="اسلاید قبلی">‹</button>
@@ -373,12 +373,12 @@ function renderSpecialOffers(){
 function productImageFor(p){
  const n=(String(p?.name||"")+" "+String(p?.label||"")).toLocaleLowerCase("fa");
  if(/بازی|گیم|کنسول/.test(n))return "./assets/products/speaker-bluetooth.svg";
- if(/هندز|هدفون|هدست|ایرپاد/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+ if(/هندز|هدفون|هدست|ایرپاد/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_480,w_480/quality,q_80";
  if(/پاوربانک|پاور بانک/.test(n))return "./assets/products/powerbank-10000.svg";
  if(/شارژ|آداپتور/.test(n))return "./assets/products/charger-usb.svg";
  if(/کابل/.test(n))return "./assets/products/cable-typec.svg";
- if(/ماوس|موس/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
- if(/کیبورد|صفحه.?کلید|لپ.?تاپ|کامپیوتر/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+ if(/ماوس|موس/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_480,w_480/quality,q_80";
+ if(/کیبورد|صفحه.?کلید|لپ.?تاپ|کامپیوتر/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_480,w_480/quality,q_80";
  if(/موبایل|گوشی|قاب|گلس/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg";
  return "./assets/products/flash-32gb.svg";
 }
@@ -402,11 +402,11 @@ function renderCategories(){
  const imageFor=name=>{
   const n=(name||"").toLocaleLowerCase("fa");
   if(/بازی|گیم|کنسول/.test(n))return "./assets/products/speaker-bluetooth.svg";
-  if(/هندز|هدفون|هدست/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+  if(/هندز|هدفون|هدست/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg?x-oss-process=image/resize,m_lfit,h_480,w_480/quality,q_80";
   if(/پاوربانک|پاور بانک/.test(n))return "./assets/products/powerbank-10000.svg";
   if(/شارژ|آداپتور|کابل/.test(n))return "./assets/products/charger-usb.svg";
-  if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
-  if(/لپ.?تاپ|کامپیوتر/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90";
+  if(/ماوس|موس|کیبورد|صفحه.?کلید/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/678861bebf2431f7c447f6778f6803934e0827dd_1786296546.jpg?x-oss-process=image/resize,m_lfit,h_480,w_480/quality,q_80";
+  if(/لپ.?تاپ|کامپیوتر/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/539f14fc779ba0c7f048beb1024a9410621b5f36_1786296562.jpg?x-oss-process=image/resize,m_lfit,h_480,w_480/quality,q_80";
   if(/موبایل|گوشی/.test(n))return "https://dkstatics-public.digikala.com/digikala-products/9503265146bc52226d67a89b516930ab043fddde.jpg";
   return "./assets/products/flash-32gb.svg";
  };
@@ -1980,6 +1980,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <link rel="stylesheet" href="assets/ramtech-header-phone-support.css?v=1">
 <link rel="stylesheet" href="assets/ramtech-contact-panel-removal-final.css?v=1
 <link rel="stylesheet" href="assets/ramtech-contact-plain-final.css?v=1">
-<link rel="stylesheet" href="assets/ramtech-performance-clarity.css?v=2">">
+<link rel="stylesheet" href="assets/ramtech-performance-clarity.css?v=3">">
 <link rel="stylesheet" href="assets/ramtech-desktop-dock-backtop.css?v=1">
 </body></html>
