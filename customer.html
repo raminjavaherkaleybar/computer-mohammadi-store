@@ -27,7 +27,9 @@ function setMsg(s){$('authMessage').textContent=s}
 function showSession(session){const logged=!!session?.user?.phone;$('authLoggedOut').classList.toggle('hidden',logged);$('authLoggedIn').classList.toggle('hidden',!logged);if(logged){phone=digits(session.user.phone);$('signedPhone').textContent=session.user.phone;loadAccount().catch(e=>{$('orders').textContent='دریافت سفارش‌ها ناموفق بود: '+(e.message||'خطای ارتباط')})}}
 async function init(){if(!window.supabase?.createClient){setMsg('کتابخانه امن ورود بارگذاری نشد؛ اتصال اینترنت را بررسی و دوباره صفحه را باز کنید.');$('sendOtp').disabled=true;return}
 client=window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const settingsResponse=await fetch(API+'/auth/v1/settings',{headers:{apikey:KEY}});const authSettings=settingsResponse.ok?await settingsResponse.json():null;
 const {data,error}=await client.auth.getSession();if(error)throw error;showSession(data.session);
+if(authSettings?.external?.phone===false){$('sendOtp').disabled=true;setMsg('ورود پیامکی هنوز در Supabase فعال نشده است. مدیر باید Phone Provider را در Authentication فعال کند و تنظیمات Twilio را بررسی کند.');}
 client.auth.onAuthStateChange((_event,session)=>showSession(session));
 }
 $('sendOtp').onclick=async()=>{phone=digits($('phone').value);if(!/^09\d{9}$/.test(phone)){setMsg('شماره موبایل معتبر با ۱۱ رقم وارد کنید.');return}const btn=$('sendOtp');btn.disabled=true;setMsg('در حال ارسال کد تأیید...');try{const e164='+98'+phone.slice(1);const {error}=await client.auth.signInWithOtp({phone:e164,options:{shouldCreateUser:true}});if(error)throw error;$('otpWrap').classList.remove('hidden');$('verifyOtp').classList.remove('hidden');setMsg('کد تأیید ارسال شد. کد را وارد کنید؛ در صورت نرسیدن پیامک، تنظیمات سرویس پیامکی ورود باید بررسی شود.')}catch(e){setMsg('ارسال کد انجام نشد: '+(e.message||'سرویس پیامکی در دسترس نیست'))}finally{btn.disabled=false}};
