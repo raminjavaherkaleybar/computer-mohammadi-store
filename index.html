@@ -885,14 +885,16 @@ function initProvinceCity(){
 
 initProvinceCity();
 loadCatalog();
-// Refresh quietly so newly added products appear without a manual page reload.
+// Refresh quietly, but avoid frequent duplicate database reads while the visitor is browsing.
 let ramTechRefreshBusy=false;
+let ramTechLastRefreshAt=Date.now();
 async function refreshRamTechCatalog(){
- if(document.hidden||ramTechRefreshBusy)return;
+ if(document.hidden||ramTechRefreshBusy||Date.now()-ramTechLastRefreshAt<120000)return;
  ramTechRefreshBusy=true;
- try{await loadCatalog({silent:true});}finally{ramTechRefreshBusy=false;}
+ try{await loadCatalog({silent:true});}finally{ramTechRefreshBusy=false;ramTechLastRefreshAt=Date.now();}
 }
-window.setInterval(refreshRamTechCatalog,60000);
+// New products still appear automatically; background refresh frequency is reduced from 1 to 5 minutes.
+window.setInterval(refreshRamTechCatalog,300000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshRamTechCatalog();});
 window.addEventListener("focus",refreshRamTechCatalog);
 </script>
