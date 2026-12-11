@@ -44,6 +44,9 @@
 
 
 <link rel="preconnect" href="https://fgfeiilkzoajguabzuex.supabase.co" crossorigin>
+<link rel="preconnect" href="https://rayanehonline.com" crossorigin>
+<link rel="dns-prefetch" href="//rayanehonline.com">
+<link rel="preload" as="image" href="https://rayanehonline.com/UpImage/a51221d3-d9f3-442c-9c92-3f413c1f3e59.jpg" fetchpriority="high">
 <link rel="dns-prefetch" href="//fgfeiilkzoajguabzuex.supabase.co">
 <link rel="stylesheet" href="assets/css/ramtech-main.css?v=1">
 
@@ -159,7 +162,7 @@
   <div class="rt-slides" aria-live="polite">
    <article class="rt-slide is-active" data-slide="0">
     <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">تازه‌های دنیای دیجیتال</span><h1>تجهیزات کامپیوتر</h1><p>کیبورد و ماوس؛ برای میز کار حرفه‌ای‌تر</p><a href="#products">مشاهده محصولات <span>←</span></a></div>
-    <div class="rt-slide-visual"><img src="https://rayanehonline.com/UpImage/a51221d3-d9f3-442c-9c92-3f413c1f3e59.jpg" alt="کیبورد کامپیوتر" fetchpriority="high"><img src="https://rayanehonline.com/UpImage/a51221d3-d9f3-442c-9c92-3f413c1f3e59.jpg" alt="ماوس کامپیوتر" loading="lazy"></div>
+    <div class="rt-slide-visual"><img src="https://rayanehonline.com/UpImage/a51221d3-d9f3-442c-9c92-3f413c1f3e59.jpg" alt="کیبورد کامپیوتر" fetchpriority="high"><img src="https://rayanehonline.com/UpImage/a51221d3-d9f3-442c-9c92-3f413c1f3e59.jpg" alt="ماوس کامپیوتر" loading="lazy" decoding="async" fetchpriority="low"></div>
    </article>
    <article class="rt-slide" data-slide="1">
     <div class="rt-slide-copy"><img class="rt-slide-logo" src="assets/ram-tech-logo.svg" alt="RAM TECH"><span class="rt-slide-kicker">همراه همیشگی گوشی شما</span><h2>لوازم جانبی موبایل</h2><p>پایه نگهدارنده و لوازم کاربردی روزمره</p><a href="#products">دیدن لوازم موبایل <span>←</span></a></div>
@@ -1712,8 +1715,8 @@ async function refresh(){
   statusEl.textContent='اتصال به منبع نرخ برقرار نشد';
  }
 }
-refresh();
-window.setInterval(refresh,10*60*1000);
+const schedule=window.requestIdleCallback||((fn)=>window.setTimeout(fn,1800));
+schedule(()=>{refresh();window.setInterval(refresh,10*60*1000);},{timeout:3500});
 })();
 </script>
 
@@ -1780,7 +1783,9 @@ async function render(){const root=insertRoot();try{
  if(bundleRows.length){const section=document.createElement('section');section.className='rt-bundles';section.innerHTML='<h2>پک‌های پیشنهادی و تخفیف‌دار رام‌تک</h2><p style="margin:0;color:#718096;font-size:12px">برای دریافت تخفیف پک، همه کالاهای همان پک را با تعداد لازم به سبد خرید اضافه کنید و کد آن را هنگام ثبت سفارش وارد کنید.</p><div class="rt-bundle-grid">'+bundleRows.map(b=>{const items=b.product_bundle_items||[],first=items[0]?.products;return '<article class="rt-bundle"><b>'+esc(b.title)+'</b><div style="font-size:12px;color:#64748b;margin-top:4px">'+esc(b.description||'انتخاب چند کالای کاربردی در یک پک')+'</div><ul>'+items.map(i=>'<li>'+esc(i.products?.name||'کالا')+' × '+fa(i.quantity)+'</li>').join('')+'</ul><p style="font-size:12px">تخفیف پک: <b>'+(b.discount_type==='percent'?fa(b.discount_value)+'٪':fa(b.discount_value)+' تومان')+'</b></p><p style="font-size:12px">کد تخفیف: <span class="code">'+esc(b.coupon_code||'—')+'</span> <button type="button" data-copy-offer="'+esc(b.coupon_code||'')+'">کپی</button></p>'+(first?'<a href="'+productUrl(first.id)+'" style="color:#8a651f;font-weight:800;font-size:12px">مشاهده اولین کالا و افزودن اقلام پک ←</a>':'')+'</article>'}).join('')+'</div>';root.appendChild(section)}
  root.addEventListener('click',async e=>{const b=e.target.closest('[data-copy-offer]');if(!b||!b.dataset.copyOffer)return;try{await navigator.clipboard.writeText(b.dataset.copyOffer);b.textContent='کپی شد ✓'}catch(_){b.textContent='کد: '+b.dataset.copyOffer}});
  }catch(e){console.warn('RamTech offers unavailable',e);root.remove()}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
+const schedule=window.requestIdleCallback||((fn)=>window.setTimeout(fn,2200));
+const start=()=>schedule(render,{timeout:4500});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
 
