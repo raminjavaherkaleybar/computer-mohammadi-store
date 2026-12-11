@@ -1,0 +1,106 @@
+/* RAM TECH — final high-specificity champagne + readable-copy repair.
+   Loaded last on purpose: neutralizes older graphite/atelier rules without changing behavior. */
+:root{color-scheme:light;--rtc-bg:#f8f1e2;--rtc-paper:#fffaf0;--rtc-gold:#d8bd83;--rtc-gold-deep:#a77c36;--rtc-ink:#493719;--rtc-muted:#705f43;--rtc-border:#d7c397}
+html,body{background:#f8f1e2!important;color:var(--rtc-ink)!important}
+body{background-image:radial-gradient(ellipse at 10% 3%,#fff 0,transparent 35%),radial-gradient(ellipse at 90% 25%,rgba(215,188,130,.25),transparent 38%),linear-gradient(145deg,#fffaf0,#f0e3c6 52%,#fbf7ee)!important;background-attachment:scroll!important}
+.topline,header,header nav,.topline .wrap,header .head{background:linear-gradient(110deg,#fff8e8,#e5d0a0 52%,#fff8e8)!important;color:var(--rtc-ink)!important;border-color:var(--rtc-border)!important;box-shadow:0 8px 24px rgba(111,81,34,.12)!important}
+.topline *,header,header * ,header nav *{color:var(--rtc-ink)!important;text-shadow:none!important}
+.navlinks a{background:transparent!important;color:#594322!important}
+.navlinks a:hover,.navlinks a:focus-visible{background:linear-gradient(120deg,#fff2ce,#d4b16e)!important;color:#3f2d12!important}
+#ramtech-install-banner{background:linear-gradient(110deg,#fff7e4,#e6cf9b 52%,#fff8e9)!important;color:var(--rtc-ink)!important;border-color:#c8a96b!important;box-shadow:0 8px 22px rgba(120,87,36,.14)!important}
+#ramtech-install-banner .rib-title,#ramtech-install-banner .rib-sub{color:#493719!important}
+#ramtech-install-banner .rib-close{color:#493719!important}
+/* Main hero, new-arrival showcase and all of their nested text */
+main #home.rt-showcase,main #newArrivals.rt-motion-section,main #newArrivals .rt-featured-stage,
+main #newArrivals .rt-carousel-heading,main #recentlyViewed.rt-recent-section,
+main #specialOffers.rt-special-offers,main #shipping-payment,main #benefits,
+main #customer-reviews,main #faq,main .rt-shipping-payment,main .rt-reviews{
+ background:linear-gradient(132deg,#fff9e9 0%,#ead7ad 50%,#fff8e9 100%)!important;
+ color:var(--rtc-ink)!important;border:1px solid var(--rtc-border)!important;border-radius:22px!important;
+ box-shadow:0 15px 34px rgba(112,82,34,.15),inset 0 1px 0 #fff!important;
+}
+main #home.rt-showcase{padding:clamp(10px,2vw,20px)!important}
+main #home .rt-slider{background:linear-gradient(120deg,#fffdf7,#eddbb5 58%,#fff7e8)!important;border:1px solid #d6bd88!important;box-shadow:0 10px 25px rgba(112,82,34,.13),inset 0 1px 0 #fff!important}
+main #home .rt-slide{background:transparent!important}
+main #home .rt-slide:after{border-color:rgba(158,119,53,.16)!important}
+main #home .rt-slide-copy h1,main #home .rt-slide-copy h2{color:#493719!important;text-shadow:none!important}
+main #home .rt-slide-copy p{color:#6c5a3b!important}
+main #home .rt-slide-kicker{background:#fff3d7!important;color:#795a27!important;border:1px solid #d4b77c!important}
+main #home .rt-slide-visual{background:radial-gradient(ellipse,#fff 0%,#f1e6d0 75%,#e7d6b4)!important;border:1px solid #dfcca1!important}
+main #home .rt-slider-arrow{background:linear-gradient(120deg,#fff3d4,#d7b875)!important;color:#493719!important;border:1px solid #b99150!important}
+main #home .rt-slider-dots button{background:#c5ad7c!important}
+main #home .rt-slider-dots button.is-active{background:#98702f!important}
+main #newArrivals .rt-motion-heading h2,main #newArrivals .rt-carousel-heading h3,
+main #newArrivals .rt-featured-stage h3,main #newArrivals .rt-featured-name,
+main #newArrivals .rt-special-heading h2{color:#493719!important;text-shadow:none!important}
+main #newArrivals .rt-motion-heading p,main #newArrivals .rt-carousel-heading p,
+main #newArrivals .rt-featured-stage p,main #newArrivals .rt-motion-footnote,
+main #newArrivals .rt-featured-label,main #newArrivals .rt-featured-category{color:#705b38!important;text-shadow:none!important}
+main #newArrivals .rt-featured-price{color:#8a6228!important}
+main #newArrivals .rt-featured-detail{background:#fffaf0!important;color:#493719!important;border:1px solid #d5c092!important}
+main #newArrivals .rt-featured-add{background:linear-gradient(120deg,#f8e8c1,#c9a45e)!important;color:#3e2b10!important;border:1px solid #b58b49!important}
+main #newArrivals .rt-carousel-controls button{background:linear-gradient(120deg,#fffaf0,#e7d3a6)!important;color:#493719!important;border:1px solid #c8a96b!important}
+/* Category cards and quick-access services */
+main #categories .cat,main #categories .category-card,main #categories .category-item{
+ background:linear-gradient(145deg,#fffaf0,#ead7ad)!important;color:#493719!important;border:1px solid #d5bd8c!important;box-shadow:0 9px 22px rgba(118,86,38,.13),inset 0 1px 0 #fff!important}
+main #categories .cat strong,main #categories .cat small,main #categories .cat *{color:#594322!important;text-shadow:none!important}
+main #categories .cat .cat-icon{background:linear-gradient(145deg,#fff8e7,#dfc58f)!important;color:#805d29!important}
+main .rt-quick-links-market{background:linear-gradient(125deg,#fff8e8,#ead5a7 52%,#fff8e8)!important;border:1px solid #d5bd8c!important;border-radius:18px!important;box-shadow:0 9px 24px rgba(112,82,34,.12)!important}
+main .rt-quick-links-market>a{background:linear-gradient(120deg,#fff8e8,#e4cf9d)!important;color:#493719!important;border:1px solid #c8a96b!important;box-shadow:0 4px 12px rgba(120,87,36,.12)!important}
+main #ramtech-live-usd-widget{background:linear-gradient(130deg,#fff8e8,#e6d1a1)!important;color:#493719!important;border:1px solid #c8a96b!important;box-shadow:0 8px 20px rgba(112,82,34,.12)!important}
+main #ramtech-live-usd-widget *{color:#493719!important;text-shadow:none!important}
+/* Catalog heading, toolbar, chips, price filter, note and directory */
+main #products .section-head h2,main #products .section-head p{color:#493719!important;text-shadow:none!important}
+main #products .toolbar,main #products .filters,main #rt12CatalogFilters,
+main #products .rt-price-filter,main #products .note{
+ background:linear-gradient(125deg,#fff8e8,#ead7ad 55%,#fff8e8)!important;color:#493719!important;
+ border:1px solid #d5bd8c!important;box-shadow:0 8px 20px rgba(112,82,34,.11)!important}
+main #products .toolbar *,main #products .filters *,main #rt12CatalogFilters *,
+main #products .rt-price-filter *{color:#594322!important;text-shadow:none!important}
+main #products .toolbar input,main #products .toolbar select,main #products .filters input,
+main #rt12CatalogFilters input,main #rt12CatalogFilters select,main .rt-price-filter input,
+main #products input,main #products select,main #products textarea{
+ background:#fffdf8!important;color:#493719!important;border:1px solid #d5c092!important}
+main #products input::placeholder,main .rt-price-filter input::placeholder{color:#93836a!important}
+main #products .filter,main #products .sort,main #rt12CatalogFilters button{
+ background:linear-gradient(120deg,#fffaf0,#e8d5a8)!important;color:#493719!important;border:1px solid #cbb17d!important}
+main #products .filter.active,main #rt12CatalogFilters button:hover{
+ background:linear-gradient(120deg,#f8e7bd,#c9a45e)!important;color:#3d2a0e!important}
+main #products .note{color:#65502c!important}
+main #ramtech-category-directory,main #ramtech-product-directory{
+ background:linear-gradient(130deg,#fff9e9,#ead7ad)!important;color:#493719!important;border:1px solid #d5bd8c!important}
+main #ramtech-category-directory h2,main #ramtech-product-directory h2{color:#493719!important}
+main #ramtech-category-directory p,main #ramtech-product-directory p{color:#705f43!important}
+main #ramtech-category-directory a,main #ramtech-product-directory a{background:#fffaf0!important;color:#6b4e20!important;border-color:#d5bd8c!important}
+/* Product tiles retain clean white image stages; all product copy is dark and clear. */
+main #productGrid .product,main .products .product,main .rt-carousel-track .product,
+main .rt-recent-grid .product,main .product-card{
+ background:linear-gradient(145deg,#fffefa,#f4eddf)!important;color:#493719!important;border:1px solid #d9c69e!important;box-shadow:0 10px 24px rgba(103,78,39,.13)!important}
+main .product-body{background:transparent!important;color:#493719!important}
+main .product h3,main .product h4,main .product p,main .product small,main .product .muted,
+main .product-title,main .product-cat,main .product .price,main .product-price{color:#594322!important;text-shadow:none!important}
+main .product .price,main .product-price{color:#896128!important;font-weight:900!important}
+main .product-visual,main .product-image,main .product .image-wrap{background:linear-gradient(145deg,#fff,#f1eadc)!important}
+main .product-visual img,main .product img{filter:none!important;mix-blend-mode:normal!important;opacity:1!important}
+/* Global text legibility: readable dark text on light panels, restrained gold for accents. */
+main h1,main h2,main h3,main h4,main h5,main p,main li,main label,main small,
+main .muted,main .description,main .subtitle,main .hint{ text-shadow:none!important}
+main h1,main h2,main h3,main h4{color:#493719!important}
+main p,main li,main label{color:#665438}
+main small,main .muted,main .description,main .subtitle,main .hint{color:#78684e!important}
+main a:not(.btn):not([class*=button]){color:#795a27}
+main button:not(.rt-slider-arrow),main .btn{ text-shadow:none!important}
+main .feature,main .info-card,main .feature-card,main .benefit-card,main .review-card,main .faq-card{
+ background:linear-gradient(145deg,#fffaf0,#efdfbc)!important;color:#493719!important;border-color:#d5bd8c!important}
+main #shipping-payment *,main #benefits *,main #customer-reviews *,main #faq *{color:#594322!important;text-shadow:none!important}
+main #shipping-payment h2,main #benefits h2,main #customer-reviews h2,main #faq h2{color:#493719!important}
+footer,footer *,#rtCartRecovery,#rt3SupportDock,#rt8MobileBar,#rtScrollTop,#compareBar,#rtBottomNav{
+ background-color:#f1dfb8!important;color:#493719!important;border-color:#c5a064!important}
+footer{background:linear-gradient(110deg,#fff5dc,#e5cb91 48%,#fff8e8)!important}
+footer p,footer small,footer a,footer h2,footer h3,footer strong{color:#493719!important}
+#rtCartRecovery{background:linear-gradient(110deg,#fff5dc,#e5cb91)!important}
+#rtCartRecovery p,#rt3SupportDock a,#rt8MobileBar a,#rt8MobileBar button,#rtBottomNav a,#rtBottomNav button{color:#493719!important}
+@media(max-width:760px){
+ main #home.rt-showcase,main #newArrivals.rt-motion-section,main #products{border-radius:17px!important}
+ main #products .toolbar,main #products .rt-price-filter{border-radius:14px!important}
+}
