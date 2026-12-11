@@ -13,11 +13,13 @@ function mount(){
  const cards=()=>Array.from(grid.querySelectorAll('.product'));
  const price=card=>{const el=card.querySelector('.product-price,.price,.product-cost,[data-price]');const raw=el?.dataset.price||el?.textContent||card.textContent.match(/[\d۰-۹٠-٩][\d۰-۹٠-٩,.٬ ]*\s*تومان/)?.[0]||'';return number(raw)};
  const stock=card=>{const t=card.textContent.replace(/\s/g,'');return /ناموجود|اتماموجودی/.test(t)||/موجودی[:：]?0(?:عدد)?/.test(digits(t))?0:1};
- const original=new WeakMap();let order=[];
+ const original=new WeakMap(),known=new WeakSet();let nextOrder=0,applyQueued=false;
+ function registerCards(list=cards()){
+  list.forEach(card=>{if(!original.has(card))original.set(card,nextOrder++);known.add(card)});
+ }
  function apply(){
   const min=number($('rt12MinPrice').value),max=number($('rt12MaxPrice').value),availability=$('rt12Stock').value,sort=$('rt12Sort').value;
-  let list=cards();list.forEach((card,i)=>{if(!original.has(card))original.set(card,i)});
-  if(!order.length)order=list.slice();
+  const list=cards();registerCards(list);
   list.forEach(card=>{const p=price(card),s=stock(card);const ok=(min===0||p>=min)&&(max===0||p<=max)&&(availability==='all'||(availability==='available'?s===1:s===0));card.classList.toggle('rt12-filter-hidden',!ok)});
   const visible=list.filter(x=>!x.classList.contains('rt12-filter-hidden'));
   if(sort==='low')visible.sort((a,b)=>price(a)-price(b));
@@ -27,6 +29,22 @@ function mount(){
   visible.forEach(card=>grid.appendChild(card));
   $('rt12Count').textContent=visible.length.toLocaleString('fa-IR')+' کالا مطابق فیلترها نمایش داده می‌شود.';
  }
+ // Products may arrive asynchronously from the catalog API after DOMContentLoaded.
+ // Re-apply only when genuinely new product cards are inserted; reordering existing
+ // cards inside apply() must not trigger another pass or a MutationObserver loop.
+ const observer=new MutationObserver(records=>{
+  let added=false;
+  records.forEach(record=>record.addedNodes.forEach(node=>{
+   if(node.nodeType!==1)return;
+   if(node.matches?.('.product')&&!known.has(node)){registerCards([node]);added=true}
+   node.querySelectorAll?.('.product').forEach(card=>{if(!known.has(card)){registerCards([card]);added=true}});
+  }));
+  if(added&&!applyQueued){
+   applyQueued=true;
+   requestAnimationFrame(()=>{applyQueued=false;apply()});
+  }
+ });
+ observer.observe(grid,{childList:true,subtree:true});
  $('rt12Apply').addEventListener('click',apply);
  $('rt12Reset').addEventListener('click',()=>{$('rt12MinPrice').value='';$('rt12MaxPrice').value='';$('rt12Stock').value='all';$('rt12Sort').value='default';cards().forEach(x=>x.classList.remove('rt12-filter-hidden'));apply()});
  ['rt12MinPrice','rt12MaxPrice','rt12Stock','rt12Sort'].forEach(id=>$(id).addEventListener('change',apply));
