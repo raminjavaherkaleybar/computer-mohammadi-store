@@ -1,0 +1,103 @@
+/* RAM TECH v3: fix inherited light text on champagne backgrounds.
+   Explicit text-fill colors are intentional: several legacy theme layers use WebKit text styling. */
+:root{--ram-v3-ink:#2d210f;--ram-v3-body:#403019;--ram-v3-muted:#59472d;--ram-v3-gold:#795016}
+html body{color:#403019!important}
+html body main #home .rt-slide.is-active .rt-slide-copy,
+html body main #home .rt-slide.is-active .rt-slide-copy *,
+html body main #home .rt-slide .rt-slide-copy,
+html body main #home .rt-slide .rt-slide-copy *{
+ color:#2d210f!important;-webkit-text-fill-color:#2d210f!important;
+ text-shadow:none!important;opacity:1!important;visibility:visible!important;
+}
+html body main #home .rt-slide-copy .rt-slide-logo{-webkit-text-fill-color:initial!important}
+html body main #home .rt-slide-copy .rt-slide-kicker{
+ background:#f0dfb8!important;color:#604014!important;-webkit-text-fill-color:#604014!important;
+ border:1px solid #b9904b!important;border-radius:20px!important
+}
+html body main #home .rt-slide-copy>a,
+html body main #home .rt-slide-copy>a *{
+ background:linear-gradient(120deg,#f2dfb2,#c49a50)!important;
+ color:#2d210f!important;-webkit-text-fill-color:#2d210f!important;
+ font-weight:900!important;text-shadow:none!important
+}
+/* Footer is pale champagne: force dark text on every nested element, including links and spans. */
+html body footer#contact,
+html body footer#contact .wrap,
+html body footer#contact .footgrid,
+html body footer#contact .footgrid>div,
+html body footer#contact .copyright,
+html body footer#contact .footgrid *,
+html body footer#contact .copyright *{
+ color:#30230f!important;-webkit-text-fill-color:#30230f!important;
+ text-shadow:none!important;opacity:1!important;visibility:visible!important;
+}
+html body footer#contact{
+ background:linear-gradient(125deg,#fff8e8 0%,#ead5a7 52%,#fff9ed 100%)!important;
+ border-top:2px solid #bd9857!important
+}
+html body footer#contact h3{color:#2d210f!important;-webkit-text-fill-color:#2d210f!important;font-weight:900!important}
+html body footer#contact p,html body footer#contact a{
+ color:#403019!important;-webkit-text-fill-color:#403019!important;font-weight:650!important
+}
+html body footer#contact a.rt-contact-action,
+html body footer#contact a.rt-contact-action *{
+ background:linear-gradient(120deg,#f1dfb5,#c59b50)!important;
+ color:#2d210f!important;-webkit-text-fill-color:#2d210f!important;
+ border:1px solid #9c702e!important;border-radius:12px!important
+}
+html body footer#contact .copyright{
+ background:rgba(255,250,238,.82)!important;border-top:1px solid #d4bd8c!important;
+ border-radius:8px!important;font-weight:700!important
+}
+/* Trust cards, service tiles, quick links and information panels. */
+html body main .rt-quick-links-market,
+html body main .rt-quick-links-market *,
+html body main #rtTrustStrip,
+html body main #rtTrustStrip *,
+html body main .rt-trust-strip,
+html body main .rt-trust-strip *,
+html body main #ramtech-live-usd-widget,
+html body main #ramtech-live-usd-widget *{
+ color:#352713!important;-webkit-text-fill-color:#352713!important;
+ text-shadow:none!important;opacity:1!important
+}
+html body main .rt-quick-links-market,
+html body main #rtTrustStrip,
+html body main .rt-trust-strip{
+ background:linear-gradient(125deg,#fff8e8,#e8d4a8 50%,#fff9ed)!important;
+ border:1px solid #cbb17c!important
+}
+/* Mobile dock and floating support labels should remain dark against gold controls. */
+html body #rt3SupportDock,html body #rt3SupportDock *,
+html body #rt8MobileBar,html body #rt8MobileBar *,
+html body #rtBottomNav,html body #rtBottomNav *,
+html body #themeToggle,html body #backToTop{
+ color:#30230f!important;-webkit-text-fill-color:#30230f!important;
+ text-shadow:none!important;opacity:1!important
+}
+html body #rt3SupportDock a,html body #rt8MobileBar a,
+html body #rt8MobileBar button,html body #themeToggle,html body #backToTop{
+ background:linear-gradient(120deg,#fff5dc,#d8b875)!important;
+ border:1px solid #a77b35!important
+}
+html body #rtBottomNav{
+ background:linear-gradient(110deg,#fff8e8,#e5cb91 50%,#fff9ec)!important
+}
+html body #rtBottomNav a,html body #rtBottomNav button{background:transparent!important;font-weight:900!important}
+/* Search/filter helper text and form controls on cream surfaces. */
+html body main .catalog-search,
+html body main .catalog-search *,
+html body main #products .toolbar,
+html body main #products .toolbar *,
+html body main #products .filters,
+html body main #products .filters *,
+html body main #rt12CatalogFilters,
+html body main #rt12CatalogFilters *{
+ color:#403019!important;-webkit-text-fill-color:#403019!important;text-shadow:none!important
+}
+html body main input,html body main select,html body main textarea{
+ color:#30230f!important;-webkit-text-fill-color:#30230f!important
+}
+html body main input::placeholder,html body main textarea::placeholder{
+ color:#75664d!important;-webkit-text-fill-color:#75664d!important;opacity:1!important
+}
