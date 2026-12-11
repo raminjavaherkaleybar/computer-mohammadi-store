@@ -146,3 +146,103 @@ footer#contact .rt-footer-catalog > .rt-footer-catalog-group,
  #shipping-payment .rt-guide-grid article p{font-size:9.2px!important;line-height:1.5!important}
  #shipping-payment .rt-payment-note{font-size:8.9px!important;padding:5px 7px!important}
 }
+
+
+/* Stage 13.5 — compact premium benefits and customer-trust sections.
+   Presentation only: preserves the existing copy, review policy and Rubika destination. */
+#benefits.section.wrap{
+  width:calc(100% - 32px)!important;
+  max-width:900px!important;
+  margin:12px auto 14px!important;
+  padding:13px 15px!important;
+  border:1px solid rgba(190,157,91,.32)!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,246,248,.96))!important;
+  box-shadow:0 10px 28px rgba(17,25,35,.07),inset 0 1px rgba(255,255,255,.9)!important;
+}
+#benefits .section-head{margin:0 0 9px!important}
+#benefits .section-head h2{
+  margin:0 0 3px!important;font-size:17px!important;line-height:1.45!important;
+  color:#263344!important;letter-spacing:-.3px!important
+}
+#benefits .section-head p{margin:0!important;font-size:10.5px!important;line-height:1.7!important;color:#697586!important}
+#benefits .features{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;margin:0!important
+}
+#benefits .feature{
+  min-width:0!important;display:flex!important;align-items:center!important;gap:8px!important;
+  padding:9px 10px!important;border:1px solid rgba(190,157,91,.22)!important;
+  border-radius:12px!important;
+  background:linear-gradient(135deg,#fff 0%,#f7f8fa 68%,#f1f3f5 100%)!important;
+  box-shadow:0 4px 12px rgba(22,33,48,.045)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important
+}
+#benefits .feature:hover{transform:translateY(-2px)!important;border-color:rgba(190,157,91,.58)!important;box-shadow:0 8px 18px rgba(22,33,48,.08)!important}
+#benefits .feature>i{
+  flex:0 0 32px!important;width:32px!important;height:32px!important;display:grid!important;
+  place-items:center!important;border-radius:10px!important;font-style:normal!important;font-size:17px!important;
+  background:linear-gradient(145deg,#fff8e8,#ead8ad)!important;
+  border:1px solid rgba(181,138,61,.28)!important;box-shadow:inset 0 1px rgba(255,255,255,.9)!important
+}
+#benefits .feature>div{min-width:0!important}
+#benefits .feature strong{display:block!important;font-size:11.5px!important;line-height:1.5!important;color:#29384a!important}
+#benefits .feature small{display:block!important;margin-top:2px!important;font-size:9.5px!important;line-height:1.55!important;color:#718092!important}
+#customer-reviews.rt-reviews{
+  width:calc(100% - 32px)!important;max-width:900px!important;
+  margin:12px auto 15px!important;padding:13px 15px!important;
+  border:1px solid rgba(190,157,91,.34)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff 0%,#f8f8f6 60%,#f0f2f4 100%)!important;
+  box-shadow:0 10px 28px rgba(17,25,35,.065),inset 0 1px rgba(255,255,255,.9)!important
+}
+#customer-reviews .rt-reviews-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 9px!important}
+#customer-reviews .rt-reviews-head>div{min-width:0!important}
+#customer-reviews .rt-kicker{display:block!important;font-size:9px!important;line-height:1.5!important;letter-spacing:.65px!important;color:#9a783b!important;font-weight:800!important}
+#customer-reviews .rt-reviews-head h2{margin:2px 0 3px!important;font-size:17px!important;line-height:1.45!important;color:#263344!important}
+#customer-reviews .rt-reviews-head p{margin:0!important;font-size:10.5px!important;line-height:1.65!important;color:#697586!important}
+#customer-reviews .rt-reviews-head>span{flex:0 0 auto!important;font-size:22px!important;color:#b58a3d!important}
+#customer-reviews .rt-review-empty{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  padding:10px 11px!important;border:1px solid rgba(190,157,91,.25)!important;border-radius:13px!important;
+  background:linear-gradient(120deg,#fffdf8,#f5f6f7)!important;box-shadow:inset 0 1px rgba(255,255,255,.9)!important
+}
+#customer-reviews .rt-review-empty>.star{
+  flex:0 0 31px!important;width:31px!important;height:31px!important;display:grid!important;place-items:center!important;
+  border-radius:10px!important;background:linear-gradient(145deg,#fff5df,#ead7a8)!important;
+  font-size:19px!important;color:#a47c34!important
+}
+#customer-reviews .rt-review-empty>div{min-width:0!important}
+#customer-reviews .rt-review-empty strong{display:block!important;font-size:11.5px!important;line-height:1.55!important;color:#2d3b4b!important}
+#customer-reviews .rt-review-empty small{display:block!important;margin-top:2px!important;font-size:9.5px!important;line-height:1.65!important;color:#718092!important}
+#customer-reviews .rt-review-cta{
+  flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:34px!important;padding:7px 11px!important;border:1px solid #c5a15b!important;border-radius:9px!important;
+  background:linear-gradient(135deg,#f3e2b9,#d4b16a)!important;color:#352a17!important;
+  box-shadow:0 4px 10px rgba(125,94,37,.13)!important;font-size:10px!important;font-weight:800!important;
+  text-decoration:none!important;white-space:nowrap!important;transition:filter .2s ease,transform .2s ease!important
+}
+#customer-reviews .rt-review-cta:hover{filter:brightness(1.04)!important;transform:translateY(-1px)!important}
+@media(max-width:760px){
+ #benefits.section.wrap,#customer-reviews.rt-reviews{width:calc(100% - 24px)!important;padding:11px!important;margin:9px auto 11px!important;border-radius:14px!important}
+ #benefits .features{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #benefits .feature{padding:8px!important;gap:7px!important;border-radius:10px!important}
+ #benefits .feature>i{flex-basis:29px!important;width:29px!important;height:29px!important;font-size:15px!important}
+ #benefits .feature strong{font-size:10.8px!important}
+ #benefits .feature small{font-size:9px!important}
+ #benefits .section-head h2,#customer-reviews .rt-reviews-head h2{font-size:15px!important}
+ #benefits .section-head p,#customer-reviews .rt-reviews-head p{font-size:9.7px!important}
+ #customer-reviews .rt-review-empty{gap:8px!important;padding:8px!important;flex-wrap:wrap!important}
+ #customer-reviews .rt-review-empty>.star{flex-basis:27px!important;width:27px!important;height:27px!important;font-size:17px!important}
+ #customer-reviews .rt-review-empty>div{flex:1 1 calc(100% - 42px)!important}
+ #customer-reviews .rt-review-empty strong{font-size:10.5px!important}
+ #customer-reviews .rt-review-empty small{font-size:9px!important}
+ #customer-reviews .rt-review-cta{width:100%!important;min-height:33px!important;font-size:10px!important}
+}
+@media(max-width:360px){
+ #benefits .feature{align-items:flex-start!important;flex-direction:column!important}
+ #benefits .feature>i{flex-basis:27px!important;width:27px!important;height:27px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #benefits .feature,#customer-reviews .rt-review-cta{transition:none!important}
+ #benefits .feature:hover,#customer-reviews .rt-review-cta:hover{transform:none!important}
+}
