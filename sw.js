@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramtech-shell-v28';
+const CACHE_NAME = 'ramtech-shell-v29';
 const APP_SHELL = [
   './index.html',
   './product.html',
@@ -42,6 +42,24 @@ self.addEventListener('fetch', event => {
       }
       try { return await refresh; }
       catch (_) { return (await caches.match('./index.html')) || Response.error(); }
+    })());
+    return;
+  }
+  // HTML, CSS and JavaScript must be refreshed from the network first.
+  // This prevents an old cached design or script from flashing before the new version.
+  if (request.destination === 'style' || request.destination === 'script' || request.destination === 'document') {
+    event.respondWith((async () => {
+      const cached = await caches.match(request);
+      try {
+        const response = await fetch(request, { cache: 'no-cache' });
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
+        return response;
+      } catch (_) {
+        return cached || Response.error();
+      }
     })());
     return;
   }
