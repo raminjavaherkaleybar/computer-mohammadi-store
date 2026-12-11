@@ -1,0 +1,66 @@
+/* RAM TECH — hard contrast correction v2. Loaded last with a fresh URL to bypass cached CSS. */
+:root{--rt-ink-v2:#30230f;--rt-body-v2:#49391f;--rt-muted-v2:#655337;--rt-gold-v2:#80551b}
+html,body{color:var(--rt-ink-v2)!important}
+body,body main{color:var(--rt-body-v2)!important}
+/* Hero carousel: its slide copy was still inheriting pale/white text from older theme rules. */
+body main #home .rt-slide-copy,
+body main #home .rt-slide-copy h1,body main #home .rt-slide-copy h2,
+body main #home .rt-slide-copy p,body main #home .rt-slide-copy a,
+body main #home .rt-slide-copy span:not(.rt-slide-logo),
+body main #home .rt-slide-copy strong,body main #home .rt-slide-copy small{
+ color:var(--rt-ink-v2)!important;text-shadow:none!important;opacity:1!important}
+body main #home .rt-slide-copy .rt-slide-kicker{background:#f4e4bd!important;color:#604116!important;border:1px solid #bd9857!important}
+body main #home .rt-slide-copy>a{display:inline-flex!important;background:linear-gradient(120deg,#e9d19a,#c49a4f)!important;color:#30230f!important;border:1px solid #a77b35!important;border-radius:10px!important;padding:9px 13px!important;font-weight:900!important}
+body main #home .rt-slide-copy .rt-slide-logo{opacity:1!important;filter:none!important}
+/* Headings and supporting copy across every content section. */
+body main :is(h1,h2,h3,h4,h5){color:#30230f!important;text-shadow:none!important;opacity:1!important}
+body main :is(p,li,label,summary,dt,dd,small,strong,b,em,.muted,.description,.subtitle,.hint,.eyebrow,.section-kicker){color:#49391f!important;text-shadow:none!important;opacity:1!important}
+body main a:not(.btn):not([class*=button]){color:#684716!important;text-shadow:none!important;opacity:1!important}
+body main button{ text-shadow:none!important}
+body main button:not(.btn):not(.rt-slider-arrow){color:#30230f!important}
+body main .btn,body main .button,body main button.btn{color:#30230f!important;font-weight:800!important}
+/* Keep the footer fully readable on its pale champagne background. */
+body footer#contact,body footer#contact .wrap,body footer#contact .footgrid,
+body footer#contact .footgrid>div,body footer#contact .copyright{
+ background:linear-gradient(130deg,#fff8e8,#ead5a7 52%,#fff9ec)!important;color:#30230f!important}
+body footer#contact :is(h1,h2,h3,h4,p,small,span,strong,b,li,a){
+ color:#3e2d14!important;text-shadow:none!important;opacity:1!important}
+body footer#contact a{font-weight:700!important;text-decoration-color:#b18a48!important}
+body footer#contact .rt-contact-action{display:inline-flex!important;background:linear-gradient(120deg,#f1dfb5,#c9a35e)!important;color:#30230f!important;border:1px solid #a77b35!important;border-radius:10px!important;padding:8px 12px!important}
+/* Main menu, floating support, theme switch and mobile quick navigation. */
+body header nav,body header nav .wrap,body header .head,body header .head *,
+body header nav a{color:#3e2d14!important;text-shadow:none!important;opacity:1!important}
+body header nav a{font-weight:800!important}
+body #rt3SupportDock,body #rt3SupportDock *,body #rt8MobileBar,body #rt8MobileBar *,
+body #rtBottomNav,body #rtBottomNav *,body #themeToggle,body #backToTop{
+ color:#30230f!important;text-shadow:none!important;opacity:1!important}
+body #rt3SupportDock a,body #rt8MobileBar a,body #rt8MobileBar button{
+ background:linear-gradient(120deg,#fff4d8,#d6b36f)!important;color:#30230f!important;border:1px solid #a77b35!important;font-weight:900!important}
+body #rtBottomNav{background:linear-gradient(110deg,#fff7e4,#e4ca91 50%,#fff8e8)!important}
+body #rtBottomNav a,body #rtBottomNav button{background:transparent!important;color:#30230f!important;font-weight:900!important}
+body #rtBottomNav .rt-nav-icon{color:#80551b!important}
+body #themeToggle{background:linear-gradient(120deg,#fff3d4,#d3ad66)!important;color:#30230f!important;border:1px solid #a77b35!important}
+body #backToTop{background:linear-gradient(120deg,#fff3d4,#d3ad66)!important;color:#30230f!important}
+/* Trust/service tiles and catalog helper copy. */
+body main #rtTrustStrip,body main #rtTrustStrip *,
+body main .rt-trust-strip,body main .rt-trust-strip *,
+body main .rt-quick-links-market,body main .rt-quick-links-market *,
+body main #ramtech-live-usd-widget,body main #ramtech-live-usd-widget *{
+ color:#3e2d14!important;text-shadow:none!important;opacity:1!important}
+body main #rtTrustStrip,body main .rt-trust-strip,body main .rt-quick-links-market{
+ background:linear-gradient(130deg,#fff8e8,#e7d1a1 52%,#fff8e8)!important}
+body main #products .section-head *,body main #products .toolbar *,
+body main #products .filters *,body main #rt12CatalogFilters *,
+body main #products .rt-price-filter *{color:#3e2d14!important;text-shadow:none!important;opacity:1!important}
+body main #products input,body main #products select,body main #products textarea,
+body main #rt12CatalogFilters input,body main #rt12CatalogFilters select{
+ color:#30230f!important;background:#fffefa!important}
+body main #products input::placeholder{color:#75664d!important;opacity:1!important}
+/* Product cards: dark readable copy; preserve image rendering. */
+body main #productGrid .product :is(h3,h4,p,small,strong,b,span,label),
+body main .product-card :is(h3,h4,p,small,strong,b,span,label){color:#49391f!important;text-shadow:none!important;opacity:1!important}
+body main #productGrid .product :is(.price,.product-price),
+body main .product-card :is(.price,.product-price){color:#80551b!important;font-weight:900!important}
+body main #productGrid .product img,body main .product-card img{opacity:1!important;filter:none!important}
+/* Text contrast only; no opacity wash or blend effects on typography. */
+body main :is(h1,h2,h3,h4,p,a,span,small,label,button){mix-blend-mode:normal!important}
