@@ -1,0 +1,161 @@
+/* RAM TECH mobile responsive hotfix — scoped to narrow viewports.
+   Keep desktop layout unchanged; normalize late-stage overrides on phones. */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .wrap, main, .section, .hero, .toolbar, .rt-trust-strip,
+  #ramtech-live-usd-widget, #rtCartRecovery {
+    width: min(100% - 24px, 680px) !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+  }
+  img, video, iframe { max-width: 100%; }
+  header { width: 100%; max-width: 100%; }
+  header .head {
+    width: calc(100% - 20px) !important;
+    max-width: 680px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 8px 0 !important;
+    margin-inline: auto !important;
+  }
+  header .brand {
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    max-width: 34% !important;
+  }
+  header .brand-logo {
+    width: auto !important;
+    height: 38px !important;
+    max-width: 100% !important;
+  }
+  header .head-actions {
+    min-width: 0 !important;
+    max-width: 66% !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin-inline-start: auto !important;
+  }
+  #rtHeaderGuide, #rtFavoritesShortcut, #cartBtn {
+    min-width: 0 !important;
+    min-height: 32px !important;
+    padding: 5px 7px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+  header .search {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  header nav { max-width: 100%; }
+  header .navlinks {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 16px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    padding: 8px 12px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hero-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+  .hero-art { display: none !important; }
+  .hero h1 { font-size: clamp(21px, 6vw, 28px) !important; overflow-wrap: anywhere; }
+  .categories, #categoryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+  .products, #productGrid {
+    display: grid !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  #productGrid > *, .products > *, .product {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .product-visual { height: clamp(108px, 32vw, 145px) !important; }
+  .product-body { min-width: 0 !important; padding: 9px !important; }
+  .product h3 { font-size: 12px !important; overflow-wrap: anywhere; }
+  .product-actions { min-width: 0 !important; gap: 5px !important; }
+  .product-actions button { min-width: 0 !important; padding-inline: 4px !important; font-size: 10px !important; }
+  #rt12CatalogFilters {
+    display: grid !important;
+    width: calc(100% - 20px) !important;
+    max-width: 680px !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    padding: 8px !important;
+    margin-inline: auto !important;
+  }
+  #rt12CatalogFilters > label,
+  #rt12CatalogFilters input,
+  #rt12CatalogFilters select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #rt12CatalogFilters .rt12-filter-actions,
+  #rt12CatalogFilters #rt12Count { grid-column: 1 / -1 !important; }
+  .features, .rt-trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .footgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .footgrid > * { min-width: 0 !important; overflow-wrap: anywhere; }
+  #ramtech-install-banner { max-width: 100%; min-width: 0; }
+  #ramtech-install-banner .rib-copy { min-width: 0; }
+}
+@media (max-width: 420px) {
+  .wrap, main, .section, .hero, .toolbar { width: calc(100% - 18px) !important; }
+  header .brand { max-width: 29% !important; }
+  header .brand-logo { max-width: 100% !important; height: 34px !important; }
+  header .head-actions { max-width: 71% !important; gap: 3px !important; }
+  #rtHeaderGuide, #rtFavoritesShortcut, #cartBtn {
+    padding: 4px 5px !important;
+    font-size: 9px !important;
+  }
+  #rt12CatalogFilters { width: calc(100% - 16px) !important; }
+  .products, #productGrid { gap: 7px !important; }
+  .product-visual { height: 112px !important; }
+  .product-body { padding: 8px !important; }
+  .product h3 { font-size: 11px !important; }
+  .product-actions { flex-direction: column !important; }
+  .product-actions button { width: 100% !important; }
+}
+@media (max-width: 340px) {
+  .categories, #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .products, #productGrid { grid-template-columns: minmax(0, 1fr) !important; }
+  #rt12CatalogFilters { grid-template-columns: minmax(0, 1fr) !important; }
+  #rt12CatalogFilters .rt12-filter-actions,
+  #rt12CatalogFilters #rt12Count { grid-column: 1 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product, .cat, .product img { transition: none !important; }
+}
