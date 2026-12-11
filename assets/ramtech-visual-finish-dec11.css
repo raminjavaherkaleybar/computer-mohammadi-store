@@ -86,3 +86,20 @@ footer#contact .rt-footer-catalog > .rt-footer-catalog-group,
 /* The remaining black strips were the inner category NAV elements, not the cards. */
 #contact nav.rt-footer-category-links,#contact .rt-footer-category-links{display:flex!important;flex-wrap:wrap!important;gap:8px 16px!important;background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:8px 0 0!important;color:#566474!important}
 #contact nav.rt-footer-category-links a,#contact .rt-footer-category-links a{background:transparent!important;background-color:transparent!important;color:#566474!important;-webkit-text-fill-color:#566474!important;border:0!important;box-shadow:none!important}
+
+
+/* Compact typography for the footer SEO/category content and management details. */
+#contact .rt-footer-catalog-group h3{font-size:13px!important;line-height:1.65!important;font-weight:800!important;margin:0 0 6px!important;letter-spacing:0!important}
+#contact .rt-footer-catalog-group p{font-size:11px!important;line-height:1.8!important;font-weight:400!important;margin:4px 0!important}
+#contact .rt-footer-catalog-group .rt-footer-category-links{gap:5px 12px!important;margin-top:7px!important}
+#contact .rt-footer-catalog-group .rt-footer-category-links a{font-size:10.5px!important;line-height:1.7!important;font-weight:600!important;padding:0!important}
+#contact .rt-footer-management{font-size:11px!important;line-height:1.8!important}
+#contact .rt-footer-management strong{display:block;font-size:12px!important;line-height:1.7!important;font-weight:800!important;margin-bottom:4px!important}
+#contact .rt-footer-management p{font-size:10.5px!important;line-height:1.85!important;margin:4px 0!important}
+@media(max-width:700px){
+ #contact .rt-footer-catalog-group h3{font-size:12px!important}
+ #contact .rt-footer-catalog-group p{font-size:10px!important}
+ #contact .rt-footer-catalog-group .rt-footer-category-links a{font-size:10px!important}
+ #contact .rt-footer-management strong{font-size:11px!important}
+ #contact .rt-footer-management p{font-size:9.5px!important}
+}
