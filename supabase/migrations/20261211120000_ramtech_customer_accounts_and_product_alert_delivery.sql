@@ -86,7 +86,7 @@ grant execute on function public.verify_ramtech_product_alert_worker_secret(text
 do $$
 begin
   if not exists(select 1 from vault.decrypted_secrets where name='ramtech_product_alert_worker_secret') then
-    perform vault.create_secret(encode(gen_random_bytes(32),'hex'),'ramtech_product_alert_worker_secret','RAM TECH product alert worker authentication');
+    perform vault.create_secret(encode(gen_random_bytes(32),'hex'),'ramtech_product_alert_worker_secret','RAM TECH product alert worker authentication',null);
   end if;
 end $$;
 
