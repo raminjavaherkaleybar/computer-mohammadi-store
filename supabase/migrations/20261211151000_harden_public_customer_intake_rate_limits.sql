@@ -134,7 +134,7 @@ declare
   v_headers jsonb;
   v_ip text;
 begin
-  v_phone:=regexp_replace(translate(coalesce(p_phone,''),'۰۱۲۳۴۵٦٧٨٩٠١٢٣٤٥٦٧٨٩','01234567890123456789'),'[^0-9]','','g');
+  v_phone:=regexp_replace(translate(coalesce(p_phone,''),'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩','01234567890123456789'),'[^0-9]','','g');
   if p_consent is distinct from true or p_visitor_id is null
      or v_phone !~ '^09[0-9]{9}$'
      or char_length(coalesce(p_customer_name,'')) not between 2 and 100 then
