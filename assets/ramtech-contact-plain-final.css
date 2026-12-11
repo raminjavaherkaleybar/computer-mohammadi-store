@@ -1,0 +1,43 @@
+/* RAM TECH — clean contact row using isolated class names */
+html body header .wrap.head .rt-contact-plain,
+html body header .wrap.head .rt-contact-plain-actions,
+html body header .wrap.head .rt-contact-plain-actions a,
+html body header .wrap.head .rt-contact-plain-manager{
+ display:flex!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:0!important;outline:0!important;box-shadow:none!important;filter:none!important;
+ border-radius:0!important;text-shadow:none!important;
+}
+html body header .wrap.head .rt-contact-plain{
+ flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+ gap:5px!important;padding:0!important;margin:0!important;min-width:0!important;width:max-content!important;
+ color:#171d25!important;-webkit-text-fill-color:#171d25!important;
+}
+html body header .wrap.head .rt-contact-plain-actions{
+ flex-direction:row!important;align-items:center!important;gap:13px!important;padding:0!important;margin:0!important;
+}
+html body header .wrap.head .rt-contact-plain-actions a{
+ flex-direction:row!important;align-items:center!important;gap:5px!important;padding:0!important;margin:0!important;
+ color:#171d25!important;-webkit-text-fill-color:#171d25!important;text-decoration:none!important;
+ font-size:12px!important;font-weight:800!important;white-space:nowrap!important;
+}
+html body header .wrap.head .rt-contact-plain-actions a strong{
+ display:inline!important;background:transparent!important;color:#171d25!important;-webkit-text-fill-color:#171d25!important;
+ font-size:13px!important;font-weight:900!important;direction:ltr!important;
+}
+html body header .wrap.head .rt-contact-plain-actions a span:first-child{font-size:17px!important;line-height:1!important}
+html body header .wrap.head .rt-contact-plain-manager{
+ display:block!important;color:#171d25!important;-webkit-text-fill-color:#171d25!important;
+ font-size:10px!important;font-weight:700!important;line-height:1.5!important;
+}
+html body header .wrap.head .rt-contact-plain::before,
+html body header .wrap.head .rt-contact-plain::after,
+html body header .wrap.head .rt-contact-plain-actions::before,
+html body header .wrap.head .rt-contact-plain-actions::after{content:none!important;display:none!important}
+@media(max-width:680px){
+ html body header .wrap.head .rt-contact-plain{gap:3px!important}
+ html body header .wrap.head .rt-contact-plain-actions{gap:8px!important}
+ html body header .wrap.head .rt-contact-plain-actions a{font-size:10.5px!important;gap:4px!important}
+ html body header .wrap.head .rt-contact-plain-actions a strong{font-size:11px!important}
+ html body header .wrap.head .rt-contact-plain-manager{font-size:9px!important}
+}
