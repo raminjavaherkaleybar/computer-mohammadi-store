@@ -109,3 +109,14 @@ This layered cascade can make later visual fixes unpredictable and increase regr
 - Actual interactive catalog state after JavaScript hydration.
 - Accessibility tree and keyboard-only interaction.
 - Real purchase and admin regression tests.
+
+## 2026-12-11 follow-up: audit and catalog hydration fix
+
+- Second OpenSEO audit completed: 36 of 36 pages crawled successfully.
+- The homepage and indexable product/category/support/policy pages returned HTTP 200, had one H1, and had meta descriptions. The audited product images had no missing alt text.
+- Seven missing descriptions were reported on utility/admin pages that are already marked `noindex,nofollow`; these are not prioritized as search landing pages.
+- One multiple-H1 warning was reported on `store-tools.html`, which is also intentionally `noindex`; retain this as a low-priority semantic cleanup item rather than changing its indexing policy.
+- Eleven canonicalization notices are expected for `index.html` and product query URLs that point to their preferred canonical URLs; review only if the product URL strategy changes.
+- Lighthouse was not run in this audit, so no performance, accessibility or Core Web Vitals scores are claimed.
+- Catalog filter lifecycle fix committed on this branch in `assets/ramtech-stage12-catalog.js`: newly inserted product cards are detected after asynchronous catalog hydration, assigned a stable original order, and filters/sort/count are re-applied. The observer ignores moves of already-known cards to avoid a mutation loop.
+- Verification still required in a real browser: load the preview with delayed product data, check the count after hydration, test price/stock/sort/reset, and confirm no repeated observer loop. No CI workflow was configured for the commit and no production deployment was performed.
