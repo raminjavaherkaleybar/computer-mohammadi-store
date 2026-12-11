@@ -396,8 +396,7 @@ begin
   v_ip:=coalesce(nullif(v_headers->>'cf-connecting-ip',''),nullif(v_headers->>'x-real-ip',''),
     nullif(split_part(coalesce(v_headers->>'x-forwarded-for',''),',',1),''));
   if v_ip is null then raise exception 'اطلاعات شبکه برای بررسی امنیتی در دسترس نیست'; end if;
-  if not private.consume_ramtech_public_rpc_attempt('review_submit',v_ip,20,900)
-     or not private.consume_ramtech_public_rpc_attempt('review_submit_phone',right(v_phone,10),5,86400) then
+  if not private.consume_ramtech_public_rpc_attempt('review_submit',v_ip,20,900) then
     raise exception 'تعداد درخواست‌ها بیش از حد مجاز است؛ بعداً دوباره تلاش کنید';
   end if;
 
