@@ -2,14 +2,20 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.86.0";
 
 const allowedOrigins = new Set(["https://ramtak.ir", "https://www.ramtak.ir", "https://raminjavaherkaleybar.github.io"]);
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://ramtak.ir",
+const allowedTurnstileHostnames = new Set(["ramtak.ir", "www.ramtak.ir", "raminjavaherkaleybar.github.io"]);
+const corsBaseHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin",
   "Cache-Control": "no-store",
   "Content-Type": "application/json; charset=utf-8",
 };
+function buildCorsHeaders(origin: string | null) {
+  return {
+    ...corsBaseHeaders,
+    "Access-Control-Allow-Origin": origin && allowedOrigins.has(origin) ? origin : "https://ramtak.ir",
+  };
+}
 
 Deno.serve(async (req: Request) => {
   const requestOrigin = req.headers.get("origin");
@@ -19,6 +25,7 @@ Deno.serve(async (req: Request) => {
       headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
     });
   }
+  const corsHeaders = buildCorsHeaders(requestOrigin);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "روش درخواست مجاز نیست." }), { status: 405, headers: corsHeaders });
@@ -76,7 +83,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const verification = await verificationResponse.json().catch(() => null);
-    if (!verification?.success || verification.hostname !== "ramtak.ir" || verification.action !== "ramtech_order") {
+    if (!verification?.success || !allowedTurnstileHostnames.has(verification.hostname) || verification.action !== "ramtech_order") {
       return new Response(JSON.stringify({ error: "بررسی امنیتی تأیید نشد؛ لطفاً دوباره تلاش کنید." }), { status: 403, headers: corsHeaders });
     }
 
