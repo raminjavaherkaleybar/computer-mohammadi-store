@@ -81,3 +81,8 @@ footer#contact .rt-footer-catalog > .rt-footer-catalog-group,
 #contact .rt-footer-catalog-group a{color:#566474!important;opacity:1!important;text-shadow:none!important}
 #contact .rt-footer-catalog-group a:hover{color:#98752f!important}
 @media(max-width:700px){#contact .rt-footer-catalog-group{padding:13px!important}}
+
+
+/* The remaining black strips were the inner category NAV elements, not the cards. */
+#contact nav.rt-footer-category-links,#contact .rt-footer-category-links{display:flex!important;flex-wrap:wrap!important;gap:8px 16px!important;background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:8px 0 0!important;color:#566474!important}
+#contact nav.rt-footer-category-links a,#contact .rt-footer-category-links a{background:transparent!important;background-color:transparent!important;color:#566474!important;-webkit-text-fill-color:#566474!important;border:0!important;box-shadow:none!important}
