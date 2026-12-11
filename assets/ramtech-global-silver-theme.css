@@ -499,3 +499,23 @@ html body h2#ramtech-product-directory{
   -webkit-text-fill-color:transparent!important;
   text-shadow:0 1px 0 rgba(255,255,255,.55)!important;
 }
+
+
+/* CHAMPAGNE GOLD ACCENT — purchase guide and order/shipping section headings */
+html body #shipping-payment .section-head h2,
+html body #shipping-payment h2,
+html body #shipping-payment .section-title,
+html body #shipping-payment .rt-section-title,
+html body #shipping-payment [data-title],
+html body #shipping-payment .guide-title,
+html body #shipping-payment .eyebrow,
+html body #shipping-payment .kicker,
+html body #shipping-payment .section-head .eyebrow,
+html body #shipping-payment .section-head .kicker{
+  background:linear-gradient(100deg,#9d793b 0%,#e5d09b 42%,#b58d49 72%,#d9c18a 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:#b99555!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.55)!important;
+}
