@@ -50,3 +50,37 @@ html body header .rt-brand-contact .rt-brand-manager{
   }
   html body header .rt-brand-contact{padding:0!important}
 }
+
+/* Luxury champagne finish: satin-metal gradient with a soft polished highlight */
+html body header,
+html body header .head,
+html body header .wrap.head{
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,0) 19%,rgba(255,255,255,.42) 43%,rgba(255,255,255,0) 62%,rgba(255,255,255,.32) 82%,rgba(255,255,255,0) 100%),
+    linear-gradient(118deg,#f8edcf 0%,#d8bd83 18%,#f4e4bd 36%,#c9a96d 55%,#f7e9c8 73%,#d4b77c 100%)!important;
+  background-size:220% 100%,100% 100%!important;
+  background-position:center,center!important;
+  border-top:1px solid rgba(255,255,255,.95)!important;
+  border-bottom:1px solid #b89a60!important;
+  box-shadow:
+    0 9px 25px rgba(104,78,35,.19),
+    inset 0 2px 0 rgba(255,255,255,.95),
+    inset 0 -2px 0 rgba(151,116,55,.18),
+    inset 0 0 26px rgba(255,255,255,.24)!important;
+}
+html body header .brand,
+html body header .brand *,
+html body header .head-actions,
+html body header .head-actions *{
+  text-shadow:0 1px 0 rgba(255,255,255,.72),0 2px 5px rgba(111,82,36,.12)!important;
+}
+@media(max-width:680px){
+ html body header,
+ html body header .head,
+ html body header .wrap.head{
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,.38) 48%,rgba(255,255,255,0) 70%,rgba(255,255,255,.25) 100%),
+    linear-gradient(118deg,#f8edcf 0%,#d8bd83 18%,#f4e4bd 36%,#c9a96d 55%,#f7e9c8 73%,#d4b77c 100%)!important;
+  box-shadow:0 7px 20px rgba(104,78,35,.17),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(151,116,55,.18)!important;
+ }
+}
