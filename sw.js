@@ -1,32 +1,18 @@
-const CACHE_NAME = 'ramtech-shell-v22';
+const CACHE_NAME = 'ramtech-shell-v23';
 const APP_SHELL = [
   './index.html',
-  './assets/css/ramtech-main.css',
   './product.html',
   './track-order.html',
   './manifest.webmanifest',
-  './iran-locations.json',
+  './assets/ramtech-css-head-core.bundle.css',
+  './assets/ramtech-css-head-premium.bundle.css',
+  './assets/ramtech-css-head-finish.bundle.css',
+  './assets/ramtech-css-body-core.bundle.css',
+  './assets/ramtech-css-body-visual.bundle.css',
+  './assets/ramtech-css-body-finish.bundle.css',
   './assets/ram-tech-logo.svg',
-  './assets/ram-tech-hero.svg',
   './assets/ram-tech-app-icon.svg',
-  './assets/ramtech-royal-luxury.css',
-  './assets/ramtech-purchase-advisor.js',
-  './assets/ramtech-royal-stage2.css',
-  './assets/ramtech-storefront-experience.js',
-  './assets/ramtech-royal-stage3.css',
-  './assets/ramtech-storefront-stage3.js',
-  './assets/ramtech-royal-stage4.css',
-  './assets/ramtech-storefront-stage4.js',
-  './assets/products/cable-typec.svg',
-  './assets/products/charger-usb.svg',
-  './assets/products/earphones-wired.svg',
-  './assets/products/flash-32gb.svg',
-  './assets/products/keyboard-usb.svg',
-  './assets/products/memory-card-64gb.svg',
-  './assets/products/mouse-usb.svg',
-  './assets/products/phone-holder.svg',
-  './assets/products/powerbank-10000.svg',
-  './assets/products/speaker-bluetooth.svg'
+  './assets/ram-tech-hero.svg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
