@@ -1,0 +1,113 @@
+/* RAM TECH — site-wide premium silver / pearl theme
+   Replaces champagne-gold accents while preserving layout, imagery and behavior. */
+:root{
+ --rt-silver-0:#ffffff;--rt-silver-1:#f7f9fb;--rt-silver-2:#e8edf2;
+ --rt-silver-3:#d5dde6;--rt-silver-4:#b8c3cf;--rt-silver-5:#8998a9;
+ --rt-ink:#263344;--rt-muted:#536274;--rt-line:#aeb9c7;
+ --rt-metal:linear-gradient(135deg,#fbfcfd 0%,#dce2e9 24%,#ffffff 48%,#c5ced8 76%,#f8fafc 100%);
+ --rt-pearl:linear-gradient(145deg,#ffffff 0%,#f0f3f6 48%,#d8dfe7 100%);
+ --rt-deep-silver:linear-gradient(135deg,#566477 0%,#344255 48%,#788697 100%);
+}
+html body{
+ color:var(--rt-ink)!important;
+}
+html body :is(.topline,header nav,.navlinks,.utility-links){
+ background:linear-gradient(135deg,#f8fafc,#dce2e9 48%,#fdfefe)!important;
+ color:var(--rt-ink)!important;border-color:var(--rt-line)!important;
+}
+html body :is(.topline a,.topline span,header nav a,.navlinks a,.utility-links a,.utility-links button){
+ color:#344255!important;-webkit-text-fill-color:#344255!important;
+}
+html body :is(header,.head,.head-actions,.rt-brand-contact){
+ border-color:var(--rt-line)!important;
+}
+html body :is(.btn,.button,button:not(.rt-slider-arrow):not(.rt-slider-dots button):not(.rib-close),input[type=button],input[type=submit],.rt-header-guide,#rtHeaderGuide,#rtFavoritesShortcut){
+ border-color:#9eacbc!important;
+ background:var(--rt-metal)!important;
+ color:#29384a!important;-webkit-text-fill-color:#29384a!important;
+ box-shadow:0 4px 12px rgba(39,53,70,.12),inset 0 1px 0 #fff!important;
+}
+html body :is(.btn-primary,.btn-gold,.btn-shop,.rib-install,.utility-action,.admin-nav-link){
+ background:var(--rt-metal)!important;color:#29384a!important;
+ -webkit-text-fill-color:#29384a!important;border:1px solid #98a7b8!important;
+}
+html body :is(.btn:hover,button:hover,.rib-install:hover){
+ border-color:#718297!important;filter:brightness(1.015)!important;
+}
+html body :is(.rt-showcase,.rt-slider,.rt-slide,.rt-quick-links-market,.catalog-search-wrap,
+#filters,#products,#specialOffers,#shipping-payment,#benefits,#contact,
+#ramtech-live-usd-widget,#ramtech-install-banner,#rtCartRecovery,
+.rt-guide-grid article,.rt-payment-note,.benefit,.benefit-card,.feature-card){
+ border-color:var(--rt-line)!important;
+}
+html body :is(.catalog-search,.rt-search-wrap,#search,.rt-search-suggestions){
+ background:var(--rt-pearl)!important;color:var(--rt-ink)!important;
+ border-color:var(--rt-line)!important;
+}
+html body :is(.product-card,.product,.product-item,.product-box,.offer-card,.special-card,
+.cat,.category-card,.rt-card,.card,.panel,.info-card,.filter-card){
+ background:var(--rt-pearl)!important;color:var(--rt-ink)!important;
+ border:1px solid var(--rt-line)!important;
+ box-shadow:0 8px 20px rgba(39,53,70,.12),inset 0 1px 0 #fff!important;
+}
+html body :is(.product-card,.product,.product-item,.product-box,.offer-card,.special-card,
+.cat,.category-card,.rt-card,.card,.panel,.info-card,.filter-card) :is(h1,h2,h3,h4,p,span,strong,b,small,label){
+ color:var(--rt-ink)!important;-webkit-text-fill-color:var(--rt-ink)!important;
+ text-shadow:none!important;opacity:1!important;
+}
+html body :is(.section-head h2,.section-head p,.rt-slide-copy h1,.rt-slide-copy h2,
+.rt-slide-copy p,#contact h2,#contact p,#products h2,#specialOffers h2){
+ color:var(--rt-ink)!important;-webkit-text-fill-color:var(--rt-ink)!important;
+}
+html body :is(.rt-slide-copy a,.rt-quick-links-market>a,.navlinks .active){
+ background:var(--rt-metal)!important;color:#29384a!important;
+ -webkit-text-fill-color:#29384a!important;border:1px solid var(--rt-line)!important;
+}
+html body #ramtech-install-banner{
+ background:var(--rt-metal)!important;color:var(--rt-ink)!important;
+ border-bottom:1px solid var(--rt-line)!important;
+}
+html body #ramtech-install-banner :is(.rib-title,.rib-sub,.rib-close){
+ color:#344255!important;-webkit-text-fill-color:#344255!important;
+}
+html body #ramtech-install-banner .rib-icon{
+ background:var(--rt-deep-silver)!important;color:#fff!important;
+}
+html body #ramtech-install-banner .rib-install{
+ background:var(--rt-metal)!important;color:#29384a!important;
+ border:1px solid #98a7b8!important;
+}
+html body :is(.rt-bottom-nav,#rtBottomNav,.mobile-bottom-nav,.mobile-dock){
+ background:linear-gradient(145deg,#f9fbfd,#dce3eb)!important;
+ border-color:var(--rt-line)!important;
+}
+html body :is(.rt-bottom-nav,#rtBottomNav,.mobile-bottom-nav,.mobile-dock) a,
+html body :is(.rt-bottom-nav,#rtBottomNav,.mobile-bottom-nav,.mobile-dock) button{
+ color:#344255!important;-webkit-text-fill-color:#344255!important;
+}
+html body :is(input,select,textarea){
+ background:#fff!important;color:var(--rt-ink)!important;
+ border-color:#aeb9c7!important;accent-color:#718297!important;
+}
+html body :is(input,select,textarea)::placeholder{color:#718094!important;opacity:1!important}
+html body :is(.badge,.tag,.stock-badge,.status-badge,.rt-count-bubble){
+ background:linear-gradient(135deg,#eef2f6,#cbd4de)!important;
+ color:#344255!important;border:1px solid #aeb9c7!important;
+}
+html body :is(footer,.site-footer,.footer,.footer-bottom){
+ background:linear-gradient(145deg,#eef2f6,#d4dce5)!important;
+ color:#344255!important;border-color:var(--rt-line)!important;
+}
+html body :is(footer,.site-footer,.footer,.footer-bottom) *{
+ color:#344255!important;-webkit-text-fill-color:#344255!important;
+}
+html body :is(.gold,.gold-text,.champagne,.champagne-gold,[class*="gold"],[class*="champagne"]){
+ color:#344255!important;-webkit-text-fill-color:#344255!important;
+ border-color:var(--rt-line)!important;
+}
+html body :is(.gold-bg,.champagne-bg,[class*="gold-bg"],[class*="champagne-bg"]){
+ background:var(--rt-metal)!important;
+}
+@media(max-width:650px){
+ html body :is(.topline,header nav,.rt-bottom-nav,#rtBottomNav,.mobile-bottom-nav,.mobile-dock){background:var(--rt-pearl)!important}
+}
