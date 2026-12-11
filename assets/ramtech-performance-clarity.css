@@ -1,0 +1,32 @@
+/* RAM TECH — high-clarity presentation and lightweight rendering hints */
+html{ text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+body{
+ color:#263548!important;
+ -webkit-font-smoothing:antialiased;
+ -moz-osx-font-smoothing:grayscale;
+ text-rendering:optimizeLegibility;
+}
+body :where(p,li,small,label,dd,dt,.description,.hint,.product-cat,.rt-stock-badge){
+ color:#35465b;
+}
+body :where(h1,h2,h3,h4,h5,h6,.section-head h2,.rt-motion-heading h2){
+ color:#202d3d;
+ text-shadow:none!important;
+}
+body :where(a,button,input,select,textarea){
+ -webkit-tap-highlight-color:transparent;
+}
+body :where(.product,.product-card,.rt-card,.category-card,.rt-trust-item){
+ border-color:rgba(133,149,168,.48);
+}
+body img{
+ max-width:100%;
+ height:auto;
+}
+body img[loading="lazy"]{
+ content-visibility:auto;
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
