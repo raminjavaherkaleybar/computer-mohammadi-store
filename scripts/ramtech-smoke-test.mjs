@@ -91,6 +91,9 @@ assert.match(orderFunction, /name: "HMAC"/, 'IP fingerprints must be keyed and m
 assert.match(orderFunction, /status: 429/, 'Order function must return HTTP 429 when the IP limit is exceeded');
 assert.match(orderFunction, /Retry-After/, 'Rate-limit responses must tell clients when to retry');
 assert.match(orderFunction, /cf-connecting-ip.*x-real-ip/s, 'Only proxy-provided IP headers may be used for rate limiting');
-passed += 16;
+assert.match(orderFunction, /Guest order blocked: trusted client IP header unavailable/, 'Checkout must fail closed when no trusted IP header is present');
+assert.match(orderFunction, /status: 503,\s*headers: corsHeaders\s*\}\);\s*\}/, 'Missing trusted IP must return a temporary-unavailable response');
+assert.doesNotMatch(orderFunction, /Guest order IP rate limit skipped/, 'Missing IP must never silently bypass rate limiting');
+passed += 19;
 
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);
