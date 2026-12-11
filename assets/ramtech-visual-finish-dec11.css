@@ -42,3 +42,21 @@ button,.btn,.rt-featured-detail,.rt-featured-add{touch-action:manipulation}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .rt-featured-visual img,#productGrid .product{transform:none!important}
 }
+
+
+/* Remove the two dark footer panels shown above the management information. */
+#contact .footgrid>div:nth-child(1),
+#contact .footgrid>div:nth-child(2){
+  background:linear-gradient(145deg,#ffffff 0%,#f2f5f8 58%,#e8edf2 100%)!important;
+  color:#344253!important;
+  border:1px solid #d5dde6!important;
+  border-radius:14px!important;
+  box-shadow:0 5px 16px rgba(45,58,74,.07)!important;
+  padding:14px!important;
+}
+#contact .footgrid>div:nth-child(-n+2) h3{color:#465568!important}
+#contact .footgrid>div:nth-child(-n+2) p,
+#contact .footgrid>div:nth-child(-n+2) p a,
+#contact .footgrid>div:nth-child(-n+2)>a{color:#536273!important}
+#contact .footgrid>div:nth-child(-n+2) a:hover{color:#9a762e!important}
+@media(max-width:700px){#contact .footgrid>div:nth-child(-n+2){padding:12px!important}}
