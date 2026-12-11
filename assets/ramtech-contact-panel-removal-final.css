@@ -1,0 +1,57 @@
+/* FINAL OVERRIDE — no card, panel, dark background or pseudo-element around contact */
+html body header .wrap.head .rt-brand-contact,
+html body header .wrap.head .rt-brand-contact-actions,
+html body header .wrap.head .rt-brand-contact-actions a,
+html body header .wrap.head .rt-brand-contact .rt-brand-manager,
+html body header .wrap.head .rt-brand-contact *{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  border-radius:0!important;
+}
+html body header .wrap.head .rt-brand-contact::before,
+html body header .wrap.head .rt-brand-contact::after,
+html body header .wrap.head .rt-brand-contact-actions::before,
+html body header .wrap.head .rt-brand-contact-actions::after,
+html body header .wrap.head .rt-brand-contact-actions a::before,
+html body header .wrap.head .rt-brand-contact-actions a::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body header .wrap.head .rt-brand-contact{
+  display:flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  color:#171d25!important;
+  -webkit-text-fill-color:#171d25!important;
+}
+html body header .wrap.head .rt-brand-contact-actions{
+  display:flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  padding:0!important;
+  margin:0!important;
+  gap:12px!important;
+}
+html body header .wrap.head .rt-brand-contact-actions a,
+html body header .wrap.head .rt-brand-contact-actions a span,
+html body header .wrap.head .rt-brand-contact-actions a strong,
+html body header .wrap.head .rt-brand-contact .rt-brand-manager{
+  color:#171d25!important;
+  -webkit-text-fill-color:#171d25!important;
+  text-shadow:none!important;
+}
+html body header .wrap.head .rt-brand-contact-actions a{
+  padding:0!important;
+  margin:0!important;
+}
