@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramtech-shell-v26';
+const CACHE_NAME = 'ramtech-shell-v27';
 const APP_SHELL = [
   './index.html',
   './product.html',
@@ -28,28 +28,29 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cleanUrl = new URL(request.url);
       cleanUrl.search = '';
-      const cached = await caches.match(request) || await caches.match(cleanUrl.href);
-      const refresh = fetch(request).then(response => {
+      try {
+        const response = await fetch(request, { cache: 'no-store' });
         if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(cleanUrl.href, copy));
         }
         return response;
-      });
-      if (cached) {
-        event.waitUntil(refresh.catch(() => {}));
-        return cached;
+      } catch (_) {
+        return (await caches.match(request)) || (await caches.match(cleanUrl.href)) || (await caches.match('./index.html')) || Response.error();
       }
-      try { return await refresh; }
-      catch (_) { return (await caches.match('./index.html')) || Response.error(); }
     })());
     return;
   }
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if (response && response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request, { cache: 'no-store' });
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    } catch (_) {
+      return (await caches.match(request)) || Response.error();
     }
-    return response;
-  })));
+  })());
 });
