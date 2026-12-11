@@ -1893,12 +1893,7 @@ function mount(){
   p.innerHTML='<span data-promo-slide>🚚 ارسال با پست و تیپاکس</span><span>☎️ پشتیبانی و هماهنگی سفارش</span>';
   const cta=hero.querySelector('.hero-cta');(cta||hero).insertAdjacentElement('afterend',p);
  }
- const cats=document.getElementById('categories');
- if(cats&&!document.getElementById('rtTrustStrip')){
-  const strip=document.createElement('section');strip.id='rtTrustStrip';strip.className='rt-trust-strip';strip.setAttribute('aria-label','مزایای خرید از رام‌تک');
-  strip.innerHTML='<div class="rt-trust-item"><span class="rt-trust-icon">🛡️</span><div><strong>هماهنگی پیش از پرداخت</strong><small>تأیید سفارش پیش از واریز وجه</small></div></div><div class="rt-trust-item"><span class="rt-trust-icon">🚚</span><div><strong>ارسال قابل انتخاب</strong><small>پست یا تیپاکس با هماهنگی</small></div></div><div class="rt-trust-item"><span class="rt-trust-icon">💬</span><div><strong>پشتیبانی روبیکا</strong><small>ارتباط مستقیم با فروشگاه</small></div></div><div class="rt-trust-item"><span class="rt-trust-icon">📦</span><div><strong>پیگیری سفارش</strong><small>دسترسی به صفحه رهگیری</small></div></div>';
-  cats.insertAdjacentElement('beforebegin',strip);
- }
+
  if(!document.getElementById('rtBottomNav')){
   const nav=document.createElement('nav');nav.id='rtBottomNav';nav.className='rt-bottom-nav';nav.setAttribute('aria-label','دسترسی سریع موبایل');
   nav.innerHTML='<a href="#home"><span class="rt-nav-icon">⌂</span><span>خانه</span></a><a href="#categories"><span class="rt-nav-icon">▦</span><span>دسته‌ها</span></a><button type="button" data-rt-search><span class="rt-nav-icon">⌕</span><span>جستجو</span></button><button type="button" data-rt-fav><span class="rt-nav-icon">♡</span><span>علاقه‌مندی</span></button><button type="button" data-rt-cart><span class="rt-nav-icon">🛒</span><span>سبد خرید</span></button>';
