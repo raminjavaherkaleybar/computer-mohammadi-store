@@ -124,7 +124,11 @@ Deno.serve(async (req: Request) => {
         return new Response(JSON.stringify({ error: "سرویس ثبت سفارش موقتاً در دسترس نیست؛ لطفاً کمی بعد تلاش کنید." }), { status: 503, headers: corsHeaders });
       }
     } else {
-      console.warn("Guest order IP rate limit skipped: trusted client IP header unavailable");
+      console.error("Guest order blocked: trusted client IP header unavailable");
+      return new Response(JSON.stringify({ error: "امکان تأیید امن اتصال وجود ندارد؛ لطفاً اتصال اینترنت را تغییر دهید و دوباره تلاش کنید." }), {
+        status: 503,
+        headers: corsHeaders
+      });
     }
 
     const orderPayload = { ...body };
