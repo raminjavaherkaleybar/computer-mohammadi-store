@@ -103,3 +103,18 @@ footer#contact .rt-footer-catalog > .rt-footer-catalog-group,
  #contact .rt-footer-management strong{font-size:11px!important}
  #contact .rt-footer-management p{font-size:9.5px!important}
 }
+
+
+/* Compact the shopping guide panel while preserving all four steps and details. */
+#shipping-payment.rt-shipping-payment{width:calc(100% - 34px)!important;max-width:940px!important;margin:9px auto 11px!important;padding:10px 12px!important;border-radius:13px!important}
+#shipping-payment .rt-guide-head{margin:0 0 8px!important}
+#shipping-payment .rt-guide-head>span{font-size:10px!important;line-height:1.45!important}
+#shipping-payment .rt-guide-head h2{font-size:16px!important;line-height:1.4!important;margin:2px 0 3px!important}
+#shipping-payment .rt-guide-head p{font-size:10.5px!important;line-height:1.6!important;margin:0!important}
+#shipping-payment .rt-guide-grid{gap:7px!important}
+#shipping-payment .rt-guide-grid article{padding:8px 9px!important;border-radius:10px!important}
+#shipping-payment .rt-guide-grid article>b{width:24px!important;height:24px!important;font-size:11px!important}
+#shipping-payment .rt-guide-grid article h3{font-size:12px!important;line-height:1.45!important;margin:4px 0 2px!important}
+#shipping-payment .rt-guide-grid article p{font-size:10px!important;line-height:1.65!important}
+#shipping-payment .rt-payment-note{margin-top:7px!important;padding:7px 9px!important;border-radius:9px!important;font-size:9.8px!important;line-height:1.65!important}
+@media(max-width:600px){#shipping-payment.rt-shipping-payment{width:calc(100% - 24px)!important;padding:9px!important;margin:8px auto 10px!important}#shipping-payment .rt-guide-grid{gap:6px!important}#shipping-payment .rt-guide-grid article{padding:7px!important}#shipping-payment .rt-guide-grid article h3{font-size:11.5px!important}#shipping-payment .rt-guide-grid article p{font-size:9.5px!important;line-height:1.6!important}#shipping-payment .rt-payment-note{font-size:9.3px!important;padding:6px 8px!important}}
