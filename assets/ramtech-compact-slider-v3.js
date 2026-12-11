@@ -8,16 +8,34 @@ function init(){
   if(!slides.length)return;
   let current=0,timer=null,paused=false;
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Banner photos must load before their slide becomes active; hidden lazy images can remain blank.
-  slider.querySelectorAll('.rt-slide-visual img').forEach(img=>{
-   img.loading='eager';img.decoding='async';img.style.setProperty('opacity','1','important');
-   img.style.setProperty('visibility','visible','important');
-   if(!img.complete)img.addEventListener('error',()=>{img.dataset.loadError='true'}, {once:true});
+  // Load only the first visible slide immediately; defer the remaining banner images until selected.
+  slides.forEach((slide,index)=>{
+   slide.querySelectorAll('.rt-slide-visual img').forEach(img=>{
+    img.decoding='async';
+    if(index!==0 && img.getAttribute('src')){
+     img.dataset.rtDeferredSrc=img.getAttribute('src');
+     img.removeAttribute('src');
+     img.loading='lazy';
+    }else{
+     img.loading='eager';
+     if(!img.complete)img.addEventListener('error',()=>{img.dataset.loadError='true'}, {once:true});
+    }
+    img.style.setProperty('opacity','1','important');
+    img.style.setProperty('visibility','visible','important');
+   });
   });
   function show(n){
    current=(n+slides.length)%slides.length;
    slides.forEach((s,i)=>{
     const active=i===current;
+    if(active){
+     s.querySelectorAll('.rt-slide-visual img[data-rt-deferred-src]').forEach(img=>{
+      img.setAttribute('src',img.dataset.rtDeferredSrc);
+      delete img.dataset.rtDeferredSrc;
+      img.loading='eager';
+      img.decoding='async';
+     });
+    }
     s.classList.toggle('is-active',active);
     s.setAttribute('aria-hidden',active?'false':'true');
     s.style.setProperty('display','grid','important');
