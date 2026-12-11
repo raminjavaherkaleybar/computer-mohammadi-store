@@ -111,3 +111,133 @@ html body :is(.gold-bg,.champagne-bg,[class*="gold-bg"],[class*="champagne-bg"])
 @media(max-width:650px){
  html body :is(.topline,header nav,.rt-bottom-nav,#rtBottomNav,.mobile-bottom-nav,.mobile-dock){background:var(--rt-pearl)!important}
 }
+
+
+/* FINAL GLOBAL OVERRIDE — approved silver/pearl palette across every storefront surface */
+:root{
+ --rt-bg:#eef2f6!important;--rt-panel:#f8fafc!important;--rt-panel2:#e2e8ef!important;
+ --rt-line:#aeb9c7!important;--rt-gold:#8998a9!important;--rt-gold2:#344255!important;
+ --rt-silver:#dce4ed!important;--rt-text:#263344!important;--rt-muted:#536274!important;
+ --rt-ink:#263344!important;
+}
+html,html body,html body main{
+ background:linear-gradient(145deg,#f8fafc 0%,#e5eaf0 42%,#fdfefe 100%)!important;
+ color:#263344!important;
+}
+html body:before{opacity:.12!important;background-image:linear-gradient(rgba(91,107,126,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(91,107,126,.045) 1px,transparent 1px)!important}
+html body .topline,html body header,html body header nav,html body .head,html body .navlinks{
+ background:linear-gradient(135deg,#f8fafc 0%,#d8e0e8 48%,#fff 100%)!important;
+ color:#344255!important;border-color:#aeb9c7!important;box-shadow:0 8px 24px rgba(39,53,70,.10)!important
+}
+html body .brand strong,html body .brand small,html body .navlinks a,html body .topline *,
+html body header nav a,html body .head-actions *{
+ color:#344255!important;-webkit-text-fill-color:#344255!important;text-shadow:none!important
+}
+html body .navlinks a:hover,html body .navlinks a:focus-visible{
+ background:linear-gradient(135deg,#fff,#cbd5df)!important;color:#263344!important;border-color:#9eacbc!important
+}
+html body #home,html body #home.rt-showcase,html body #home .rt-slider,
+html body .rt-showcase,html body .rt-featured-stage,html body .rt-featured-stage *,
+html body .rt-motion-section,html body .rt-motion-section *{
+ background-color:#e8edf2!important;color:#263344!important;border-color:#aeb9c7!important
+}
+html body #home.rt-showcase,html body #home .rt-slider,html body .rt-featured-stage,html body .rt-motion-section{
+ background:linear-gradient(135deg,#f8fafc 0%,#dce2e9 30%,#fff 52%,#cbd3dc 78%,#f7f9fb 100%)!important;
+ box-shadow:0 16px 36px rgba(37,49,64,.14),inset 0 1px 0 #fff!important
+}
+html body #home .rt-slide-copy h1,html body #home .rt-slide-copy h2,
+html body #home .rt-slide-copy p,html body #home .rt-slide-kicker,
+html body .rt-featured-stage h1,html body .rt-featured-stage h2,html body .rt-featured-stage p{
+ color:#263344!important;-webkit-text-fill-color:#263344!important;text-shadow:none!important
+}
+html body #home .rt-slide-copy>a,html body .rt-featured-stage a{
+ background:linear-gradient(135deg,#fff,#d3dbe4)!important;color:#263344!important;
+ -webkit-text-fill-color:#263344!important;border:1px solid #9eacbc!important
+}
+html body #categories,html body #categories .cat,html body #categoryGrid .cat{
+ background:linear-gradient(135deg,#f8fafc,#dce2e9 38%,#fff 58%,#cbd3dc)!important;
+ color:#263344!important;border-color:#aeb9c7!important
+}
+html body #categories .cat strong,html body #categories .cat small,html body #categories .cat span,
+html body #categoryGrid .cat strong,html body #categoryGrid .cat small{
+ color:#344255!important;-webkit-text-fill-color:#344255!important
+}
+html body .toolbar,html body #rt12CatalogFilters,html body #rt12CatalogFilters *,
+html body .catalog-search-wrap,html body .catalog-search,html body .filters{
+ background:linear-gradient(145deg,#fff,#e4e9ef 58%,#d3dbe4)!important;
+ color:#344255!important;border-color:#aeb9c7!important
+}
+html body .toolbar label,html body #rt12CatalogFilters label,html body .filters label{
+ color:#344255!important;-webkit-text-fill-color:#344255!important
+}
+html body #productGrid .product,html body #productGrid .product *,
+html body .product-card,html body .product-card *,html body .product,html body .product *{
+ color:#344255!important;-webkit-text-fill-color:#344255!important;text-shadow:none!important
+}
+html body #productGrid .product,html body .product-card,html body .product{
+ background:linear-gradient(145deg,#fff 0%,#edf1f5 45%,#d6dde5 100%)!important;
+ border:1px solid #aeb9c7!important;box-shadow:0 9px 22px rgba(39,53,70,.13),inset 0 1px 0 #fff!important
+}
+html body #productGrid .product-visual,html body .product-visual,html body .product-image,
+html body .product .image-wrap{
+ background:linear-gradient(145deg,#fff,#e8edf2 55%,#d1d9e2)!important;border-color:#b5c0ce!important
+}
+html body .price,html body .product .price,html body .product-price{
+ color:#263344!important;-webkit-text-fill-color:#263344!important
+}
+html body .btn-primary,html body .add,html body .product-actions .add,
+html body .filter.active,html body #rt12CatalogFilters button,
+html body button.btn-primary{
+ background:linear-gradient(135deg,#fff 0%,#dce3eb 50%,#fdfefe 100%)!important;
+ color:#263344!important;-webkit-text-fill-color:#263344!important;
+ border:1px solid #98a7b8!important;box-shadow:0 5px 14px rgba(39,53,70,.12),inset 0 1px 0 #fff!important
+}
+html body .btn-ghost,html body .detail,html body .product-actions .detail,
+html body .head-actions .btn-ghost,html body button:not(.close){
+ color:#344255!important;-webkit-text-fill-color:#344255!important
+}
+html body #shipping-payment,html body #benefits,html body #customer-reviews,html body #faq,
+html body #specialOffers,html body .rt-shipping-payment,html body .rt-guide-grid article,
+html body #benefits .feature,html body .feature,html body .review-card,html body .faq-card{
+ background:linear-gradient(135deg,#f8fafc,#dce2e9 38%,#fff 58%,#cbd3dc)!important;
+ color:#344255!important;border-color:#aeb9c7!important;box-shadow:0 12px 28px rgba(39,53,70,.12)!important
+}
+html body #shipping-payment *,html body #benefits *,html body #customer-reviews *,
+html body #faq *,html body #specialOffers *{
+ color:#344255!important;-webkit-text-fill-color:#344255!important;text-shadow:none!important
+}
+html body footer,html body .footer,html body .site-footer,html body .footer-bottom{
+ background:linear-gradient(135deg,#f8fafc,#d8e0e8 50%,#fdfefe)!important;
+ color:#344255!important;border-color:#aeb9c7!important
+}
+html body footer *,html body .footer *,html body .site-footer *,html body .footer-bottom *{
+ color:#344255!important;-webkit-text-fill-color:#344255!important;text-shadow:none!important
+}
+html body #rt3SupportDock,html body #rt8MobileBar,html body #rtBottomNav,
+html body .mobile-bottom-nav,html body .mobile-dock,html body #compareBar,
+html body #rtScrollTop{
+ background:linear-gradient(145deg,#f8fafc,#d5dde6)!important;color:#344255!important;border-color:#aeb9c7!important
+}
+html body #rt3SupportDock *,html body #rt8MobileBar *,html body #rtBottomNav *,
+html body .mobile-bottom-nav *,html body .mobile-dock *,html body #compareBar *{
+ color:#344255!important;-webkit-text-fill-color:#344255!important
+}
+html body #productDetailModal .detail-card,html body .drawer,html body #drawerBack .drawer{
+ background:linear-gradient(145deg,#f8fafc,#e1e7ee 58%,#fff)!important;
+ color:#344255!important;border-color:#aeb9c7!important
+}
+html body #productDetailModal .detail-card *,html body .drawer *{
+ color:#344255!important;-webkit-text-fill-color:#344255!important
+}
+html body input,html body select,html body textarea{
+ background:#fff!important;color:#263344!important;border-color:#aeb9c7!important
+}
+html body input::placeholder,html body textarea::placeholder{color:#718094!important}
+html body #rtScrollProgress{background:linear-gradient(90deg,#8998a9,#fff,#aeb9c7)!important}
+html body [class*="gold"],html body [class*="champagne"],html body [class*="gold"] *,
+html body [class*="champagne"] *{
+ color:#344255!important;-webkit-text-fill-color:#344255!important;border-color:#aeb9c7!important
+}
+html body [class*="gold-bg"],html body [class*="champagne-bg"]{
+ background:linear-gradient(135deg,#fff,#dce3eb,#fdfefe)!important
+}
