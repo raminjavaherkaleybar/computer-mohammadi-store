@@ -1188,3 +1188,79 @@ header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border
  #home .rt-slide-visual img{max-height:116px!important}
  #home .rt-slider-arrow{width:26px!important;height:26px!important}
 }
+
+
+/* RAM TECH — balanced compact product cards on mobile */
+@media(max-width:600px){
+ html body #products #productGrid>.product,
+ html body #products .products>.product,
+ html body #productGrid>.product,
+ html body .products>.product{
+  padding:7px!important;
+  gap:7px!important;
+  border-radius:16px!important;
+ }
+ html body #products #productGrid .product-visual,
+ html body #products .products .product-visual,
+ html body #productGrid .product-visual,
+ html body .product-visual,
+ html body .product-image,
+ html body .product .image-wrap{
+  height:clamp(112px,34vw,138px)!important;
+  min-height:0!important;
+  margin:0!important;
+  border-radius:13px!important;
+ }
+ html body #products #productGrid .product-body,
+ html body #products .products .product-body,
+ html body #productGrid .product-body,
+ html body .product-body{
+  padding:6px!important;
+  gap:5px!important;
+ }
+ html body #products #productGrid .product h3,
+ html body #productGrid .product h3,
+ html body .product h3,
+ html body .product-title{
+  font-size:12px!important;
+  line-height:1.5!important;
+  margin:3px 0!important;
+ }
+ html body #products #productGrid .product .price,
+ html body #productGrid .product .price,
+ html body .product-price,
+ html body .product .price{
+  font-size:14px!important;
+  line-height:1.45!important;
+  margin:4px 0!important;
+ }
+ html body #products #productGrid .product-actions,
+ html body #productGrid .product-actions,
+ html body .product-actions{
+  gap:5px!important;
+  margin-top:5px!important;
+ }
+ html body #products #productGrid .product-actions button,
+ html body #productGrid .product-actions button,
+ html body .product-actions button{
+  min-height:42px!important;
+  padding:7px 5px!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+  border-radius:12px!important;
+ }
+ html body #products #productGrid .product .rt-stock-badge,
+ html body #productGrid .product .rt-stock-badge,
+ html body .product .rt-stock-badge{
+  font-size:10px!important;
+  line-height:1.35!important;
+  padding:4px 7px!important;
+  margin:3px 0!important;
+ }
+ html body #products #productGrid .product .product-meta,
+ html body #productGrid .product .product-meta,
+ html body .product .product-meta{
+  margin:3px 0!important;
+  line-height:1.4!important;
+ }
+}
