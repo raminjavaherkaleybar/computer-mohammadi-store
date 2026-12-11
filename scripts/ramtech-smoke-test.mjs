@@ -42,6 +42,7 @@ passed++;
 
 const htmlFiles = fs.readdirSync(root).filter(name => name.endsWith('.html'));
 const broken = [];
+const generatedAtDeploy = new Set(['assets/vendor/supabase-2.86.0.js']);
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   const attrs = /\b(?:src|href)\s*=\s*(["'])(.*?)\1/gi;
@@ -49,7 +50,7 @@ for (const file of htmlFiles) {
     const raw = match[2].trim();
     if (!raw || raw.startsWith('#') || raw.startsWith('//') ||
         /^(?:data:|mailto:|tel:|javascript:|blob:)/i.test(raw) ||
-        raw.includes('${') || raw.includes('{{')) continue;
+        raw.includes('${') || raw.includes('{{') || raw.includes("'+") || raw.includes("+'")) continue;
     let url;
     try { url = new URL(raw, `https://ramtak.ir/${file}`); } catch { continue; }
     if (!['http:', 'https:'].includes(url.protocol) || url.hostname !== 'ramtak.ir') continue;
@@ -58,7 +59,7 @@ for (const file of htmlFiles) {
     let target = path.join(root, pathname.replace(/^\/+/, ''));
     if (pathname.endsWith('/')) target = path.join(target, 'index.html');
     else if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
-    if (!fs.existsSync(target)) broken.push(`${file} -> ${raw} (expected ${path.relative(root, target)})`);
+    if (!fs.existsSync(target) && !generatedAtDeploy.has(path.relative(root, target))) broken.push(`${file} -> ${raw} (expected ${path.relative(root, target)})`);
   }
 }
 assert.deepEqual(broken, [], `Broken internal HTML links/assets:\\n${broken.join('\\n')}`);
