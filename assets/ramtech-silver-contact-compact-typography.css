@@ -1,0 +1,53 @@
+/* RAM TECH — silver borderless contact and slightly more compact site typography */
+html body header .rt-brand-contact,
+html body header .rt-brand-contact *,
+html body header .rt-brand-contact a,
+html body header .rt-brand-contact a span,
+html body header .rt-brand-contact a strong,
+html body header .rt-brand-contact .rt-brand-manager{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  color:#65717f!important;
+  -webkit-text-fill-color:#65717f!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.55)!important;
+}
+html body header .rt-brand-contact{
+  padding:0!important;
+  gap:2px!important;
+}
+html body header .rt-brand-contact a strong{
+  font-size:13px!important;
+  font-weight:850!important;
+}
+html body header .rt-brand-contact .rt-brand-manager{
+  font-size:10.5px!important;
+  font-weight:700!important;
+}
+/* Bring the overall type scale down slightly without making small labels hard to read. */
+html body{font-size:14px!important;line-height:1.9!important}
+html body h1{font-size:clamp(23px,2.7vw,34px)!important}
+html body h2,html body .section-head h2,html body .rt-motion-heading h2{font-size:clamp(20px,2.15vw,26px)!important}
+html body h3{font-size:clamp(16px,1.6vw,20px)!important}
+html body h4,html body h5,html body h6{font-size:15px!important}
+html body :where(p,li,dd,dt,label,summary,blockquote,.description,.section-head p,.rt-motion-heading p,.rt-slide-copy p,.rt-featured-copy p){font-size:13.5px!important;line-height:1.9!important}
+html body :where(small,.small,.muted,.hint,.help-text,.product-cat,.rt-stock-badge,.badge,.chip){font-size:11.5px!important}
+html body :where(button,.btn,a.button,input,select,textarea){font-size:13px!important}
+html body :where(.product h3,.product-card h3,.product-title){font-size:14px!important;line-height:1.8!important}
+html body :where(.price,.product-price,.product .price){font-size:15.5px!important}
+html body :where(header nav a,.nav a,header .navlinks a){font-size:12.5px!important}
+@media(max-width:760px){
+ html body{font-size:13.5px!important}
+ html body h1{font-size:clamp(21px,5.5vw,27px)!important}
+ html body h2,html body .section-head h2,html body .rt-motion-heading h2{font-size:clamp(18px,4.7vw,23px)!important}
+ html body h3{font-size:16px!important}
+ html body :where(p,.section-head p,.rt-motion-heading p,.rt-slide-copy p){font-size:13px!important}
+ html body :where(button,.btn,a.button,input,select,textarea){font-size:13px!important}
+ html body :where(.product h3,.product-card h3,.product-title){font-size:13px!important}
+}
+@media(max-width:360px){
+ html body{font-size:13px!important}
+ html body :where(.product h3,.product-card h3,.product-title){font-size:12.5px!important}
+}
