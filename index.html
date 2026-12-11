@@ -1306,7 +1306,33 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
      alert('برای نصب رام‌تک: از منوی سه‌نقطه مرورگر Chrome گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید. اگر این گزینه را نمی‌بینید، صفحه را با Chrome باز کنید.');
    }
  });
- if(close) close.addEventListener('click',()=>{bar.hidden=true;});
+ if(close){
+   // Make the close control reliable on touch screens and prevent overlays
+   // or parent click handlers from swallowing the tap.
+   const dismiss=event=>{
+     event.preventDefault();
+     event.stopPropagation();
+     if(typeof event.stopImmediatePropagation==='function')event.stopImmediatePropagation();
+     bar.hidden=true;
+     bar.setAttribute('aria-hidden','true');
+     bar.style.setProperty('display','none','important');
+     try{localStorage.setItem('ramtechInstallBannerDismissed','1');}catch(_){}
+   };
+   close.style.position='relative';
+   close.style.zIndex='5';
+   close.style.pointerEvents='auto';
+   close.style.touchAction='manipulation';
+   close.setAttribute('aria-label','بستن نوار نصب اپلیکیشن');
+   close.addEventListener('pointerup',dismiss,{capture:true});
+   close.addEventListener('click',dismiss,{capture:true});
+   try{
+     if(localStorage.getItem('ramtechInstallBannerDismissed')==='1'){
+       bar.hidden=true;
+       bar.setAttribute('aria-hidden','true');
+       bar.style.setProperty('display','none','important');
+     }
+   }catch(_){}
+ }
 })();
 </script>
 
