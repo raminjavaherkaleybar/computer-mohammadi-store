@@ -60,3 +60,24 @@ button,.btn,.rt-featured-detail,.rt-featured-add{touch-action:manipulation}
 #contact .footgrid>div:nth-child(-n+2)>a{color:#536273!important}
 #contact .footgrid>div:nth-child(-n+2) a:hover{color:#9a762e!important}
 @media(max-width:700px){#contact .footgrid>div:nth-child(-n+2){padding:12px!important}}
+
+
+/* Correct target: the two dark category panels directly above footer management text. */
+footer#contact .rt-footer-catalog > .rt-footer-catalog-group,
+#contact .rt-footer-catalog-group{
+  background:linear-gradient(145deg,#ffffff 0%,#f1f4f7 55%,#e7ecf1 100%)!important;
+  background-color:#f1f4f7!important;
+  color:#344253!important;
+  border:1px solid #d5dde6!important;
+  border-radius:15px!important;
+  box-shadow:0 5px 16px rgba(45,58,74,.08)!important;
+  padding:16px!important;
+  opacity:1!important;
+  filter:none!important;
+}
+#contact .rt-footer-catalog-group h3,
+#contact .rt-footer-catalog-group strong{color:#344253!important;opacity:1!important}
+#contact .rt-footer-catalog-group p,
+#contact .rt-footer-catalog-group a{color:#566474!important;opacity:1!important;text-shadow:none!important}
+#contact .rt-footer-catalog-group a:hover{color:#98752f!important}
+@media(max-width:700px){#contact .rt-footer-catalog-group{padding:13px!important}}
