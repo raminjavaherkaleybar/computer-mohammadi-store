@@ -1,0 +1,94 @@
+/* RAM TECH — persistent quick dock on desktop and mobile + back-to-top */
+#rtBottomNav{
+ display:flex!important;
+ position:fixed!important;
+ z-index:9990!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:max(14px,env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;
+ width:min(620px,calc(100vw - 32px))!important;
+ max-width:620px!important;
+ min-height:66px!important;
+ padding:8px 12px!important;
+ gap:6px!important;
+ align-items:stretch!important;
+ justify-content:space-around!important;
+ direction:rtl!important;
+ background:rgba(248,250,253,.94)!important;
+ border:1px solid rgba(174,185,199,.8)!important;
+ border-radius:20px!important;
+ box-shadow:0 8px 28px rgba(31,43,59,.2),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(16px) saturate(1.25)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.25)!important;
+}
+#rtBottomNav>a,#rtBottomNav>button{
+ flex:1 1 0!important;
+ min-width:0!important;
+ min-height:50px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:3px!important;
+ padding:4px 3px!important;
+ border:0!important;
+ border-radius:13px!important;
+ background:transparent!important;
+ color:#344255!important;
+ text-decoration:none!important;
+ font-family:inherit!important;
+ font-size:12px!important;
+ font-weight:800!important;
+ line-height:1.4!important;
+ white-space:nowrap!important;
+ cursor:pointer!important;
+}
+#rtBottomNav .rt-nav-icon{font-size:21px!important;line-height:1.15!important;color:#59697d!important}
+#rtBottomNav>a:hover,#rtBottomNav>button:hover,
+#rtBottomNav>a:focus-visible,#rtBottomNav>button:focus-visible{
+ background:linear-gradient(135deg,#fff8e8,#ead5a5)!important;
+ color:#292f39!important;
+ outline:2px solid rgba(194,158,91,.3)!important;
+}
+#rtBottomNav .rt-count-bubble{top:0!important;right:calc(50% - 24px)!important}
+body{padding-bottom:100px!important}
+#backToTop{
+ display:flex!important;
+ position:fixed!important;
+ z-index:9995!important;
+ right:22px!important;
+ bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px)!important;
+ width:46px!important;
+ height:46px!important;
+ align-items:center!important;
+ justify-content:center!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ border-radius:50%!important;
+ background:linear-gradient(145deg,#fff1c9 0%,#d7b66f 48%,#f7e7bd 100%)!important;
+ color:#382b17!important;
+ box-shadow:0 6px 20px rgba(74,57,28,.24),inset 0 1px 0 #fff!important;
+ font-size:25px!important;
+ font-weight:900!important;
+ opacity:0!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+ transform:translateY(8px)!important;
+ transition:opacity .22s ease,transform .22s ease,visibility .22s ease!important;
+}
+#backToTop.visible{
+ opacity:1!important;
+ visibility:visible!important;
+ pointer-events:auto!important;
+ transform:translateY(0)!important;
+}
+@media(max-width:600px){
+ #rtBottomNav{width:calc(100vw - 18px)!important;bottom:max(8px,env(safe-area-inset-bottom))!important;min-height:64px!important;padding:6px 5px!important;border-radius:17px!important;gap:2px!important}
+ #rtBottomNav>a,#rtBottomNav>button{font-size:10.5px!important;min-height:48px!important}
+ #rtBottomNav .rt-nav-icon{font-size:20px!important}
+ #backToTop{right:14px!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 76px)!important;width:42px!important;height:42px!important}
+ body{padding-bottom:88px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #backToTop{transition:none!important}
+}
