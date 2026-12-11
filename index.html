@@ -345,16 +345,32 @@ try{
  }
 }catch(e){localStorage.removeItem("mohammadiCart");}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let ramTechViewCountsCache=null;
+let ramTechViewCountsRequest=null;
 async function loadProductViewCounts(){
- const controller=new AbortController();
- const timeoutId=setTimeout(()=>controller.abort(),3500);
- try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_product_view_counts",{method:"POST",headers:{...apiHeaders,"Content-Type":"application/json"},body:"{}",signal:controller.signal,cache:"no-store"});
-  if(!response.ok)throw new Error("view counts unavailable");
-  const rows=await response.json(),counts=new Map((Array.isArray(rows)?rows:[]).map(x=>[String(x.product_id),Number(x.views)||0]));
-  products.forEach(p=>p.view_count=counts.get(String(p.id))||0);
- }catch(error){console.warn("RAMTECH public view counts unavailable; newest-first tie-break will be used.",error);}
- finally{clearTimeout(timeoutId);}
+ if(ramTechViewCountsCache){
+  products.forEach(p=>p.view_count=ramTechViewCountsCache.get(String(p.id))||0);
+  return;
+ }
+ if(!ramTechViewCountsRequest){
+  ramTechViewCountsRequest=(async()=>{
+   const controller=new AbortController();
+   const timeoutId=setTimeout(()=>controller.abort(),3500);
+   try{
+    const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_product_view_counts",{method:"POST",headers:{...apiHeaders,"Content-Type":"application/json"},body:"{}",signal:controller.signal,cache:"no-store"});
+    if(!response.ok)throw new Error("view counts unavailable");
+    const rows=await response.json();
+    ramTechViewCountsCache=new Map((Array.isArray(rows)?rows:[]).map(x=>[String(x.product_id),Number(x.views)||0]));
+   }catch(error){
+    console.warn("RAMTECH public view counts unavailable; newest-first tie-break will be used.",error);
+   }finally{
+    clearTimeout(timeoutId);
+    ramTechViewCountsRequest=null;
+   }
+  })();
+ }
+ await ramTechViewCountsRequest;
+ if(ramTechViewCountsCache)products.forEach(p=>p.view_count=ramTechViewCountsCache.get(String(p.id))||0);
 }
 function renderSpecialOffers(){
  const section=$("specialOffers"),grid=$("specialOfferGrid");if(!section||!grid)return;
