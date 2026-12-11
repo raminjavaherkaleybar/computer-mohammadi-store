@@ -1,0 +1,24 @@
+/* RAM TECH SMART commerce — graphite, silver and champagne gold. */
+#rtSmartCommerce,.rt-complement-section{width:min(1240px,calc(100% - 30px));margin:16px auto;padding:clamp(15px,2.2vw,24px);border:1px solid rgba(212,180,111,.34);border-radius:20px;background:linear-gradient(145deg,#1b2735,#0d141e);color:#f4f1e9;box-shadow:0 15px 35px #0002}
+.rt-smart-kicker,.rt-complement-head>span{color:#e5c982;font-size:11px;font-weight:900;letter-spacing:1.1px}
+.rt-smart-head h2,.rt-complement-head h2{margin:6px 0;color:#f2e4c3;font-size:clamp(18px,2vw,24px)}
+.rt-smart-head p,.rt-complement-head p{margin:4px 0 13px;color:#c2cbd5;font-size:13px;line-height:1.9}
+.rt-smart-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.rt-smart-controls label{display:grid;gap:6px;color:#e9d7ad;font-size:12px;font-weight:800}
+.rt-smart-controls select,.rt-smart-controls input{width:100%;min-height:44px;padding:9px 11px;border:1px solid #bac4cf;border-radius:10px;background:#f8fafc;color:#263548;font:inherit}
+.rt-smart-controls button,.rt-complement-actions button{min-height:44px;padding:9px 15px;border:1px solid #e3c77f;border-radius:10px;background:linear-gradient(130deg,#f3e5c4,#c7a15d);color:#2a210f;font:inherit;font-weight:900;cursor:pointer}
+.rt-smart-note{margin:11px 0 0;color:#c6d0db;font-size:11px;line-height:1.8}
+.rt-complement-section[hidden]{display:none!important}
+.rt-complement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rt-complement-card{display:flex;gap:11px;align-items:center;min-width:0;padding:11px;border:1px solid #d4bc82;border-radius:14px;background:linear-gradient(145deg,#f9fafb,#e8edf2);color:#293747}
+.rt-complement-card>img,.rt-complement-image{width:88px;height:88px;flex:0 0 88px;object-fit:contain;border-radius:10px;background:#fff}
+.rt-complement-image{display:grid;place-items:center;font-size:30px}
+.rt-complement-card>div:last-child{min-width:0;display:grid;gap:6px}
+.rt-complement-card strong{font-size:12px;line-height:1.7}
+.rt-complement-card span{color:#89631f;font-size:12px;font-weight:900}
+.rt-complement-actions{display:flex;gap:6px;flex-wrap:wrap}
+.rt-complement-actions button{min-height:34px;padding:6px 9px;font-size:11px}
+.rt-complement-actions button+button{background:#263548;color:#f6e7c1;border-color:#647487}
+@media(max-width:850px){.rt-complement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-smart-controls{grid-template-columns:1fr 1fr}.rt-smart-controls button{grid-column:1/-1}}
+@media(max-width:520px){#rtSmartCommerce,.rt-complement-section{width:calc(100% - 16px);padding:14px}.rt-smart-controls{grid-template-columns:1fr}.rt-smart-controls button{grid-column:auto}.rt-complement-grid{grid-template-columns:1fr}.rt-complement-card>img,.rt-complement-image{width:76px;height:76px;flex-basis:76px}}
+@media(prefers-reduced-motion:reduce){#rtSmartCommerce *,#rtComplementSection *{scroll-behavior:auto!important;transition:none!important}}
