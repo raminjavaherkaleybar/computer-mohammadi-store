@@ -74,8 +74,10 @@ passed++;
 
 
 const orderFunction = fs.readFileSync(path.join(root, 'supabase/functions/create-store-order/index.ts'), 'utf8');
-assert.match(index, /class="cf-turnstile"/, 'Checkout must render the Turnstile widget');
-assert.match(index, /data-action="ramtech_order"/, 'Checkout widget must use the expected action');
+assert.ok(index.includes('id="ramtechTurnstile"'), 'Checkout must provide a container for the Turnstile widget');
+assert.ok(index.includes('action: "ramtech_order"'), 'Checkout widget must use the expected action');
+assert.ok(index.includes('render=explicit&onload=ramTechTurnstileApiReady'), 'Turnstile must initialize explicitly after the hidden checkout form opens');
+assert.ok(index.includes('window.renderRamTechTurnstile?.()'), 'Opening checkout must render the hidden-form challenge');
 assert.match(index, /turnstile_token:turnstileToken/, 'Checkout must send the verification token');
 assert.ok(orderFunction.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify'), 'Order function must validate Turnstile server-side');
 assert.match(orderFunction, /get_ramtech_turnstile_secret/, 'Order function must retrieve its secret from the restricted Vault accessor');
@@ -83,6 +85,6 @@ assert.ok(orderFunction.includes('allowedTurnstileHostnames.has(verification.hos
 assert.ok(orderFunction.includes('Access-Control-Allow-Origin'), 'Order function must return CORS for the actual approved request origin');
 assert.ok(orderFunction.includes('verification.action !== "ramtech_order"'), 'Order function must validate the widget action');
 assert.doesNotMatch(orderFunction, /0x4AAAAAAGq3ESgaA1aHeu9o/, 'Secret credentials must never be committed to source');
-passed += 8;
+passed += 11;
 
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);

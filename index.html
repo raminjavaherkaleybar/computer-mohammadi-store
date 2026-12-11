@@ -271,22 +271,31 @@
 <div class="note">سفارش ابتدا «در انتظار تأیید» ثبت می‌شود. هزینه پست با تعرفه پیش‌فرض ۱۷۰٬۰۰۰ تومان محاسبه شده و ممکن است توسط فروشگاه اصلاح شود؛ هزینه تیپاکس پس از استعلام مقصد و وزن تعیین می‌شود. زمان دقیق تحویل به مقصد و سرویس حمل بستگی دارد و پس از ارسال، کد رهگیری در بخش پیگیری سفارش ثبت می‌شود. پیش از تأیید نهایی فروشگاه هیچ مبلغی آنلاین دریافت نمی‌شود.</div>
 <script>
 window.ramTechTurnstileToken = null;
+window.ramTechTurnstileWidgetId = null;
 window.ramTechTurnstileSuccess = function(token) { window.ramTechTurnstileToken = token; };
 window.ramTechTurnstileExpired = function() {
   window.ramTechTurnstileToken = null;
-  window.turnstile?.reset();
+  if (window.ramTechTurnstileWidgetId !== null) window.turnstile?.reset(window.ramTechTurnstileWidgetId);
 };
 window.ramTechTurnstileError = function() { window.ramTechTurnstileToken = null; };
+window.renderRamTechTurnstile = function() {
+  const form = document.getElementById("checkoutForm");
+  const container = document.getElementById("ramtechTurnstile");
+  if (!window.turnstile || !form || form.classList.contains("hidden") || !container || window.ramTechTurnstileWidgetId !== null) return;
+  window.ramTechTurnstileWidgetId = window.turnstile.render(container, {
+    sitekey: "0x4AAAAAAGq3ESgaA1aHeu9o",
+    action: "ramtech_order",
+    theme: "auto",
+    size: "flexible",
+    callback: window.ramTechTurnstileSuccess,
+    "expired-callback": window.ramTechTurnstileExpired,
+    "error-callback": window.ramTechTurnstileError
+  });
+};
+window.ramTechTurnstileApiReady = function() { window.renderRamTechTurnstile(); };
 </script>
-<div id="ramtechTurnstile" class="cf-turnstile"
- data-sitekey="0x4AAAAAAGq3ESgaA1aHeu9o"
- data-action="ramtech_order"
- data-theme="auto"
- data-size="flexible"
- data-callback="ramTechTurnstileSuccess"
- data-expired-callback="ramTechTurnstileExpired"
- data-error-callback="ramTechTurnstileError"></div>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<div id="ramtechTurnstile"></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ramTechTurnstileApiReady" async defer></script>
 <button id="submitOrder" type="submit" class="btn btn-primary" style="width:100%;margin-top:12px">ثبت درخواست سفارش</button>
 </form>
 <section id="loyaltyLookup" style="margin-top:16px;padding:16px;border:1px solid rgba(212,175,55,.4);border-radius:14px;background:rgba(212,175,55,.06)">
@@ -691,7 +700,12 @@ async function loadCatalog(options={}){
  }
 }
 
-$("checkoutToggle").onclick=()=>{if(!Object.keys(cart).length){$("checkoutMessage").textContent="سبد خرید خالی است.";return}$("checkoutForm").classList.toggle("hidden");};
+$("checkoutToggle").onclick=()=>{
+ if(!Object.keys(cart).length){$("checkoutMessage").textContent="سبد خرید خالی است.";return;}
+ const form=$("checkoutForm");
+ form.classList.toggle("hidden");
+ if(!form.classList.contains("hidden")) window.requestAnimationFrame(()=>window.renderRamTechTurnstile?.());
+};
 $("customerPhone").addEventListener("input",()=>{
  $("customerPhone").setCustomValidity("");
 });
@@ -778,7 +792,7 @@ $("checkoutForm").onsubmit=async e=>{
   if(!data||data.order_number==null)throw new Error("پاسخ ثبت سفارش از سرور کامل دریافت نشد. ممکن است سفارش ثبت شده باشد؛ پیش از تلاش دوباره، با فروشگاه تماس بگیرید و از ثبت سفارش تکراری خودداری کنید.");
   if(window.RamTechAnalytics)await window.RamTechAnalytics.orderPlaced(data.order_number,rows);
   cart={};localStorage.removeItem("mohammadiCart");
-  $("checkoutForm").reset();$("checkoutForm").classList.add("hidden");window.ramTechTurnstileToken=null;window.turnstile?.reset();
+  $("checkoutForm").reset();$("checkoutForm").classList.add("hidden");window.ramTechTurnstileToken=null;window.turnstile?.reset(window.ramTechTurnstileWidgetId);
   $("checkoutMessage").textContent="سفارش شماره "+fa(data.order_number)+" با موفقیت ثبت شد. جمع کالاها: "+fa(data.subtotal)+" تومان؛ هزینه ارسال ثبت‌شده: "+fa(data.shipping_fee)+" تومان؛ تخفیف: "+fa(data.discount)+" تومان؛ مبلغ فعلی سفارش: "+fa(data.total)+" تومان. روش ارسال: "+(selectedShippingMethod==="tipax"?"تیپاکس":"پست")+". سفارش شما در انتظار تأیید فروشگاه است؛ مبلغ ارسال ممکن است پس از بررسی مقصد اصلاح شود. تا تأیید نهایی فروشگاه وجهی واریز نکنید.";
   const trackingLink=document.createElement("a");trackingLink.href="track-order.html";trackingLink.textContent="پیگیری سفارش";trackingLink.style.cssText="display:inline-block;margin:8px 8px 0 0;color:#55d9ef;font-weight:800";$("checkoutMessage").append(document.createTextNode(" "),trackingLink);
   if(data.rubika_link){
@@ -805,7 +819,7 @@ $("checkoutForm").onsubmit=async e=>{
   $("checkoutMessage").style.color="#087443";
   await loadCatalog();
  }catch(err){
-  window.ramTechTurnstileToken=null;window.turnstile?.reset();
+  window.ramTechTurnstileToken=null;window.turnstile?.reset(window.ramTechTurnstileWidgetId);
   $("checkoutMessage").textContent=err.message||"ثبت سفارش انجام نشد؛ لطفاً دوباره تلاش کنید.";
   $("checkoutMessage").style.color="#b42318";
  }finally{btn.disabled=false;btn.textContent="ثبت درخواست سفارش";}
