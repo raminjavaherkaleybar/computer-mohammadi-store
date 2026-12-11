@@ -159,3 +159,35 @@
 @media (prefers-reduced-motion: reduce) {
   .product, .cat, .product img { transition: none !important; }
 }
+
+/* Prevent quick-filter and category controls from creating a second wide row. */
+@media (max-width: 760px) {
+  .rt-filter-quick {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 6px !important;
+    overflow: visible !important;
+  }
+  .rt-filter-quick > * {
+    flex: 1 1 calc(50% - 6px) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+  #categoryGrid > *, .categories > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #productGrid {
+    grid-auto-flow: row !important;
+    grid-auto-columns: auto !important;
+    overflow: visible !important;
+  }
+  #productGrid > .product {
+    grid-column: auto !important;
+    justify-self: stretch !important;
+  }
+}
