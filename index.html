@@ -1241,7 +1241,7 @@ nav .navlinks a.nav-home,
 
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(registration => registration.update()).catch(() => {}));
 }
 </script>
 <script id="ramtech-install-banner-script">
@@ -2022,4 +2022,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script src="assets/ramtech-growth-completion.js?v=2" defer></script>
 <link rel="stylesheet" href="./assets/ramtech-css-body-combined.bundle.css?v=1">
+<script id="ramtech-remove-compatibility-guard">
+(()=>{'use strict';
+const removeCompatibility=()=>{
+ document.querySelectorAll('#rtCompat,[id*="compat" i],[class*="compat" i]').forEach(node=>{
+  if(node.id==='rtCompat'||/compat/i.test(String(node.id||'')+' '+String(node.className||''))) node.remove();
+ });
+ document.querySelectorAll('h1,h2,h3,h4').forEach(heading=>{
+  if(/راهنمای\s*سازگاری|سازگاری\s*با\s*مدل\s*دستگاه/i.test(heading.textContent||'')){
+   const section=heading.closest('section,article,.wrap,.container')||heading.parentElement;
+   if(section)section.remove();else heading.remove();
+  }
+ });
+};
+removeCompatibility();
+new MutationObserver(removeCompatibility).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
