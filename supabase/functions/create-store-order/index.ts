@@ -87,6 +87,46 @@ Deno.serve(async (req: Request) => {
       return new Response(JSON.stringify({ error: "بررسی امنیتی تأیید نشد؛ لطفاً دوباره تلاش کنید." }), { status: 403, headers: corsHeaders });
     }
 
+    // Apply an atomic per-IP guest-order limit after Turnstile verification.
+    // Only proxy-provided client IP headers are used; the raw IP is never stored.
+    const clientIpForLimit = (req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "").trim();
+    if (clientIpForLimit && clientIpForLimit.length <= 64 && /^[0-9a-fA-F:.]+$/.test(clientIpForLimit)) {
+      try {
+        const hmacKey = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(turnstileSecret),
+          { name: "HMAC", hash: "SHA-256" },
+          false,
+          ["sign"]
+        );
+        const fingerprintBytes = await crypto.subtle.sign(
+          "HMAC",
+          hmacKey,
+          new TextEncoder().encode(clientIpForLimit)
+        );
+        const ipHash = Array.from(new Uint8Array(fingerprintBytes), (b) => b.toString(16).padStart(2, "0")).join("");
+        const { data: ipLimit, error: ipLimitError } = await db.rpc("consume_ramtech_order_ip_attempt", {
+          p_ip_hash: ipHash
+        });
+        if (ipLimitError || !ipLimit || typeof ipLimit.allowed !== "boolean") {
+          console.error("Guest order IP rate-limit check failed", ipLimitError?.message || "invalid limiter response");
+          return new Response(JSON.stringify({ error: "سرویس ثبت سفارش موقتاً در دسترس نیست؛ لطفاً کمی بعد تلاش کنید." }), { status: 503, headers: corsHeaders });
+        }
+        if (!ipLimit.allowed) {
+          const retryAfter = Math.max(1, Number(ipLimit.retry_after_seconds) || 600);
+          return new Response(JSON.stringify({ error: "تعداد درخواست‌های ثبت سفارش از این اینترنت بیش از حد مجاز است؛ لطفاً کمی بعد دوباره تلاش کنید." }), {
+            status: 429,
+            headers: { ...corsHeaders, "Retry-After": String(retryAfter) }
+          });
+        }
+      } catch (ipLimitError) {
+        console.error("Guest order IP rate-limit check failed", ipLimitError instanceof Error ? ipLimitError.message : "unknown");
+        return new Response(JSON.stringify({ error: "سرویس ثبت سفارش موقتاً در دسترس نیست؛ لطفاً کمی بعد تلاش کنید." }), { status: 503, headers: corsHeaders });
+      }
+    } else {
+      console.warn("Guest order IP rate limit skipped: trusted client IP header unavailable");
+    }
+
     const orderPayload = { ...body };
     delete orderPayload.turnstile_token;
     const { data, error } = await db.rpc("place_store_order", { payload: orderPayload });

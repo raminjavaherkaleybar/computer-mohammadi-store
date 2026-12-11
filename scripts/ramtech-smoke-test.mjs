@@ -12,6 +12,7 @@ const required = [
   'assets/ramtech-smart-commerce-dec11.js',
   'supabase/functions/create-store-order/index.ts',
   'supabase/migrations/20261211140445_add_ramtech_turnstile_secret_access.sql',
+  'supabase/migrations/20261211142500_add_ramtech_order_ip_rate_limit.sql',
   'sw.js', 'manifest.webmanifest', 'CNAME'
 ];
 let passed = 0;
@@ -85,6 +86,11 @@ assert.ok(orderFunction.includes('allowedTurnstileHostnames.has(verification.hos
 assert.ok(orderFunction.includes('Access-Control-Allow-Origin'), 'Order function must return CORS for the actual approved request origin');
 assert.ok(orderFunction.includes('verification.action !== "ramtech_order"'), 'Order function must validate the widget action');
 assert.doesNotMatch(orderFunction, /0x4AAAAAAGq3ESgaA1aHeu9o/, 'Secret credentials must never be committed to source');
-passed += 11;
+assert.match(orderFunction, /consume_ramtech_order_ip_attempt/, 'Order function must call the atomic per-IP limiter');
+assert.match(orderFunction, /name: "HMAC"/, 'IP fingerprints must be keyed and must not store raw IP addresses');
+assert.match(orderFunction, /status: 429/, 'Order function must return HTTP 429 when the IP limit is exceeded');
+assert.match(orderFunction, /Retry-After/, 'Rate-limit responses must tell clients when to retry');
+assert.match(orderFunction, /cf-connecting-ip.*x-real-ip/s, 'Only proxy-provided IP headers may be used for rate limiting');
+passed += 16;
 
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);
