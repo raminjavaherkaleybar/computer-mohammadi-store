@@ -348,6 +348,20 @@ try{
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 let ramTechViewCountsCache=null;
 let ramTechViewCountsRequest=null;
+const scheduleRamTechIdle = window.requestIdleCallback
+ ? (callback, options={}) => window.requestIdleCallback(callback, options)
+ : (callback) => window.setTimeout(callback, 1200);
+let ramTechViewCountsScheduled=false;
+function scheduleProductViewCounts(){
+ if(ramTechViewCountsCache || ramTechViewCountsRequest || ramTechViewCountsScheduled)return;
+ ramTechViewCountsScheduled=true;
+ scheduleRamTechIdle(()=>{
+  ramTechViewCountsScheduled=false;
+  if(document.hidden)return;
+  // Popularity counts are optional; fetch them only after the first catalog paint.
+  scheduleProductViewCounts();
+ },{timeout:5000});
+}
 async function loadProductViewCounts(){
  if(ramTechViewCountsCache){
   products.forEach(p=>p.view_count=ramTechViewCountsCache.get(String(p.id))||0);
@@ -892,7 +906,10 @@ function openProductDetails(id){rememberRecentlyViewed(id);window.RamTechCurrent
 $("compareOpen").onclick=openCompare;$("compareClose").onclick=closeCompare;$("compareClear").onclick=()=>{compareIds=[];renderProducts();renderCompareBar();};$("compareModal").onclick=e=>{if(e.target.id==="compareModal")closeCompare();};
 $("detailClose").onclick=()=>{$("productDetailModal").classList.remove("open");resetHomeSEO();};
 $("productDetailModal").onclick=e=>{if(e.target.id==="productDetailModal"){e.currentTarget.classList.remove("open");resetHomeSEO();}};
+let ramTechProvinceCityStarted=false;
 function initProvinceCity(){
+ if(ramTechProvinceCityStarted)return;
+ ramTechProvinceCityStarted=true;
  const province=$("province"),city=$("city");
  fetch("./iran-locations.json").then(r=>{if(!r.ok)throw new Error("فهرست شهرها در دسترس نیست");return r.json();}).then(data=>{
   province.innerHTML='<option value="">انتخاب استان</option>'+data.provinces.map(p=>'<option value="'+safe(p.name)+'" data-id="'+Number(p.id)+'">'+safe(p.name)+'</option>').join("");
@@ -900,7 +917,8 @@ function initProvinceCity(){
  }).catch(()=>{province.innerHTML='<option value="">فهرست استان‌ها بارگذاری نشد</option>';city.innerHTML='<option value="">فهرست شهرها بارگذاری نشد</option>';});
 }
 
-initProvinceCity();
+// Shipping locations are useful only at checkout; defer their dataset until the page is idle.
+scheduleRamTechIdle(initProvinceCity,{timeout:5000});
 loadCatalog();
 // Refresh quietly, but avoid frequent duplicate database reads while the visitor is browsing.
 let ramTechRefreshBusy=false;
