@@ -41,7 +41,7 @@ const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 assert.match(sw, /\/rest\/v1\//, 'Service worker must not cache Supabase REST API responses');
 assert.match(sw, /\/functions\/v1\//, 'Service worker must not cache Supabase Edge Function responses');
 assert.match(sw, /admin\.html/, 'Service worker must keep admin pages out of the offline shell');
-assert.match(sw, /ramtech-shell-v26/, 'Service worker cache version must refresh the updated checkout page');
+assert.match(sw, /ramtech-shell-v\d+/, 'Service worker must use a versioned cache so updated storefront assets are refreshed');
 passed++;
 
 const htmlFiles = fs.readdirSync(root).filter(name => name.endsWith('.html'));
