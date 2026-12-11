@@ -1,0 +1,454 @@
+/* RAM TECH performance bundle — assets/ramtech-silver-contact-compact-typography.css */
+/* RAM TECH — silver borderless contact and slightly more compact site typography */
+html body header .rt-brand-contact,
+html body header .rt-brand-contact *,
+html body header .rt-brand-contact a,
+html body header .rt-brand-contact a span,
+html body header .rt-brand-contact a strong,
+html body header .rt-brand-contact .rt-brand-manager{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  color:#65717f!important;
+  -webkit-text-fill-color:#65717f!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.55)!important;
+}
+html body header .rt-brand-contact{
+  padding:0!important;
+  gap:2px!important;
+}
+html body header .rt-brand-contact a strong{
+  font-size:13px!important;
+  font-weight:850!important;
+}
+html body header .rt-brand-contact .rt-brand-manager{
+  font-size:10.5px!important;
+  font-weight:700!important;
+}
+/* Bring the overall type scale down slightly without making small labels hard to read. */
+html body{font-size:14px!important;line-height:1.9!important}
+html body h1{font-size:clamp(23px,2.7vw,34px)!important}
+html body h2,html body .section-head h2,html body .rt-motion-heading h2{font-size:clamp(20px,2.15vw,26px)!important}
+html body h3{font-size:clamp(16px,1.6vw,20px)!important}
+html body h4,html body h5,html body h6{font-size:15px!important}
+html body :where(p,li,dd,dt,label,summary,blockquote,.description,.section-head p,.rt-motion-heading p,.rt-slide-copy p,.rt-featured-copy p){font-size:13.5px!important;line-height:1.9!important}
+html body :where(small,.small,.muted,.hint,.help-text,.product-cat,.rt-stock-badge,.badge,.chip){font-size:11.5px!important}
+html body :where(button,.btn,a.button,input,select,textarea){font-size:13px!important}
+html body :where(.product h3,.product-card h3,.product-title){font-size:14px!important;line-height:1.8!important}
+html body :where(.price,.product-price,.product .price){font-size:15.5px!important}
+html body :where(header nav a,.nav a,header .navlinks a){font-size:12.5px!important}
+@media(max-width:760px){
+ html body{font-size:13.5px!important}
+ html body h1{font-size:clamp(21px,5.5vw,27px)!important}
+ html body h2,html body .section-head h2,html body .rt-motion-heading h2{font-size:clamp(18px,4.7vw,23px)!important}
+ html body h3{font-size:16px!important}
+ html body :where(p,.section-head p,.rt-motion-heading p,.rt-slide-copy p){font-size:13px!important}
+ html body :where(button,.btn,a.button,input,select,textarea){font-size:13px!important}
+ html body :where(.product h3,.product-card h3,.product-title){font-size:13px!important}
+}
+@media(max-width:360px){
+ html body{font-size:13px!important}
+ html body :where(.product h3,.product-card h3,.product-title){font-size:12.5px!important}
+}
+
+
+/* RAM TECH performance bundle — assets/ramtech-header-phone-support.css */
+/* RAM TECH — clean header contact actions: phone + support, no dark panel */
+html body header .rt-brand-contact,
+html body header .rt-brand-contact *{
+ background:transparent!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ border-radius:0!important;
+}
+html body header .rt-brand-contact{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-self:start!important;
+ gap:5px!important;
+ padding:0!important;
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+}
+html body header .rt-brand-contact-actions{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ gap:14px!important;
+}
+html body header .rt-brand-contact-actions a{
+ display:inline-flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:5px!important;
+ padding:2px 0!important;
+ margin:0!important;
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+ text-decoration:none!important;
+ font-size:12px!important;
+ font-weight:750!important;
+ line-height:1.5!important;
+ white-space:nowrap!important;
+}
+html body header .rt-brand-contact-actions a strong{
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+ font-size:13px!important;
+ font-weight:900!important;
+ direction:ltr!important;
+}
+html body header .rt-brand-contact-actions .rt-contact-icon{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:20px!important;
+ height:20px!important;
+ font-size:16px!important;
+ line-height:1!important;
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+}
+html body header .rt-brand-contact .rt-brand-manager{
+ display:block!important;
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+ font-size:10.5px!important;
+ font-weight:700!important;
+ line-height:1.6!important;
+ white-space:normal!important;
+}
+html body header .rt-brand-contact-actions a:hover,
+html body header .rt-brand-contact-actions a:focus-visible{
+ color:#80612f!important;
+ -webkit-text-fill-color:#80612f!important;
+ text-decoration:underline!important;
+}
+@media(max-width:680px){
+ html body header .rt-brand-contact{gap:3px!important;min-width:0!important}
+ html body header .rt-brand-contact-actions{gap:9px!important}
+ html body header .rt-brand-contact-actions a{font-size:11px!important;gap:4px!important}
+ html body header .rt-brand-contact-actions a strong{font-size:12px!important}
+ html body header .rt-brand-contact .rt-brand-manager{font-size:9.5px!important}
+ html body header .rt-brand-contact-actions .rt-contact-icon{width:17px!important;height:17px!important;font-size:14px!important}
+}
+
+
+/* RAM TECH performance bundle — assets/ramtech-contact-panel-removal-final.css */
+/* FINAL OVERRIDE — no card, panel, dark background or pseudo-element around contact */
+html body header .wrap.head .rt-brand-contact,
+html body header .wrap.head .rt-brand-contact-actions,
+html body header .wrap.head .rt-brand-contact-actions a,
+html body header .wrap.head .rt-brand-contact .rt-brand-manager,
+html body header .wrap.head .rt-brand-contact *{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  border-radius:0!important;
+}
+html body header .wrap.head .rt-brand-contact::before,
+html body header .wrap.head .rt-brand-contact::after,
+html body header .wrap.head .rt-brand-contact-actions::before,
+html body header .wrap.head .rt-brand-contact-actions::after,
+html body header .wrap.head .rt-brand-contact-actions a::before,
+html body header .wrap.head .rt-brand-contact-actions a::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body header .wrap.head .rt-brand-contact{
+  display:flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  color:#171d25!important;
+  -webkit-text-fill-color:#171d25!important;
+}
+html body header .wrap.head .rt-brand-contact-actions{
+  display:flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  padding:0!important;
+  margin:0!important;
+  gap:12px!important;
+}
+html body header .wrap.head .rt-brand-contact-actions a,
+html body header .wrap.head .rt-brand-contact-actions a span,
+html body header .wrap.head .rt-brand-contact-actions a strong,
+html body header .wrap.head .rt-brand-contact .rt-brand-manager{
+  color:#171d25!important;
+  -webkit-text-fill-color:#171d25!important;
+  text-shadow:none!important;
+}
+html body header .wrap.head .rt-brand-contact-actions a{
+  padding:0!important;
+  margin:0!important;
+}
+
+
+/* RAM TECH performance bundle — assets/ramtech-contact-plain-final.css */
+/* RAM TECH — clean contact row using isolated class names */
+html body header .wrap.head .rt-contact-plain,
+html body header .wrap.head .rt-contact-plain-actions,
+html body header .wrap.head .rt-contact-plain-actions a,
+html body header .wrap.head .rt-contact-plain-manager{
+ display:flex!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:0!important;outline:0!important;box-shadow:none!important;filter:none!important;
+ border-radius:0!important;text-shadow:none!important;
+}
+html body header .wrap.head .rt-contact-plain{
+ flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+ gap:5px!important;padding:0!important;margin:0!important;min-width:0!important;width:max-content!important;
+ color:#171d25!important;-webkit-text-fill-color:#171d25!important;
+}
+html body header .wrap.head .rt-contact-plain-actions{
+ flex-direction:row!important;align-items:center!important;gap:13px!important;padding:0!important;margin:0!important;
+}
+html body header .wrap.head .rt-contact-plain-actions a{
+ flex-direction:row!important;align-items:center!important;gap:5px!important;padding:0!important;margin:0!important;
+ color:#171d25!important;-webkit-text-fill-color:#171d25!important;text-decoration:none!important;
+ font-size:12px!important;font-weight:800!important;white-space:nowrap!important;
+}
+html body header .wrap.head .rt-contact-plain-actions a strong{
+ display:inline!important;background:transparent!important;color:#171d25!important;-webkit-text-fill-color:#171d25!important;
+ font-size:13px!important;font-weight:900!important;direction:ltr!important;
+}
+html body header .wrap.head .rt-contact-plain-actions a span:first-child{font-size:17px!important;line-height:1!important}
+html body header .wrap.head .rt-contact-plain-manager{
+ display:block!important;color:#171d25!important;-webkit-text-fill-color:#171d25!important;
+ font-size:10px!important;font-weight:700!important;line-height:1.5!important;
+}
+html body header .wrap.head .rt-contact-plain::before,
+html body header .wrap.head .rt-contact-plain::after,
+html body header .wrap.head .rt-contact-plain-actions::before,
+html body header .wrap.head .rt-contact-plain-actions::after{content:none!important;display:none!important}
+@media(max-width:680px){
+ html body header .wrap.head .rt-contact-plain{gap:3px!important}
+ html body header .wrap.head .rt-contact-plain-actions{gap:8px!important}
+ html body header .wrap.head .rt-contact-plain-actions a{font-size:10.5px!important;gap:4px!important}
+ html body header .wrap.head .rt-contact-plain-actions a strong{font-size:11px!important}
+ html body header .wrap.head .rt-contact-plain-manager{font-size:9px!important}
+}
+
+
+/* RAM TECH performance bundle — assets/ramtech-performance-clarity.css */
+/* RAM TECH — high-clarity presentation and lightweight rendering hints */
+html{ text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+body{
+ color:#263548!important;
+ -webkit-font-smoothing:antialiased;
+ -moz-osx-font-smoothing:grayscale;
+ text-rendering:optimizeLegibility;
+}
+body :where(p,li,small,label,dd,dt,.description,.hint,.product-cat,.rt-stock-badge){
+ color:#35465b;
+}
+body :where(h1,h2,h3,h4,h5,h6,.section-head h2,.rt-motion-heading h2){
+ color:#202d3d;
+ text-shadow:none!important;
+}
+body :where(a,button,input,select,textarea){
+ -webkit-tap-highlight-color:transparent;
+}
+body :where(.product,.product-card,.rt-card,.category-card,.rt-trust-item){
+ border-color:rgba(133,149,168,.48);
+}
+body img{
+ max-width:100%;
+ height:auto;
+}
+body img[loading="lazy"]{
+ content-visibility:auto;
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Defer layout and paint work for large sections outside the initial viewport. */
+@supports (content-visibility:auto){
+ body main>section:not(:first-child),
+ body main>.section:not(:first-child),
+ body .rt-below-fold,
+ body #recentlyViewed,
+ body #faq,
+ body #shipping-payment,
+ body #benefits,
+ body #reviews,
+ body #specialOffers{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 560px;
+ }
+}
+html{scroll-padding-top:88px}
+img{decoding:async}
+
+
+/* RAM TECH image payload and layout stability: keep catalog imagery compact. */
+.product-visual img,
+.cat-art img,
+.rt-slide-image img,
+.rt-featured-visual img{
+  display:block;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  decoding:async;
+}
+.product-visual img[loading="lazy"],
+.cat-art img[loading="lazy"],
+.rt-slide-image img[loading="lazy"]{
+  content-visibility:auto;
+}
+
+
+/* RAM TECH performance bundle — assets/ramtech-desktop-dock-backtop.css */
+/* RAM TECH — persistent quick dock on desktop and mobile + back-to-top */
+#rtBottomNav{
+ display:flex!important;
+ position:fixed!important;
+ z-index:9990!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:max(14px,env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;
+ width:min(620px,calc(100vw - 32px))!important;
+ max-width:620px!important;
+ min-height:66px!important;
+ padding:8px 12px!important;
+ gap:6px!important;
+ align-items:stretch!important;
+ justify-content:space-around!important;
+ direction:rtl!important;
+ background:rgba(248,250,253,.94)!important;
+ border:1px solid rgba(174,185,199,.8)!important;
+ border-radius:20px!important;
+ box-shadow:0 8px 28px rgba(31,43,59,.2),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(16px) saturate(1.25)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.25)!important;
+}
+#rtBottomNav>a,#rtBottomNav>button{
+ flex:1 1 0!important;
+ min-width:0!important;
+ min-height:50px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:3px!important;
+ padding:4px 3px!important;
+ border:0!important;
+ border-radius:13px!important;
+ background:transparent!important;
+ color:#344255!important;
+ text-decoration:none!important;
+ font-family:inherit!important;
+ font-size:12px!important;
+ font-weight:800!important;
+ line-height:1.4!important;
+ white-space:nowrap!important;
+ cursor:pointer!important;
+}
+#rtBottomNav .rt-nav-icon{font-size:21px!important;line-height:1.15!important;color:#59697d!important}
+#rtBottomNav>a:hover,#rtBottomNav>button:hover,
+#rtBottomNav>a:focus-visible,#rtBottomNav>button:focus-visible{
+ background:linear-gradient(135deg,#fff8e8,#ead5a5)!important;
+ color:#292f39!important;
+ outline:2px solid rgba(194,158,91,.3)!important;
+}
+#rtBottomNav .rt-count-bubble{top:0!important;right:calc(50% - 24px)!important}
+body{padding-bottom:100px!important}
+#backToTop{
+ display:flex!important;
+ position:fixed!important;
+ z-index:9995!important;
+ right:22px!important;
+ bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px)!important;
+ width:46px!important;
+ height:46px!important;
+ align-items:center!important;
+ justify-content:center!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ border-radius:50%!important;
+ background:linear-gradient(145deg,#fff1c9 0%,#d7b66f 48%,#f7e7bd 100%)!important;
+ color:#382b17!important;
+ box-shadow:0 6px 20px rgba(74,57,28,.24),inset 0 1px 0 #fff!important;
+ font-size:25px!important;
+ font-weight:900!important;
+ opacity:0!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+ transform:translateY(8px)!important;
+ transition:opacity .22s ease,transform .22s ease,visibility .22s ease!important;
+}
+#backToTop.visible{
+ opacity:1!important;
+ visibility:visible!important;
+ pointer-events:auto!important;
+ transform:translateY(0)!important;
+}
+@media(max-width:600px){
+ #rtBottomNav{width:calc(100vw - 18px)!important;bottom:max(8px,env(safe-area-inset-bottom))!important;min-height:64px!important;padding:6px 5px!important;border-radius:17px!important;gap:2px!important}
+ #rtBottomNav>a,#rtBottomNav>button{font-size:10.5px!important;min-height:48px!important}
+ #rtBottomNav .rt-nav-icon{font-size:20px!important}
+ #backToTop{right:14px!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 76px)!important;width:42px!important;height:42px!important}
+ body{padding-bottom:88px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #backToTop{transition:none!important}
+}
+
+
+/* RAM TECH performance bundle — assets/ramtech-brand-showcase-dec11.css */
+.rt-brand-showcase{width:min(1240px,94%);margin:18px auto 22px;padding:clamp(15px,2.2vw,23px);border:1px solid rgba(202,170,105,.42);border-radius:19px;background:linear-gradient(145deg,#172333,#0d141e);color:#f5f1e8;box-shadow:0 13px 30px #101b2b18}
+.rt-brand-heading>span{font-size:10px;font-weight:900;letter-spacing:1.1px;color:#e2c47f}
+.rt-brand-heading h2{margin:5px 0;color:#f4e5c2;font-size:clamp(17px,2vw,22px)}
+.rt-brand-heading p{margin:3px 0 14px;color:#c3ccd6;font-size:12px;line-height:1.8}
+.rt-brand-list{display:flex;flex-wrap:wrap;gap:9px}
+.rt-brand-chip{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 13px;border:1px solid #b89a5f;border-radius:11px;background:linear-gradient(135deg,#f7f7f4,#e6eaf0);color:#263548;font:inherit;cursor:pointer;transition:transform .16s ease,border-color .16s ease}
+.rt-brand-chip:hover{transform:translateY(-2px);border-color:#e2c47f}
+.rt-brand-chip strong{font-size:12px}
+.rt-brand-chip small{color:#8a6729;font-size:10px;font-weight:800}
+@media(max-width:560px){.rt-brand-showcase{width:calc(100% - 16px);padding:13px}.rt-brand-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rt-brand-chip{justify-content:space-between;padding:8px 9px;gap:5px}}
+@media(prefers-reduced-motion:reduce){.rt-brand-chip{transition:none}}
+
+/* RAM TECH performance bundle — assets/ramtech-smart-commerce-dec11.css */
+/* RAM TECH SMART commerce — graphite, silver and champagne gold. */
+#rtSmartCommerce,.rt-complement-section{width:min(1240px,calc(100% - 30px));margin:16px auto;padding:clamp(15px,2.2vw,24px);border:1px solid rgba(212,180,111,.34);border-radius:20px;background:linear-gradient(145deg,#1b2735,#0d141e);color:#f4f1e9;box-shadow:0 15px 35px #0002}
+.rt-smart-kicker,.rt-complement-head>span{color:#e5c982;font-size:11px;font-weight:900;letter-spacing:1.1px}
+.rt-smart-head h2,.rt-complement-head h2{margin:6px 0;color:#f2e4c3;font-size:clamp(18px,2vw,24px)}
+.rt-smart-head p,.rt-complement-head p{margin:4px 0 13px;color:#c2cbd5;font-size:13px;line-height:1.9}
+.rt-smart-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.rt-smart-controls label{display:grid;gap:6px;color:#e9d7ad;font-size:12px;font-weight:800}
+.rt-smart-controls select,.rt-smart-controls input{width:100%;min-height:44px;padding:9px 11px;border:1px solid #bac4cf;border-radius:10px;background:#f8fafc;color:#263548;font:inherit}
+.rt-smart-controls button,.rt-complement-actions button{min-height:44px;padding:9px 15px;border:1px solid #e3c77f;border-radius:10px;background:linear-gradient(130deg,#f3e5c4,#c7a15d);color:#2a210f;font:inherit;font-weight:900;cursor:pointer}
+.rt-smart-note{margin:11px 0 0;color:#c6d0db;font-size:11px;line-height:1.8}
+.rt-complement-section[hidden]{display:none!important}
+.rt-complement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rt-complement-card{display:flex;gap:11px;align-items:center;min-width:0;padding:11px;border:1px solid #d4bc82;border-radius:14px;background:linear-gradient(145deg,#f9fafb,#e8edf2);color:#293747}
+.rt-complement-card>img,.rt-complement-image{width:88px;height:88px;flex:0 0 88px;object-fit:contain;border-radius:10px;background:#fff}
+.rt-complement-image{display:grid;place-items:center;font-size:30px}
+.rt-complement-card>div:last-child{min-width:0;display:grid;gap:6px}
+.rt-complement-card strong{font-size:12px;line-height:1.7}
+.rt-complement-card span{color:#89631f;font-size:12px;font-weight:900}
+.rt-complement-actions{display:flex;gap:6px;flex-wrap:wrap}
+.rt-complement-actions button{min-height:34px;padding:6px 9px;font-size:11px}
+.rt-complement-actions button+button{background:#263548;color:#f6e7c1;border-color:#647487}
+@media(max-width:850px){.rt-complement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-smart-controls{grid-template-columns:1fr 1fr}.rt-smart-controls button{grid-column:1/-1}}
+@media(max-width:520px){#rtSmartCommerce,.rt-complement-section{width:calc(100% - 16px);padding:14px}.rt-smart-controls{grid-template-columns:1fr}.rt-smart-controls button{grid-column:auto}.rt-complement-grid{grid-template-columns:1fr}.rt-complement-card>img,.rt-complement-image{width:76px;height:76px;flex-basis:76px}}
+@media(prefers-reduced-motion:reduce){#rtSmartCommerce *,#rtComplementSection *{scroll-behavior:auto!important;transition:none!important}}
