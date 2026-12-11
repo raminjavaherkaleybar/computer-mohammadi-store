@@ -420,3 +420,81 @@ header nav .navlinks a{padding:8px 11px!important;border-radius:10px!important;f
  #contact .footgrid{grid-template-columns:1fr!important}
  #contact .footgrid>div:first-child{grid-column:auto}
 }
+
+
+/* RAM TECH — tighter premium brand header, app prompt and footer */
+header{padding:0!important}
+header .head{min-height:0!important;height:auto!important;padding:7px 0!important;gap:8px!important;align-items:center!important}
+header .brand-logo{width:clamp(96px,13vw,138px)!important;max-height:40px!important}
+header .rt-contact-plain{padding:4px 8px!important;gap:2px!important;border-radius:10px!important}
+header .rt-contact-plain-actions{gap:7px!important}
+header .rt-plain-phone,header .rt-plain-support{font-size:10px!important}
+header .rt-contact-plain-manager{font-size:8px!important}
+header .head-actions .btn{min-height:32px!important;padding:5px 9px!important}
+header nav .navlinks{padding-top:5px!important;padding-bottom:5px!important;gap:5px!important}
+header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border-radius:9px!important}
+#ramtech-install-banner{min-height:0!important;padding:5px 12px!important;gap:7px!important;border-bottom:1px solid rgba(207,174,105,.45)!important;box-shadow:0 3px 10px rgba(17,27,40,.08)!important}
+#ramtech-install-banner .rib-copy{gap:7px!important}
+#ramtech-install-banner .rib-icon{width:27px!important;height:27px!important;flex-basis:27px!important;font-size:15px!important;border-radius:8px!important}
+#ramtech-install-banner .rib-title{font-size:10px!important;line-height:1.3!important}
+#ramtech-install-banner .rib-sub{font-size:8px!important;line-height:1.3!important}
+#ramtech-install-banner .rib-install{padding:5px 10px!important;font-size:9px!important;border-radius:999px!important}
+#ramtech-install-banner .rib-close{font-size:16px!important}
+#contact{padding:15px 0 10px!important;background:linear-gradient(145deg,#202b3a 0%,#172130 58%,#222d3a 100%)!important}
+#contact>.wrap{width:min(1160px,calc(100% - 24px))!important}
+#contact .rt-footer-catalog{gap:9px!important;padding-bottom:10px!important;margin-bottom:10px!important}
+#contact .rt-footer-catalog-group{padding:9px 11px!important;border-radius:11px!important;border:1px solid rgba(221,193,133,.2)!important;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025))!important}
+#contact .rt-footer-catalog-group h3{font-size:11px!important;line-height:1.5!important;margin-bottom:4px!important}
+#contact .rt-footer-catalog-group p,#contact .rt-footer-management p{font-size:9px!important;line-height:1.65!important;margin-bottom:5px!important}
+#contact .rt-footer-category-links{gap:4px 9px!important}
+#contact .rt-footer-category-links a{font-size:9px!important;padding:2px 0!important}
+#contact .rt-footer-management{padding-bottom:9px!important;margin-bottom:9px!important}
+#contact .rt-footer-management>strong{font-size:11px!important;margin-bottom:4px!important}
+#contact .footgrid{gap:9px!important;padding-bottom:7px!important}
+#contact .footgrid>div{padding:9px 10px!important;border-radius:11px!important;border:1px solid rgba(221,193,133,.18)!important;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.02))!important}
+#contact .footgrid h3{font-size:11px!important;margin-bottom:4px!important}
+#contact .footgrid p,#contact .footgrid a{font-size:9px!important;line-height:1.6!important}
+#contact .copyright{font-size:8px!important;margin-top:6px!important;padding-top:8px!important}
+@media(max-width:760px){
+ header .head{grid-template-columns:minmax(76px,.85fr) auto minmax(0,1.45fr) auto!important;gap:5px!important;padding:5px 0!important}
+ header .brand-logo{width:clamp(78px,17vw,108px)!important;max-height:33px!important}
+ header .rt-contact-plain{padding:3px 5px!important;border-radius:8px!important}
+ header .rt-contact-plain-actions{gap:4px!important}
+ header .rt-plain-phone,header .rt-plain-support{font-size:8px!important}
+ header .rt-contact-plain-manager{font-size:7px!important}
+ header .head-actions .btn{min-height:28px!important;padding:4px 6px!important;font-size:8px!important}
+ header nav .navlinks{padding:4px 0!important;gap:4px!important}
+ header nav .navlinks a{padding:6px 7px!important;font-size:9px!important}
+ #ramtech-install-banner{padding:4px 7px!important;gap:4px!important}
+ #ramtech-install-banner .rib-icon{width:24px!important;height:24px!important;flex-basis:24px!important;font-size:14px!important}
+ #ramtech-install-banner .rib-title{font-size:9px!important}
+ #ramtech-install-banner .rib-sub{font-size:7px!important}
+ #ramtech-install-banner .rib-install{padding:4px 8px!important;font-size:8px!important}
+ #contact{padding:11px 0 8px!important}
+ #contact .rt-footer-catalog{grid-template-columns:1fr 1fr!important;gap:6px!important;padding-bottom:7px!important;margin-bottom:7px!important}
+ #contact .rt-footer-catalog-group{padding:7px!important;border-radius:9px!important}
+ #contact .rt-footer-catalog-group h3{font-size:9px!important}
+ #contact .rt-footer-catalog-group p,#contact .rt-footer-management p{font-size:8px!important;line-height:1.55!important}
+ #contact .rt-footer-category-links{gap:3px 6px!important}
+ #contact .rt-footer-category-links a{font-size:8px!important}
+ #contact .rt-footer-management{padding-bottom:7px!important;margin-bottom:7px!important}
+ #contact .rt-footer-management>strong{font-size:9px!important}
+ #contact .footgrid{grid-template-columns:1fr 1fr!important;gap:6px!important}
+ #contact .footgrid>div{padding:7px!important;border-radius:9px!important}
+ #contact .footgrid>div:first-child{grid-column:1/-1}
+ #contact .footgrid h3{font-size:9px!important}
+ #contact .footgrid p,#contact .footgrid a{font-size:8px!important;line-height:1.5!important}
+ #contact .copyright{font-size:7px!important}
+}
+@media(max-width:390px){
+ header .head{grid-template-columns:72px auto minmax(0,1fr) 48px!important;gap:3px!important;padding:4px 0!important}
+ header .brand-logo{width:72px!important;max-height:29px!important}
+ header .rt-contact-plain-manager{display:none!important}
+ header .rt-plain-phone,header .rt-plain-support{font-size:7px!important}
+ header .head-actions .btn{padding:3px 4px!important}
+ #ramtech-install-banner .rib-sub{display:none!important}
+ #contact .rt-footer-catalog{grid-template-columns:1fr!important}
+ #contact .footgrid{grid-template-columns:1fr!important}
+ #contact .footgrid>div:first-child{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){#contact a{transition:none!important}}
