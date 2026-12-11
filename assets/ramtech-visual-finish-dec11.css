@@ -1088,3 +1088,20 @@ header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border
  .catalog-search .rt-search-suggestion{min-height:43px!important}
  .catalog-search .rt-search-suggestion img{width:32px!important;height:32px!important}
 }
+
+
+/* RAM TECH — remove the extra layered backdrop behind carousel product photos */
+#newArrivals .rt-slide-image{
+ background-image:none!important;
+}
+#newArrivals .rt-slide-image::before,
+#newArrivals .rt-slide-image::after{
+ content:none!important;display:none!important;
+ background:none!important;
+}
+#newArrivals .rt-slide-image img{
+ background:transparent!important;
+ background-image:none!important;
+ box-shadow:none!important;
+ filter:none!important;
+}
