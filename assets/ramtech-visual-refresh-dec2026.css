@@ -161,3 +161,116 @@ main input:not(#search),main select,main textarea{
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* ── RAM TECH seven-part storefront finish (Dec 11, 2026) ──
+   Brand rationale: graphite/silver/champagne gold from the approved RAM TECH identity.
+   Presentation only: no selectors alter form submission, cart data, inventory or API logic. */
+
+/* 1) Editorial, product-led hero: asymmetric, legible, and image-forward. */
+.rt-slide{min-height:clamp(300px,34vw,430px)!important;align-items:center!important}
+.rt-slide-copy{max-width:48%!important;padding:clamp(22px,4vw,54px)!important}
+.rt-slide-copy h1,.rt-slide-copy h2{max-width:13ch!important;font-size:clamp(27px,4vw,48px)!important;line-height:1.45!important}
+.rt-slide-copy p{max-width:42ch!important;font-size:clamp(13px,1.25vw,16px)!important}
+.rt-slide-visual{min-height:260px!important}
+.rt-slide-visual img{max-height:340px!important;object-fit:contain!important}
+.rt-slide-logo{max-width:150px!important;max-height:54px!important;object-fit:contain!important}
+.rt-slide-copy>a{display:inline-flex!important;align-items:center!important;gap:12px!important;margin-top:12px!important;padding:12px 19px!important;border-radius:12px!important;font-weight:900!important}
+.rt-slider-dots button{width:9px!important;height:9px!important;transition:width .2s ease,background .2s ease!important}
+.rt-slider-dots button.is-active{width:26px!important;border-radius:99px!important;background:#e4c985!important}
+
+/* 2) Search and catalog controls: clear hierarchy and comfortable tap targets. */
+.catalog-search-wrap{display:grid!important;gap:9px!important}
+.catalog-search-wrap #search{font-size:15px!important;font-weight:600!important}
+#rt12CatalogFilters{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) auto!important;align-items:end!important;gap:10px!important;padding:14px!important;border:1px solid var(--rt-v-border)!important;border-radius:17px!important;background:linear-gradient(145deg,#182331,#101720)!important;color:#f2eee5!important}
+#rt12CatalogFilters label{display:grid!important;gap:6px!important;font-size:11px!important;font-weight:800!important;color:#e6d4a9!important}
+#rt12CatalogFilters input,#rt12CatalogFilters select{width:100%!important;min-width:0!important;min-height:42px!important;padding:8px 10px!important;border:1px solid #b9c3cf!important;border-radius:10px!important;background:#f7f9fb!important;color:#263548!important;font:inherit!important;font-size:12px!important}
+#rt12CatalogFilters .rt12-filter-actions{display:flex!important;gap:7px!important}
+#rt12CatalogFilters button{min-height:42px!important;padding:8px 12px!important;border:1px solid #d9bd7a!important;border-radius:10px!important;background:linear-gradient(130deg,#f1e5c6,#c6a15d)!important;color:#241b0d!important;font-weight:900!important;white-space:nowrap!important}
+#rt12CatalogFilters output{grid-column:1/-1!important;color:#cbd4de!important;font-size:11px!important}
+.rt12-filter-hidden{display:none!important}
+
+/* 3) Category tiles: real navigation first, restrained metallic treatment. */
+#categories{position:relative!important;overflow:hidden!important}
+#categories:after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#c8a45c,#e6d7b6,#c8a45c,transparent);pointer-events:none}
+#categoryGrid .cat{min-height:140px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:13px!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+#categoryGrid .cat:hover{transform:translateY(-3px)!important;border-color:#b58c43!important;box-shadow:0 14px 25px #26354825!important}
+#categoryGrid .cat-art{width:100%!important;min-height:76px!important;display:grid!important;place-items:center!important}
+#categoryGrid .cat-art img{max-height:72px!important;max-width:90%!important;object-fit:contain!important}
+
+/* 4) Product cards: consistent image stage, readable prices and stable actions. */
+#productGrid .product,#specialOfferGrid .product{display:flex!important;flex-direction:column!important;min-width:0!important}
+#productGrid .product-visual,#specialOfferGrid .product-visual{height:clamp(145px,17vw,205px)!important;min-height:145px!important;display:grid!important;place-items:center!important;overflow:hidden!important}
+#productGrid .product-visual img,#specialOfferGrid .product-visual img{width:100%!important;height:100%!important;max-height:190px!important;object-fit:contain!important;padding:10px!important}
+#productGrid .product-body,#specialOfferGrid .product-body{display:flex!important;flex:1!important;flex-direction:column!important;gap:6px!important}
+#productGrid .product-body h3,#productGrid .product-body .product-name,#specialOfferGrid .product-body h3{min-height:2.9em!important;line-height:1.7!important;overflow-wrap:anywhere!important}
+#productGrid .product .price,#specialOfferGrid .product .price{font-size:16px!important;line-height:1.8!important}
+#productGrid .product button,#specialOfferGrid .product button{min-height:42px!important;font-weight:900!important}
+#productGrid .product :is(.favorite-btn,[data-favorite]),#specialOfferGrid .product :is(.favorite-btn,[data-favorite]){z-index:2!important}
+#productGrid .product .rt-stock-badge,#specialOfferGrid .product .rt-stock-badge{z-index:2!important;box-shadow:0 3px 10px #17212b20!important}
+
+/* 5) Product detail: bring gallery, specifications and related items into the same identity. */
+body:has(.card .visual) .card{background:linear-gradient(145deg,#1a2634,#101720)!important;border:1px solid var(--rt-v-border)!important;border-radius:24px!important;box-shadow:0 22px 52px #0005,inset 0 1px #ffffff0c!important;color:#f3f0e9!important}
+body:has(.card .visual) .visual{background:radial-gradient(ellipse,#f9fafb 0%,#e5eaf0 72%,#cfd7e0 100%)!important;border:1px solid #c5ced8!important}
+body:has(.card .visual) .info .name{color:#f4e4bf!important}
+body:has(.card .visual) .info .cat{background:#2b3949!important;color:#e8d3a2!important}
+body:has(.card .visual) .info .price{color:#e5c57e!important}
+body:has(.card .visual) .info .stock,body:has(.card .visual) .info .desc{color:#c5cfda!important}
+body:has(.card .visual) .product-meta{width:100%!important;background:linear-gradient(145deg,#202d3c,#141e29)!important;border-color:var(--rt-v-border)!important}
+body:has(.card .visual) .meta-item span{color:#aebbc9!important}
+body:has(.card .visual) .meta-item strong{color:#f0e5ce!important}
+body:has(.card .visual) .specs-panel,body:has(.card .visual) .review-panel,body:has(.card .visual) .complement-panel{background:linear-gradient(145deg,#1a2634,#101720)!important;border-color:var(--rt-v-border)!important}
+body:has(.card .visual) .related-section{background:linear-gradient(145deg,#1a2634,#101720)!important;border-color:var(--rt-v-border)!important}
+body:has(.card .visual) .related-heading h2{color:#f1dfb8!important}
+body:has(.card .visual) .related-heading p{color:#c0cad5!important}
+body:has(.card .visual) .related-card{background:#f7f9fb!important;border-color:#c9b27c!important}
+body:has(.card .visual) .related-name{color:#263548!important}
+body:has(.card .visual) .related-price{color:#866321!important}
+body:has(.card .visual) header{border-bottom:1px solid var(--rt-v-border)!important}
+
+/* 6) Trust and service details: make policies readable, not decorative. */
+#rtTrustStrip{gap:10px!important;margin:14px auto!important}
+#rtTrustStrip .rt-trust-item{min-height:76px!important;padding:12px!important}
+#rtTrustStrip .rt-trust-icon{flex:0 0 38px!important;width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border:1px solid #c7a65f66!important;border-radius:12px!important;background:#d4b46f18!important}
+#shipping-payment,#benefits,#contact{scroll-margin-top:24px!important}
+#shipping-payment :is(p,li),#benefits :is(p,li),#contact :is(p,li){line-height:2!important}
+#contact a[href^="tel:"],#contact a[href^="mailto:"],#contact a[href*="rubika"]{overflow-wrap:anywhere!important}
+
+/* 7) Motion: purposeful, short, and disabled for reduced-motion preferences. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .rt-slide-visual img{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s ease!important}
+ .rt-slide.is-active .rt-slide-visual img{animation:rtPremiumFloat 5.5s ease-in-out infinite}
+ #productGrid .product:focus-within{outline:2px solid #d4b46f!important;outline-offset:3px}
+}
+@keyframes rtPremiumFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid #d9bd7a!important;outline-offset:3px!important}
+@media(max-width:900px){
+ #rt12CatalogFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #rt12CatalogFilters .rt12-filter-actions{grid-column:1/-1!important}
+}
+@media(max-width:600px){
+ .rt-slide{min-height:unset!important;align-items:stretch!important}
+ .rt-slide-copy{max-width:100%!important;padding:18px 16px 10px!important}
+ .rt-slide-copy h1,.rt-slide-copy h2{max-width:18ch!important;font-size:clamp(23px,7vw,32px)!important}
+ .rt-slide-visual{min-height:150px!important;max-height:190px!important}
+ .rt-slide-visual img{max-height:175px!important}
+ .rt-slide-logo{max-width:118px!important;max-height:42px!important}
+ #rt12CatalogFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:11px!important;gap:8px!important}
+ #rt12CatalogFilters label{font-size:10px!important}
+ #rt12CatalogFilters input,#rt12CatalogFilters select{min-height:44px!important;font-size:12px!important}
+ #rt12CatalogFilters .rt12-filter-actions{display:grid!important;grid-template-columns:1fr 1fr!important}
+ #rt12CatalogFilters button{white-space:normal!important;padding:7px 6px!important;font-size:11px!important}
+ #categoryGrid .cat{min-height:118px!important;padding:9px!important}
+ #categoryGrid .cat-art{min-height:62px!important}
+ #productGrid .product-visual,#specialOfferGrid .product-visual{height:135px!important;min-height:135px!important}
+ #productGrid .product-visual img,#specialOfferGrid .product-visual img{max-height:128px!important}
+ #productGrid .product-body,#specialOfferGrid .product-body{padding:9px!important}
+ #productGrid .product-body h3,#productGrid .product-body .product-name{font-size:12px!important;min-height:3.2em!important}
+ #productGrid .product .price{font-size:14px!important}
+ #rtTrustStrip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){
+ #rtTrustStrip{grid-template-columns:1fr!important}
+ #rt12CatalogFilters{grid-template-columns:1fr!important}
+ #rt12CatalogFilters .rt12-filter-actions{grid-column:1!important}
+}
