@@ -1,0 +1,45 @@
+/* RAM TECH admin tools for device compatibility, store reservations and gift cards. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+let db=null,products=[];
+function msg(id,text,ok=false){const el=$(id);if(!el)return;el.textContent=text;el.className='msg '+(ok?'good':'bad');}
+async function loadProducts(){const {data,error}=await db.from('products').select('id,name,sku,stock_quantity').order('name').limit(1000);if(error)throw error;products=data||[];$('rtCompatProduct').innerHTML='<option value="">انتخاب کالا</option>'+products.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' · موجودی '+fa(p.stock_quantity)+'</option>').join('');}
+async function loadCompatibility(){
+ const box=$('rtCompatAdminRows');if(!box)return;box.textContent='در حال دریافت…';
+ const {data,error}=await db.from('product_compatibility').select('id,brand,model_name,device_type,connection_type,compatibility_note,is_active,products(name)').order('brand').order('model_name').limit(500);
+ if(error){box.textContent=error.message;return;}
+ box.innerHTML=(data||[]).length?data.map(x=>'<article class="item"><b>'+esc(x.brand)+' '+esc(x.model_name)+'</b> · '+esc(x.products?.name||'کالای حذف‌شده')+'<div class="muted">'+esc(x.device_type)+' · '+esc(x.connection_type||'بدون نوع اتصال')+' · '+esc(x.compatibility_note||'')+' · '+(x.is_active?'فعال':'غیرفعال')+'</div><button class="btn alt" data-compat-toggle="'+x.id+'" data-active="'+(!x.is_active)+'">'+(x.is_active?'غیرفعال‌کردن':'فعال‌کردن')+'</button><button class="btn alt" data-compat-delete="'+x.id+'">حذف</button></article>').join(''):'هنوز مدل سازگاری ثبت نشده است.';
+ box.onclick=async e=>{const toggle=e.target.closest('[data-compat-toggle]'),del=e.target.closest('[data-compat-delete]');if(toggle){toggle.disabled=true;const {error}=await db.from('product_compatibility').update({is_active:toggle.dataset.active==='true',updated_at:new Date().toISOString()}).eq('id',toggle.dataset.compatToggle);if(error){msg('rtCompatAdminMsg',error.message);toggle.disabled=false;return;}await loadCompatibility();msg('rtCompatAdminMsg','وضعیت سازگاری به‌روزرسانی شد.',true);}if(del){if(!confirm('این اطلاعات سازگاری حذف شود؟'))return;del.disabled=true;const {error}=await db.from('product_compatibility').delete().eq('id',del.dataset.compatDelete);if(error){msg('rtCompatAdminMsg',error.message);del.disabled=false;return;}await loadCompatibility();msg('rtCompatAdminMsg','رکورد سازگاری حذف شد.',true);}};
+}
+async function loadReservations(){
+ const box=$('rtReservationRows');if(!box)return;box.textContent='در حال دریافت…';
+ const {data,error}=await db.from('store_reservations').select('id,customer_name,phone,quantity,note,status,pickup_location,expires_at,manager_note,created_at,products(name)').order('created_at',{ascending:false}).limit(300);
+ if(error){box.textContent=error.message;return;}
+ const labels={pending:'در انتظار بررسی',approved:'تأیید رزرو',rejected:'رد شده',expired:'منقضی',fulfilled:'تحویل شد',cancelled:'لغو شد'};
+ box.innerHTML=(data||[]).length?data.map(x=>'<article class="item"><b>'+esc(x.products?.name||'کالای حذف‌شده')+'</b> · '+fa(x.quantity)+' عدد<div>'+esc(x.customer_name)+' · <a href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a></div><div class="muted">ثبت: '+new Date(x.created_at).toLocaleString('fa-IR')+' · پایان رزرو: '+new Date(x.expires_at).toLocaleString('fa-IR')+' · '+esc(x.pickup_location)+'</div><div class="muted">'+esc(x.note||'بدون توضیح مشتری')+'</div><label>وضعیت رزرو<select data-res-status="'+x.id+'">'+Object.entries(labels).map(([v,l])=>'<option value="'+v+'" '+(x.status===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label><label>یادداشت مدیر<input data-res-note="'+x.id+'" maxlength="500" value="'+esc(x.manager_note||'')+'" placeholder="توضیح برای پیگیری داخلی"></label><button class="btn" data-res-save="'+x.id+'">ذخیره وضعیت</button></article>').join(''):'درخواست رزروی ثبت نشده است.';
+ box.onclick=async e=>{const b=e.target.closest('[data-res-save]');if(!b)return;const id=b.dataset.resSave,status=box.querySelector('[data-res-status="'+id+'"]').value,manager_note=box.querySelector('[data-res-note="'+id+'"]').value.trim();b.disabled=true;const {error}=await db.from('store_reservations').update({status,manager_note,updated_at:new Date().toISOString()}).eq('id',id);b.disabled=false;if(error){msg('rtReservationMsg','ذخیره وضعیت ناموفق بود: '+error.message);return;}msg('rtReservationMsg','وضعیت رزرو ذخیره شد.',true);await loadReservations();};
+}
+async function loadGiftCards(){
+ const box=$('rtGiftRows');if(!box)return;box.textContent='در حال دریافت…';
+ const {data,error}=await db.from('gift_card_requests').select('id,buyer_name,buyer_phone,recipient_name,recipient_phone,amount,message,status,gift_code,expires_at,manager_note,created_at').order('created_at',{ascending:false}).limit(300);
+ if(error){box.textContent=error.message;return;}
+ const labels={pending:'در انتظار پرداخت',paid:'پرداخت تأیید شده',issued:'کد صادر شده',rejected:'رد شده',cancelled:'لغو شده'};
+ box.innerHTML=(data||[]).length?data.map(x=>'<article class="item"><b>کارت هدیه '+fa(x.amount)+' تومان</b> · <span class="status">'+labels[x.status]+'</span><div>خریدار: '+esc(x.buyer_name)+' · '+esc(x.buyer_phone)+'</div><div>گیرنده: '+esc(x.recipient_name)+' · '+esc(x.recipient_phone)+'</div><div class="muted">'+new Date(x.created_at).toLocaleString('fa-IR')+' · '+esc(x.message||'بدون پیام')+'</div>'+(x.gift_code?'<p>کد هدیه: <b dir="ltr">'+esc(x.gift_code)+'</b> · اعتبار تا '+new Date(x.expires_at).toLocaleDateString('fa-IR')+'</p>':'')+'<label>یادداشت مدیر<input data-gift-note="'+x.id+'" maxlength="500" value="'+esc(x.manager_note||'')+'" placeholder="یادداشت داخلی"></label>'+(x.status==='pending'?'<button class="btn" data-gift-paid="'+x.id+'">تأیید دریافت وجه</button>':'')+(x.status==='paid'?'<button class="btn" data-gift-issue="'+x.id+'">صدور کد هدیه</button>':'')+'<button class="btn alt" data-gift-note-save="'+x.id+'">ذخیره یادداشت</button></article>').join(''):'درخواست کارت هدیه ثبت نشده است.';
+ box.onclick=async e=>{
+  const paid=e.target.closest('[data-gift-paid]'),issue=e.target.closest('[data-gift-issue]'),save=e.target.closest('[data-gift-note-save]');
+  if(paid){if(!confirm('دریافت وجه این کارت هدیه واقعاً تأیید شده است؟'))return;paid.disabled=true;const id=paid.dataset.giftPaid,note=box.querySelector('[data-gift-note="'+id+'"]').value.trim();const {error}=await db.from('gift_card_requests').update({status:'paid',manager_note:note,updated_at:new Date().toISOString()}).eq('id',id).eq('status','pending');if(error){msg('rtGiftMsg','تأیید پرداخت ناموفق بود: '+error.message);paid.disabled=false;return;}msg('rtGiftMsg','پرداخت تأیید شد؛ اکنون می‌توانید کد را صادر کنید.',true);await loadGiftCards();}
+  if(issue){if(!confirm('پس از تأیید پرداخت، کد یک‌بارمصرف کارت هدیه برای گیرنده صادر شود؟'))return;issue.disabled=true;const {data,error}=await db.rpc('admin_issue_gift_card',{p_request_id:issue.dataset.giftIssue,p_expires_days:180});if(error){msg('rtGiftMsg','صدور کد ناموفق بود: '+error.message);issue.disabled=false;return;}msg('rtGiftMsg','کد هدیه صادر شد: '+data.gift_code+' · برای شماره '+data.recipient_phone,true);await loadGiftCards();}
+  if(save){const id=save.dataset.giftNoteSave,note=box.querySelector('[data-gift-note="'+id+'"]').value.trim();save.disabled=true;const {error}=await db.from('gift_card_requests').update({manager_note:note,updated_at:new Date().toISOString()}).eq('id',id);save.disabled=false;if(error){msg('rtGiftMsg','ذخیره یادداشت ناموفق بود: '+error.message);return;}msg('rtGiftMsg','یادداشت ذخیره شد.',true);}
+ };
+}
+function mount(){
+ if(db||!window.ramtechAdminClient)return;db=window.ramtechAdminClient;
+ const form=$('rtCompatAdminForm');if(form)form.onsubmit=async e=>{e.preventDefault();const f=new FormData(form),btn=form.querySelector('button');const payload={product_id:f.get('product'),device_type:f.get('type'),brand:String(f.get('brand')||'').trim(),model_name:String(f.get('model')||'').trim(),connection_type:String(f.get('connection')||'').trim()||null,compatibility_note:String(f.get('note')||'').trim()||null,is_active:true};btn.disabled=true;const {error}=await db.from('product_compatibility').insert(payload);btn.disabled=false;if(error){msg('rtCompatAdminMsg','ثبت سازگاری ناموفق بود: '+error.message);return;}form.reset();msg('rtCompatAdminMsg','سازگاری ثبت شد و در جست‌وجوی عمومی قابل نمایش است.',true);await loadCompatibility();};
+ $('rtRefreshCompat')?.addEventListener('click',loadCompatibility);$('rtRefreshReservations')?.addEventListener('click',loadReservations);$('rtRefreshGifts')?.addEventListener('click',loadGiftCards);
+ Promise.all([loadProducts(),loadCompatibility(),loadReservations(),loadGiftCards()]).catch(e=>console.warn('RAM TECH growth admin',e));
+}
+window.addEventListener('ramtech-admin-ready',mount);
+if(window.ramtechAdminClient&&!$('workspace')?.classList.contains('hidden'))mount();
+})();
