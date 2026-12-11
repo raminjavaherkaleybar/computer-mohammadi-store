@@ -30,3 +30,21 @@ body img[loading="lazy"]{
  html{scroll-behavior:auto!important}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Defer layout and paint work for large sections outside the initial viewport. */
+@supports (content-visibility:auto){
+ body main>section:not(:first-child),
+ body main>.section:not(:first-child),
+ body .rt-below-fold,
+ body #recentlyViewed,
+ body #faq,
+ body #shipping-payment,
+ body #benefits,
+ body #reviews,
+ body #specialOffers{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 560px;
+ }
+}
+html{scroll-padding-top:88px}
+img{decoding:async}
