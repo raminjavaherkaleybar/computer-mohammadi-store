@@ -1,0 +1,83 @@
+/* RAM TECH — clean header contact actions: phone + support, no dark panel */
+html body header .rt-brand-contact,
+html body header .rt-brand-contact *{
+ background:transparent!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ border-radius:0!important;
+}
+html body header .rt-brand-contact{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-self:start!important;
+ gap:5px!important;
+ padding:0!important;
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+}
+html body header .rt-brand-contact-actions{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ gap:14px!important;
+}
+html body header .rt-brand-contact-actions a{
+ display:inline-flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:5px!important;
+ padding:2px 0!important;
+ margin:0!important;
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+ text-decoration:none!important;
+ font-size:12px!important;
+ font-weight:750!important;
+ line-height:1.5!important;
+ white-space:nowrap!important;
+}
+html body header .rt-brand-contact-actions a strong{
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+ font-size:13px!important;
+ font-weight:900!important;
+ direction:ltr!important;
+}
+html body header .rt-brand-contact-actions .rt-contact-icon{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:20px!important;
+ height:20px!important;
+ font-size:16px!important;
+ line-height:1!important;
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+}
+html body header .rt-brand-contact .rt-brand-manager{
+ display:block!important;
+ color:#202a35!important;
+ -webkit-text-fill-color:#202a35!important;
+ font-size:10.5px!important;
+ font-weight:700!important;
+ line-height:1.6!important;
+ white-space:normal!important;
+}
+html body header .rt-brand-contact-actions a:hover,
+html body header .rt-brand-contact-actions a:focus-visible{
+ color:#80612f!important;
+ -webkit-text-fill-color:#80612f!important;
+ text-decoration:underline!important;
+}
+@media(max-width:680px){
+ html body header .rt-brand-contact{gap:3px!important;min-width:0!important}
+ html body header .rt-brand-contact-actions{gap:9px!important}
+ html body header .rt-brand-contact-actions a{font-size:11px!important;gap:4px!important}
+ html body header .rt-brand-contact-actions a strong{font-size:12px!important}
+ html body header .rt-brand-contact .rt-brand-manager{font-size:9.5px!important}
+ html body header .rt-brand-contact-actions .rt-contact-icon{width:17px!important;height:17px!important;font-size:14px!important}
+}
