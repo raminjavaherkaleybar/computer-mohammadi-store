@@ -10,6 +10,8 @@ const required = [
   'assets/ramtech-growth-completion.js',
   'assets/ramtech-customer-engagement-stage6.js',
   'assets/ramtech-smart-commerce-dec11.js',
+  'supabase/functions/create-store-order/index.ts',
+  'supabase/migrations/20261211140445_add_ramtech_turnstile_secret_access.sql',
   'sw.js', 'manifest.webmanifest', 'CNAME'
 ];
 let passed = 0;
@@ -68,5 +70,17 @@ passed += htmlFiles.length;
 assert.match(index, /پرداخت آنلاین فعال نیست|پیش از تأیید فروشگاه وجهی واریز نکنید|هماهنگی پیش از پرداخت/,
   'Manual-payment and pre-confirmation messaging must remain visible in the storefront');
 passed++;
+
+
+const orderFunction = fs.readFileSync(path.join(root, 'supabase/functions/create-store-order/index.ts'), 'utf8');
+assert.match(index, /class="cf-turnstile"/, 'Checkout must render the Turnstile widget');
+assert.match(index, /data-action="ramtech_order"/, 'Checkout widget must use the expected action');
+assert.match(index, /turnstile_token:turnstileToken/, 'Checkout must send the verification token');
+assert.ok(orderFunction.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify'), 'Order function must validate Turnstile server-side');
+assert.match(orderFunction, /get_ramtech_turnstile_secret/, 'Order function must retrieve its secret from the restricted Vault accessor');
+assert.ok(orderFunction.includes('verification.hostname !== "ramtak.ir"'), 'Order function must validate the widget hostname');
+assert.ok(orderFunction.includes('verification.action !== "ramtech_order"'), 'Order function must validate the widget action');
+assert.doesNotMatch(orderFunction, /0x4AAAAAAGq3ESgaA1aHeu9o/, 'Secret credentials must never be committed to source');
+passed += 8;
 
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);
