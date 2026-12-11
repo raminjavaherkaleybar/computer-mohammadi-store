@@ -548,6 +548,27 @@ function renderCompareBar(){const chosen=compareIds.map(id=>products.find(p=>Str
 function openCompare(){const chosen=compareIds.map(id=>products.find(p=>String(p.id)===id)).filter(Boolean);if(chosen.length<2)return;const rows=[["قیمت",p=>fa(p.price)+" تومان"],["دسته‌بندی",p=>p.label],["موجودی",p=>fa(p.stock_quantity)+" عدد"],["کد کالا",p=>p.sku||"ثبت نشده"],["ضمانت",p=>p.warranty||"ثبت نشده"],["مشخصات فنی",p=>p.technical_specs&&Object.keys(p.technical_specs).length?Object.entries(p.technical_specs).map(([k,v])=>k+": "+v).join("، "):"ثبت نشده"],["توضیحات",p=>p.description||"ثبت نشده"]];$("compareContent").innerHTML='<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>مشخصات</th>'+chosen.map(p=>'<th>'+safe(p.name)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(([label,get])=>'<tr><th>'+label+'</th>'+chosen.map(p=>'<td>'+safe(get(p))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';$("compareModal").classList.add("open");}
 function closeCompare(){$("compareModal").classList.remove("open");}
 
+function rememberRecentlyViewed(id){
+ const key="ramtechRecentlyViewed";
+ try{
+  const raw=localStorage.getItem(key)||"[]";
+  let ids=JSON.parse(raw);
+  if(!Array.isArray(ids))ids=[];
+  ids=ids.filter(x=>String(x)!==String(id));
+  ids.unshift(String(id));
+  localStorage.setItem(key,JSON.stringify(ids.slice(0,12)));
+ }catch(e){console.warn("RAMTECH recent history unavailable",e);}
+}
+document.addEventListener("click",event=>{
+ const link=event.target.closest("a[href]");
+ if(!link)return;
+ try{
+  const url=new URL(link.href,location.href);
+  const id=url.searchParams.get("product")||url.searchParams.get("id");
+  if(id)rememberRecentlyViewed(id);
+ }catch(e){}
+},true);
+
 function renderRecentlyViewed(){
  const section=$("recentlyViewed"),grid=$("recentlyViewedGrid");
  if(!section||!grid)return;
@@ -839,7 +860,7 @@ function resetHomeSEO(){
  const old=document.getElementById('productSeoSchema');if(old)old.remove();
 }
 
-function openProductDetails(id){window.RamTechCurrentDetailProductId=String(id);
+function openProductDetails(id){rememberRecentlyViewed(id);window.RamTechCurrentDetailProductId=String(id);
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
  updateProductSEO(p);
  const detailSrc=(typeof p.image_url==="string"&&(storeImageUrl(p.image_url.trim(),p).startsWith("https://")||storeImageUrl(p.image_url.trim(),p).startsWith("http://")))?storeImageUrl(p.image_url.trim(),p):productImageFor(p);const image='<div class="detail-image-wrap"><img crossorigin="anonymous" class="detail-image" src="'+safe(detailSrc)+'" alt="'+safe(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="emoji image-fallback" style="display:none"> '+productEmojiFor(p)+' </span></div>';
