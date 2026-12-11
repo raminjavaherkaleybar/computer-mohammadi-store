@@ -1105,3 +1105,27 @@ header nav .navlinks a{padding:7px 9px!important;font-size:10px!important;border
  box-shadow:none!important;
  filter:none!important;
 }
+
+
+/* RAM TECH — remove decorative/duplicate image layer from featured New Arrivals visual */
+#newArrivals .rt-featured-visual{
+ background:#edf0f3!important;
+ background-image:none!important;
+}
+#newArrivals .rt-featured-visual::before,
+#newArrivals .rt-featured-visual::after,
+#newArrivals .rt-featured-visual .rt-image-glow{
+ content:none!important;
+ display:none!important;
+ background:none!important;
+ opacity:0!important;
+}
+#newArrivals .rt-featured-visual .rt-featured-fallback{
+ display:none!important;
+}
+#newArrivals .rt-featured-visual img{
+ position:relative!important;
+ z-index:1!important;
+ background:transparent!important;
+ filter:none!important;
+}
