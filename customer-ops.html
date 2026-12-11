@@ -34,18 +34,18 @@ async function loadTable(table,target,fields){
  const box=el(target);
  const {data,error}=await db.from(table).select('*').order('created_at',{ascending:false}).limit(100);
  if(error){box.textContent=error.message;return}
- box.innerHTML=data.length?data.map(x=>'<div class="item">'+fields.filter(k=>x[k]!==null&&x[k]!==undefined).map(k=>'<div><b>'+esc(k)+':</b> '+esc(x[k])+'</div>').join('')+'<label>وضعیت</label><select data-status="'+table+':'+x.id+'">'+(table==='wholesale_inquiries'?['new','reviewing','quoted','closed']:['pending','contacted','converted','rejected']).map(v=>'<option '+(x.status===v?'selected':'')+'>'+v+'</option>').join('')+'</select><button class="btn" data-save="'+table+':'+x.id+'">ذخیره وضعیت</button>'+(table==='ramtech_referrals'&&x.status==='converted'&&!x.rewarded_at?'<button class="btn" data-reward="'+x.id+'">ثبت پاداش امتیازی معرف</button>':x.rewarded_at?'<span class="status">پاداش '+esc(x.reward_points)+' امتیاز ثبت شده</span>':'')+'</div>').join(''):'درخواستی ثبت نشده است.';
+ box.innerHTML=data.length?data.map(x=>'<div class="item">'+fields.filter(k=>x[k]!==null&&x[k]!==undefined).map(k=>'<div><b>'+esc(k)+':</b> '+esc(x[k])+'</div>').join('')+'<label>وضعیت</label><select data-status="'+table+':'+x.id+'">'+(table==='wholesale_inquiries'?['new','reviewing','quoted','closed']:['pending','contacted','converted','rejected']).map(v=>'<option '+(x.status===v?'selected':'')+'>'+v+'</option>').join('')+'</select><button class="btn" data-save="'+table+':'+x.id+'">ذخیره وضعیت</button>'+(table==='ramtech_referrals'&&x.status==='converted'&&!x.rewarded_at?'<button class="btn" data-reward="'+x.id+'">ثبت پاداش دوطرفه (معرف و دوست)</button>':x.rewarded_at?'<span class="status">پاداش '+esc(x.reward_points)+' امتیاز ثبت شده</span>':'')+'</div>').join(''):'درخواستی ثبت نشده است.';
  box.onclick=async e=>{
   const reward=e.target.closest('[data-reward]');
   if(reward){
-   const raw=prompt('چند امتیاز به کیف امتیاز معرف اضافه شود؟','100');
+   const raw=prompt('چند امتیاز به هر دو نفر (معرف و دوست) تعلق بگیرد؟','100');
    if(raw===null)return;
    const points=Number(raw);
    if(!Number.isInteger(points)||points<1||points>10000){alert('امتیاز باید عدد صحیح بین ۱ تا ۱۰٬۰۰۰ باشد.');return}
    reward.disabled=true;
    const {data:result,error:rewardError}=await db.rpc('admin_reward_referral',{p_referral_id:reward.dataset.reward,p_points:points});
    if(rewardError){alert('ثبت پاداش انجام نشد: '+rewardError.message);reward.disabled=false;return}
-   alert('پاداش '+points+' امتیازی به کیف امتیاز معرف افزوده شد.');
+   alert('پاداش '+points+' امتیازی برای معرف و دوست او ثبت شد.');
    await loadTable(table,target,fields);
    return;
   }
