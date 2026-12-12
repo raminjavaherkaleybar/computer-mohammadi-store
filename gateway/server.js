@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import { isIP } from "node:net";
+import { timingSafeEqual } from "node:crypto";
 
 const SUPABASE_ORIGIN = "https://fgfeiilkzoajguabzuex.supabase.co";
 const PUBLISHABLE_KEY = "sb_publishable_pJ4jaKNQJA35B1kYmrtxWw_zPSuMMRB";
@@ -23,6 +24,8 @@ const rate = new Map();
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 120;
 const MAX_BODY_BYTES = 12 * 1024 * 1024;
+const RUBIKA_PROXY_SECRET = process.env.RAMTECH_RUBIKA_PROXY_SECRET || "";
+const RUBIKA_METHODS = new Set(["getFile", "getUpdates", "requestSendFile", "sendFile", "sendMessage", "updateBotEndpoints"]);
 
 function send(res, status, payload, cors = {}) {
   const headers = {
@@ -86,6 +89,50 @@ const server = createServer(async (req, res) => {
   const requestUrl = new URL(req.url || "/", "http://localhost");
   if (requestUrl.pathname === "/health" && req.method === "GET") {
     return send(res, 200, { ok: true, service: "ramtech-supabase-gateway" });
+  }
+
+  // Private server-to-server Rubika API relay. Never expose this route to browsers.
+  if (requestUrl.pathname.startsWith("/rubika-proxy/")) {
+    if (req.method !== "POST" || req.headers.origin) {
+      return send(res, req.method === "POST" ? 403 : 405, { error: "Not allowed" });
+    }
+    if (!RUBIKA_PROXY_SECRET) return send(res, 503, { error: "Rubika relay is not configured" });
+    const suppliedSecret = Buffer.from(String(req.headers["x-ramtech-rubika-proxy-secret"] || ""));
+    const expectedSecret = Buffer.from(RUBIKA_PROXY_SECRET);
+    if (suppliedSecret.length !== expectedSecret.length || !timingSafeEqual(suppliedSecret, expectedSecret)) {
+      return send(res, 401, { error: "Unauthorized" });
+    }
+    const method = requestUrl.pathname.slice("/rubika-proxy/".length);
+    if (!RUBIKA_METHODS.has(method) || method.includes("/")) {
+      return send(res, 404, { error: "Rubika method not allowed" });
+    }
+    const ip = getClientIp(req);
+    if (!rateLimit(ip)) return send(res, 429, { error: "Too many requests; retry shortly" });
+    try {
+      const rawBody = await readBody(req);
+      const input = JSON.parse(rawBody?.toString("utf8") || "{}");
+      const token = typeof input.token === "string" ? input.token : "";
+      const payload = input.payload && typeof input.payload === "object" && !Array.isArray(input.payload) ? input.payload : null;
+      if (!token || token.length > 512 || !payload) return send(res, 400, { error: "Invalid relay request" });
+      const upstream = await fetch("https://botapi.rubika.ir/v3/" + encodeURIComponent(token) + "/" + method, {
+        method: "POST",
+        headers: { "content-type": "application/json", "accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(30_000)
+      });
+      const responseText = await upstream.text();
+      res.writeHead(upstream.status, {
+        "content-type": upstream.headers.get("content-type") || "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      });
+      res.end(responseText);
+      console.info("rubika_relay", method, upstream.status);
+      return;
+    } catch (error) {
+      console.error("rubika_relay_error", method, error?.message || String(error));
+      return send(res, error.status || 502, { error: "Rubika upstream connection failed" });
+    }
   }
 
   // Serve the pinned Supabase browser SDK through this gateway.
