@@ -1,0 +1,209 @@
+/* RAM TECH — real retail homepage composition, Dec 12 2026.
+   Layout/presentation only. No checkout, payment, Rubika, order, or API behavior. */
+:root{
+  --rt-retail-ink:#202833;
+  --rt-retail-muted:#687586;
+  --rt-retail-line:#dce2e8;
+  --rt-retail-gold:#c9aa68;
+  --rt-retail-dark:#171c24;
+}
+main{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(18px,2.2vw,30px);
+  padding-bottom:clamp(24px,4vw,52px);
+}
+main>.catalog-search-wrap{order:1;margin:18px auto 0!important;width:min(1160px,92%)}
+main>.rt-showcase{order:2;margin-top:0!important}
+main>.rt-quick-links-market{order:3}
+main>#categories{order:4}
+main>#newArrivals{order:5}
+main>#recentlyViewed{order:6}
+main>#specialOffers{order:7}
+main>#products{order:8}
+main>section[aria-labelledby="ramtech-category-directory"]{order:9}
+main>section[aria-labelledby="ramtech-product-directory"]{order:10}
+main>#shipping-payment{order:11}
+main>#customer-reviews{order:12}
+main>#faq{order:13}
+main>.catalog-search-wrap .catalog-search{
+  min-height:58px!important;
+  border:1px solid #cbd3dc!important;
+  border-radius:15px!important;
+  box-shadow:0 9px 26px rgba(31,43,57,.075)!important;
+}
+main>.catalog-search-wrap .catalog-search input{font-size:15px!important}
+main>.catalog-search-wrap .smart-search-hint{display:block;margin-top:6px}
+.rt-showcase{
+  width:min(1160px,92%);
+  padding:0!important;
+}
+.rt-showcase .rt-slider{
+  overflow:hidden;
+  min-height:clamp(290px,31vw,390px);
+  border:1px solid rgba(201,170,104,.76)!important;
+  border-radius:25px!important;
+  background:
+    radial-gradient(ellipse at 78% 40%,rgba(215,221,228,.19),transparent 34%),
+    linear-gradient(115deg,#11161d 0%,#29313b 55%,#171c24 100%)!important;
+  box-shadow:0 22px 48px rgba(19,27,37,.19),inset 0 1px rgba(255,255,255,.1)!important;
+}
+.rt-showcase .rt-slide{
+  min-height:clamp(290px,31vw,390px);
+  padding:clamp(24px,5vw,62px)!important;
+  grid-template-columns:minmax(0,1fr) minmax(230px,.82fr)!important;
+  gap:clamp(16px,4vw,54px)!important;
+}
+.rt-showcase .rt-slide-copy{max-width:580px;align-self:center}
+.rt-showcase .rt-slide-logo{width:clamp(110px,15vw,165px);max-height:54px;object-fit:contain;object-position:right center;margin-bottom:14px}
+.rt-showcase .rt-slide-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 11px;border:1px solid rgba(234,216,173,.35);
+  border-radius:99px;background:rgba(255,255,255,.055);
+  color:#ead8ad!important;font-size:12px;font-weight:800;
+}
+.rt-showcase .rt-slide-copy h1,.rt-showcase .rt-slide-copy h2{
+  margin:12px 0 8px!important;color:#fff!important;
+  font-size:clamp(27px,4vw,43px)!important;line-height:1.45!important;
+  letter-spacing:-.6px;text-wrap:balance;
+}
+.rt-showcase .rt-slide-copy p{max-width:470px;color:#d6dde5!important;font-size:clamp(14px,1.5vw,17px)!important;line-height:2}
+.rt-showcase .rt-slide-copy>a{
+  display:inline-flex;align-items:center;gap:12px;margin-top:14px;
+  padding:11px 19px;border:1px solid #ead8ad;border-radius:11px;
+  background:linear-gradient(130deg,#f0e1bd,#c9aa68 65%,#a98749);
+  color:#24221c!important;font-weight:900;text-decoration:none;
+  box-shadow:0 8px 20px #0003;
+}
+.rt-showcase .rt-slide-visual{
+  min-height:220px;max-height:290px;padding:16px!important;
+  border:1px solid rgba(215,221,228,.28);border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px rgba(255,255,255,.13),0 18px 35px #0002;
+}
+.rt-showcase .rt-slide-visual img{max-width:100%;max-height:250px;object-fit:contain;filter:drop-shadow(0 16px 16px #0005)}
+.rt-showcase .rt-slider-arrow{
+  width:42px;height:42px;border:1px solid #ead8ad88;border-radius:50%;
+  background:#10151dcc;color:#f0dfb8;font-size:27px;
+}
+.rt-showcase .rt-slider-dots button{width:8px;height:8px;border:1px solid #ead8ad;background:#ffffff55}
+.rt-showcase .rt-slider-dots button.is-active{width:25px;border-radius:10px;background:#ead8ad}
+.rt-showcase .rt-slider-progress{background:#ffffff20}
+.rt-showcase .rt-slider-progress span{background:#d9bd7b}
+.rt-quick-links-market{
+  width:min(1160px,92%);display:flex;align-items:center;justify-content:flex-start;
+  flex-wrap:wrap;gap:9px;padding:12px 14px!important;
+  border:1px solid var(--rt-retail-line);border-radius:15px;
+  background:linear-gradient(145deg,#fff,#f3f5f7);
+  box-shadow:0 7px 20px rgba(29,40,53,.045);
+}
+.rt-quick-links-market>a{
+  display:inline-flex;align-items:center;min-height:37px;
+  padding:8px 13px!important;border:1px solid #dce2e8;border-radius:9px!important;
+  background:#fff!important;color:#354253!important;font-size:12px!important;font-weight:800;
+}
+.rt-quick-links-market>a:hover{border-color:var(--rt-retail-gold);color:#775b2c!important}
+#ramtech-live-usd-widget{
+  flex:1 1 290px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-width:260px;padding:8px 12px;border:1px solid #e3e7ec;border-radius:10px;
+  background:#f8f9fa;
+}
+#ramtech-live-usd-widget .rt-usd-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ramtech-live-usd-widget .rt-usd-label{font-size:11px;color:#687586}
+#ramtech-live-usd-widget .rt-usd-value{font-size:13px;color:#34404d}
+#ramtech-live-usd-widget .rt-usd-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px}
+main>#categories .section-head{margin-bottom:13px}
+#categoryGrid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:13px!important;
+}
+#categoryGrid>*{
+  min-height:120px;padding:17px!important;border-radius:15px!important;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+#newArrivals,#recentlyViewed,#specialOffers,#products,#shipping-payment,#customer-reviews,#faq{
+  scroll-margin-top:110px;
+}
+#newArrivals,#recentlyViewed,#specialOffers,#products,#shipping-payment,#customer-reviews,#faq{
+  width:min(1160px,92%);
+}
+#newArrivals{padding:clamp(17px,2.5vw,28px)!important}
+#newArrivals .rt-motion-heading{margin-bottom:16px}
+#newArrivals .rt-featured-stage{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);
+  align-items:center;gap:24px;min-height:270px;padding:clamp(20px,3vw,34px)!important;
+}
+#newArrivals .rt-featured-copy h3{font-size:clamp(20px,2.5vw,29px)}
+#newArrivals .rt-featured-visual{min-height:220px;max-height:270px}
+#products{padding-top:clamp(12px,2vw,22px)}
+#products>.section-head{margin-bottom:14px}
+#products>.section-head h2{font-size:clamp(23px,2.5vw,30px)}
+#products .toolbar{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;gap:12px;padding:13px!important;
+  border:1px solid #dce2e8;border-radius:14px;
+}
+#products .filters{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+#products .stock-only-control,#products .sort{
+  min-height:42px;padding:8px 11px;border:1px solid #d5dce4;border-radius:9px;
+  background:#fff;color:#354253;font-size:12px;
+}
+#products .rt-price-filter{
+  display:flex;align-items:end;gap:12px!important;
+  border:1px solid #dce2e8!important;border-radius:13px!important;
+  background:#f7f8fa!important;
+}
+#products .rt-price-filter label{color:#566273}
+#products .rt-price-filter input{min-height:40px}
+#productGrid{gap:15px!important}
+#productGrid .product{border-radius:15px!important}
+#shipping-payment,#customer-reviews,#faq{padding:clamp(18px,2.8vw,30px)!important;border-radius:18px!important}
+#shipping-payment .rt-guide-grid{gap:12px}
+#shipping-payment .rt-guide-grid article{border-radius:13px}
+#faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#faq details{margin:0;border:1px solid #dce2e8;border-radius:12px;background:#fff;padding:13px 15px}
+#faq details[open]{border-color:#c9aa68}
+@media(max-width:900px){
+ #categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #products .toolbar{grid-template-columns:1fr 1fr}
+ #products .filters{grid-column:1/-1}
+ #newArrivals .rt-featured-stage{grid-template-columns:minmax(0,1fr) minmax(200px,.7fr)}
+}
+@media(max-width:650px){
+ main{gap:16px}
+ main>.catalog-search-wrap{margin-top:12px!important}
+ .rt-showcase .rt-slider,.rt-showcase .rt-slide{min-height:330px}
+ .rt-showcase .rt-slide{grid-template-columns:minmax(0,1fr) minmax(105px,.58fr)!important;gap:10px!important;padding:18px 15px!important}
+ .rt-showcase .rt-slide-logo{width:105px;max-height:38px;margin-bottom:9px}
+ .rt-showcase .rt-slide-kicker{font-size:10px;padding:4px 8px}
+ .rt-showcase .rt-slide-copy h1,.rt-showcase .rt-slide-copy h2{font-size:clamp(20px,5.6vw,27px)!important;line-height:1.5!important}
+ .rt-showcase .rt-slide-copy p{font-size:12px!important;line-height:1.8}
+ .rt-showcase .rt-slide-copy>a{padding:9px 11px;font-size:11px;gap:7px}
+ .rt-showcase .rt-slide-visual{min-height:155px;max-height:200px;padding:8px!important}
+ .rt-showcase .rt-slide-visual img{max-height:175px}
+ .rt-showcase .rt-slider-arrow{width:32px;height:32px;font-size:21px}
+ .rt-quick-links-market{padding:9px!important;gap:7px}
+ .rt-quick-links-market>a{flex:1 1 auto;justify-content:center;font-size:11px!important}
+ #ramtech-live-usd-widget{flex-basis:100%;min-width:0;display:block}
+ #ramtech-live-usd-widget .rt-usd-meta{margin-top:5px}
+ #categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #categoryGrid>*{min-height:100px;padding:12px!important}
+ #newArrivals .rt-featured-stage{grid-template-columns:1fr;gap:13px}
+ #newArrivals .rt-featured-visual{grid-row:1;min-height:175px;max-height:210px}
+ #products .toolbar{grid-template-columns:1fr}
+ #products .filters{grid-column:auto}
+ #products .stock-only-control,#products .sort{width:100%}
+ #products .rt-price-filter{display:grid!important;grid-template-columns:1fr 1fr;align-items:end}
+ #products .rt-price-filter>strong,#products .rt-price-filter>small{grid-column:1/-1}
+ #products .rt-price-filter label{min-width:0}
+ #products .rt-price-filter input{width:100%!important;max-width:100%!important}
+ #faq .faq-list{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+ .rt-showcase .rt-slide{grid-template-columns:minmax(0,1fr) 104px!important;padding:14px 11px!important}
+ .rt-showcase .rt-slide-copy h1,.rt-showcase .rt-slide-copy h2{font-size:19px!important}
+ .rt-showcase .rt-slide-visual{min-height:135px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rt-showcase *,#categoryGrid>*{transition:none!important;animation:none!important}
+}
