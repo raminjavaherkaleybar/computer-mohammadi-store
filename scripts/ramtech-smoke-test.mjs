@@ -140,4 +140,16 @@ assert.match(premiumRetail, /#productGrid \.product\{\s*display:flex;flex-direct
 assert.match(premiumRetail, /focus-visible/, 'Keyboard focus must remain clearly visible in the new storefront');
 passed += 13;
 
+
+if (process.env.RAMTECH_PREVIEW === '1') {
+  assert.match(index, /name="robots" content="noindex,nofollow,noarchive"/i, 'Preview must remain excluded from search indexing');
+  assert.match(index, /<link rel="canonical" href="https:\/\/ramtech-premium-preview\.onrender\.com\/">/, 'Preview canonical must not point at production');
+  assert.match(index, /<meta property="og:url" content="https:\/\/ramtech-premium-preview\.onrender\.com\/">/, 'Preview Open Graph URL must not point at production');
+  assert.match(index, /id="ramtech-preview-notice"/, 'Preview-only notice must be visible in the document');
+  assert.match(index, /id="ramtech-preview-guard"/, 'Preview-only order guard must be installed');
+  assert.match(index, /e\.target\.id==='checkoutForm'/, 'Preview must block checkout form submission in capture phase');
+  assert.match(index, /button\.disabled=true/, 'Preview must disable the order-submit button');
+  passed += 7;
+}
+
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);
