@@ -923,8 +923,8 @@ Deno.serve(async (req: Request) => {
       }
     }
     // Direct Rubika webhook delivery for the dedicated RAM TECH bot.
-    if (body?.update || body?.new_message || body?.message || body?.inline_message || body?.started_bot || body?.data?.update || body?.data?.inline_message) {
-      console.log("RAMTECH_WEBHOOK_RECEIVED", JSON.stringify({keys:Object.keys(body||{}),updateType:body?.update?.type??body?.data?.update?.type??null,hasInline:!!(body?.inline_message??body?.data?.inline_message),hasNewMessage:!!(body?.update?.new_message??body?.new_message)}));
+    if (body?.update || body?.new_message || body?.message || body?.inline_message || body?.started_bot || body?.data?.update || body?.data?.new_message || body?.data?.message || body?.data?.inline_message || body?.data?.started_bot || body?.type === "NewMessage" || body?.type === "StartedBot" || body?.type === "ReceiveQuery" || body?.data?.type === "NewMessage" || body?.data?.type === "StartedBot" || body?.data?.type === "ReceiveQuery") {
+      console.log("RAMTECH_WEBHOOK_RECEIVED", JSON.stringify({keys:Object.keys(body||{}),rootType:body?.type??body?.data?.type??null,updateType:body?.update?.type??body?.data?.update?.type??null,hasInline:!!(body?.inline_message??body?.data?.inline_message),hasNewMessage:!!(body?.update?.new_message??body?.new_message??body?.data?.new_message),hasStarted:!!(body?.started_bot??body?.data?.started_bot)}));
       if (!BOT_TOKEN) throw new Error("Rubika token missing");
       const url = Deno.env.get("SUPABASE_URL"), key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
       if (!url || !key) throw new Error("Server configuration missing");
