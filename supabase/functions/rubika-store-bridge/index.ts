@@ -22,7 +22,12 @@ async function rubika(method:string, body:Record<string,unknown>, options:{timeo
  let j:any={};
  for(let attempt=0;attempt<maxAttempts;attempt++){
   try{
-   r=await fetch(`https://botapi.rubika.ir/v3/${BOT_TOKEN}/${method}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(timeoutMs)});
+   const proxySecret=Deno.env.get("RAMTECH_RUBIKA_PROXY_SECRET")||"";
+   if(proxySecret){
+    r=await fetch("https://ramtech-supabase-gateway.onrender.com/rubika-proxy/"+encodeURIComponent(method),{method:"POST",headers:{"Content-Type":"application/json","x-ramtech-rubika-proxy-secret":proxySecret},body:JSON.stringify({token:BOT_TOKEN,payload:body}),signal:AbortSignal.timeout(timeoutMs)});
+   }else{
+    r=await fetch(`https://botapi.rubika.ir/v3/${BOT_TOKEN}/${method}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(timeoutMs)});
+   }
   }catch(e){throw new Error("Rubika "+method+" request timed out or failed after "+timeoutMs+"ms: "+(e instanceof Error?e.message:String(e)).slice(0,220));}
   responseText=await r.text();j={};try{j=JSON.parse(responseText)}catch{j={raw:responseText.slice(0,300)}}
   if(r.ok&&j.status==="OK")return j;
