@@ -9,6 +9,7 @@ const required = [
   'assets/products/keyboard-usb.svg', 'assets/products/mouse-usb.svg',
   'assets/ramtech-growth-completion.js',
   'assets/ramtech-taste-royal-silver-dec12.css',
+  'assets/ramtech-taste-product-experience-dec12.css',
   'assets/ramtech-customer-engagement-stage6.js',
   'assets/ramtech-smart-commerce-dec11.js',
   'supabase/functions/create-store-order/index.ts',
@@ -40,12 +41,17 @@ passed++;
 
 const tasteCss = fs.readFileSync(path.join(root, 'assets/ramtech-taste-royal-silver-dec12.css'), 'utf8');
 assert.match(index, /ramtech-taste-royal-silver-dec12\.css\?v=1/, 'Taste visual layer must be loaded after existing storefront styles');
+const productTasteCss = fs.readFileSync(path.join(root, 'assets/ramtech-taste-product-experience-dec12.css'), 'utf8');
+assert.match(index, /ramtech-taste-product-experience-dec12\\.css\\?v=1/);
+assert.match(fs.readFileSync(path.join(root, 'product.html'), 'utf8'), /ramtech-taste-product-experience-dec12\\.css\\?v=1/);
+assert.match(productTasteCss, /#productGrid \.product \.product-actions/);
+assert.match(productTasteCss, /prefers-reduced-motion/);
 assert.match(tasteCss, /--rt-taste-graphite/);
 assert.match(tasteCss, /--rt-taste-silver/);
 assert.match(tasteCss, /--rt-taste-gold/);
 assert.match(tasteCss, /prefers-reduced-motion/);
 assert.doesNotMatch(tasteCss, /#productGrid\s*\{[^}]*display\s*:\s*none/i, 'Taste layer must not hide the product catalog');
-passed += 6;
+passed += 10;
 
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 assert.match(sw, /\/rest\/v1\//, 'Service worker must not cache Supabase REST API responses');
