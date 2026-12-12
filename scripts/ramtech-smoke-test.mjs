@@ -9,7 +9,7 @@ const required = [
   'assets/products/keyboard-usb.svg', 'assets/products/mouse-usb.svg',
   'assets/ramtech-growth-completion.js',
   'assets/ramtech-taste-royal-silver-dec12.css',
-  'assets/ramtech-taste-product-experience-dec12.css',
+  'assets/ramtech-taste-product-experience-dec12.css', 'assets/ramtech-product-detail-stage3.css',
   'assets/ramtech-customer-engagement-stage6.js',
   'assets/ramtech-smart-commerce-dec11.js',
   'supabase/functions/create-store-order/index.ts',
@@ -45,6 +45,16 @@ const productTasteCss = fs.readFileSync(path.join(root, 'assets/ramtech-taste-pr
 assert.match(index, /ramtech-taste-product-experience-dec12\.css\?v=1/);
 assert.match(fs.readFileSync(path.join(root, 'product.html'), 'utf8'), /ramtech-taste-product-experience-dec12\.css\?v=1/);
 assert.match(productTasteCss, /#productGrid \.product \.product-actions/);
+const productDetailStage3 = fs.readFileSync(path.join(root, 'assets/ramtech-product-detail-stage3.css'), 'utf8');
+const productPage = fs.readFileSync(path.join(root, 'product.html'), 'utf8');
+assert.match(productPage, /ramtech-product-detail-stage3\\.css\\?v=1/);
+assert.match(productPage, /id=\"viewerPrev\"/);
+assert.match(productPage, /id=\"viewerNext\"/);
+assert.match(productPage, /setGalleryImage\(Number\(b\.dataset\.galleryIndex\)\)/);
+assert.match(productPage, /aria-pressed/);
+assert.match(productPage, /ArrowLeft/);
+assert.match(productDetailStage3, /\.viewer-nav/);
+assert.match(productDetailStage3, /prefers-reduced-motion/);
 assert.match(productTasteCss, /prefers-reduced-motion/);
 assert.match(tasteCss, /--rt-taste-graphite/);
 assert.match(tasteCss, /--rt-taste-silver/);
