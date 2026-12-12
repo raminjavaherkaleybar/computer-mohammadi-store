@@ -130,7 +130,7 @@ const server = createServer(async (req, res) => {
       console.info("rubika_relay", method, upstream.status);
       return;
     } catch (error) {
-      console.error("rubika_relay_error", method, error?.message || String(error));
+      console.error("rubika_relay_error", method, error?.message || String(error), "cause:", error?.cause?.code || error?.cause?.message || "none", "name:", error?.name || "unknown");
       return send(res, error.status || 502, { error: "Rubika upstream connection failed" });
     }
   }
