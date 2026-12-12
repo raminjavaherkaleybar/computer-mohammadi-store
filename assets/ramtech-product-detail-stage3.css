@@ -1,0 +1,27 @@
+/* RAM TECH — Stage 3 dedicated product detail polish.
+   Presentation and gallery navigation only; no commerce, inventory or API changes. */
+body:has(#productCard) .crumb{color:#aeb8c4}
+body:has(#productCard) .card{align-items:start;gap:clamp(18px,3vw,34px)}
+body:has(#productCard) .visual{min-height:clamp(280px,38vw,470px);border:1px solid #d9e0e7;border-radius:20px;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f2f5f8 70%,#e5eaf0 100%);box-shadow:inset 0 1px #fff,0 12px 28px #172b4910}
+body:has(#productCard) .product-gallery{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 0;justify-content:center}
+body:has(#productCard) .product-thumb{width:74px;height:74px;border:1px solid #cbd3dc;border-radius:12px;background:linear-gradient(145deg,#fff,#edf1f5);padding:5px;transition:border-color .18s,box-shadow .18s,transform .18s}
+body:has(#productCard) .product-thumb:hover{transform:translateY(-2px);border-color:#c6a568}
+body:has(#productCard) .product-thumb.active{border:2px solid #c6a568;background:#fff;box-shadow:0 0 0 3px #c6a56824}
+body:has(#productCard) .info{min-width:0;padding:clamp(2px,1vw,10px)}
+body:has(#productCard) .product-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+body:has(#productCard) .meta-item{border-right:2px solid #c6a568;border-radius:5px;padding:6px 9px;background:#f8f9fa}
+body:has(#productCard) .actions{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;width:100%;margin-top:16px}
+body:has(#productCard) .actions button{min-height:48px;border-radius:12px;font-weight:900}
+body:has(#productCard) #addToCart{box-shadow:0 8px 18px #b8955030}
+body:has(#specsPanel) .specs-panel{border:1px solid #c6a568;border-radius:20px;background:radial-gradient(circle at 100% 0,#d8c08a18,transparent 38%),linear-gradient(145deg,#182536,#0c1420);box-shadow:0 16px 38px #0002;padding:clamp(16px,2.5vw,24px)}
+body:has(#specsPanel) .specs-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+body:has(#specsPanel) .spec-row{min-height:48px;align-items:center;border-color:#ffffff20;background:linear-gradient(120deg,#ffffff0d,#ffffff05)}
+body:has(#specsPanel) .spec-row strong{color:#ead39a;max-width:46%;text-align:start}
+body:has(#specsPanel) .spec-row span{color:#f0f2f5;text-align:end}
+.image-viewer{gap:12px;flex-direction:column}
+.viewer-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid #d9bd7b;border-radius:50%;background:#151c27ef;color:#f4dfb1;font-size:32px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:2}
+.viewer-prev{right:clamp(12px,4vw,48px)}.viewer-next{left:clamp(12px,4vw,48px)}
+.viewer-counter{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);padding:4px 11px;border:1px solid #d9bd7b88;border-radius:20px;background:#111827d9;color:#f4dfb1;font-size:11px;font-variant-numeric:tabular-nums}
+.viewer-nav[hidden],.viewer-counter[hidden]{display:none!important}
+@media(max-width:700px){body:has(#productCard) .card{grid-template-columns:minmax(0,1fr);gap:14px}body:has(#productCard) .visual{min-height:260px;max-height:360px}body:has(#productCard) .product-thumb{width:62px;height:62px}body:has(#productCard) .actions{grid-template-columns:1fr}body:has(#specsPanel) .specs-grid{grid-template-columns:1fr}.viewer-nav{width:40px;height:40px;font-size:27px}.viewer-counter{bottom:34px}}
+@media(prefers-reduced-motion:reduce){body:has(#productCard) .product-thumb{transition:none}.viewer-nav{transition:none}}
