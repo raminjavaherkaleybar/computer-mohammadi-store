@@ -27,7 +27,7 @@
 <meta name="theme-color" content="#111827">
 <title>خرید لوازم جانبی موبایل و کامپیوتر | رام‌تک کلیبر</title>
 <meta name="description" content="رام‌تک؛ لوازم جانبی موبایل و کامپیوتر در کلیبر: هندزفری، کابل تایپ‌سی، شارژر موبایل، موس و کیبورد، فلش، رادیو و شارژر فندکی.">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="msvalidate.01" content="A61A332DAA6DD3B4A001C8EBE2A72FDA" />
 <link rel="canonical" href="https://ramtak.ir/">
 <link rel="alternate" hreflang="fa-IR" href="https://ramtak.ir/">
@@ -155,6 +155,7 @@
 </style>
 </head>
 <body class="rt-premium-retail-v1">
+<div id="ramtech-preview-notice" role="status">نسخه پیش‌نمایش رام‌تک · اطلاعات محصولات از فروشگاه خوانده می‌شود؛ ثبت سفارش در این نسخه غیرفعال است.</div>
 <div id="ramtech-install-banner" role="region" aria-label="نصب اپلیکیشن رام‌تک">
  <div class="rib-copy"><span class="rib-icon" aria-hidden="true">📲</span><div><div class="rib-title">اپلیکیشن رام‌تک را نصب کنید</div><div class="rib-sub">دسترسی سریع‌تر؛ مثل یک برنامه روی گوشی شما</div></div></div>
  <div style="display:flex;align-items:center;gap:5px"><button type="button" class="rib-install" id="ramtechInstallButton">نصب رام‌تک</button><button type="button" class="rib-close" id="ramtechInstallClose" aria-label="بستن">×</button></div>
@@ -2097,5 +2098,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script src="assets/ramtech-growth-completion.js?v=4" defer></script>
 <!-- RAM TECH storefront cache refresh: 2026-12-11 -->
+
+
+<style id="ramtech-preview-guard-style">
+#ramtech-preview-notice{position:relative;z-index:10000;padding:9px 14px;text-align:center;background:#382b18;color:#ffe7b0;border-bottom:1px solid #b99452;font:800 12px/1.8 inherit}
+#submitOrder:disabled{opacity:.55!important;cursor:not-allowed!important}
+</style>
+<script id="ramtech-preview-guard">
+(function(){
+  function lockPreviewOrder(){
+    var button=document.getElementById('submitOrder');
+    if(button){button.disabled=true;button.setAttribute('aria-disabled','true');button.textContent='ثبت سفارش در پیش‌نمایش غیرفعال است';}
+  }
+  document.addEventListener('submit',function(e){
+    if(e.target&&e.target.id==='checkoutForm'){
+      e.preventDefault();e.stopImmediatePropagation();
+      var message=document.getElementById('checkoutMessage');
+      if(message)message.textContent='این نسخه فقط برای مشاهده طراحی است؛ ثبت سفارش از سایت اصلی انجام می‌شود.';
+    }
+  },true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lockPreviewOrder,{once:true});
+  else lockPreviewOrder();
+  new MutationObserver(lockPreviewOrder).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 
 </body></html>
