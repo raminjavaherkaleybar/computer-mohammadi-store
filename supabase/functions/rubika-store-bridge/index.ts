@@ -13,16 +13,20 @@ const headers = {
  "Cache-Control":"no-store"
 };
 let BOT_TOKEN = Deno.env.get("RAMTECH_RUBIKA_BOT_TOKEN") || "";
-async function rubika(method:string, body:Record<string,unknown>){
+async function rubika(method:string, body:Record<string,unknown>, options:{timeoutMs?:number;maxAttempts?:number}={}){
  if(!BOT_TOKEN) throw new Error("Rubika token missing");
+ const timeoutMs=Math.max(1000,Math.min(30000,Number(options.timeoutMs||20000)));
+ const maxAttempts=Math.max(1,Math.min(4,Number(options.maxAttempts||4)));
  let r:Response;
  let responseText="";
  let j:any={};
- for(let attempt=0;attempt<4;attempt++){
-  r=await fetch(`https://botapi.rubika.ir/v3/${BOT_TOKEN}/${method}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ for(let attempt=0;attempt<maxAttempts;attempt++){
+  try{
+   r=await fetch(`https://botapi.rubika.ir/v3/${BOT_TOKEN}/${method}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(timeoutMs)});
+  }catch(e){throw new Error("Rubika "+method+" request timed out or failed after "+timeoutMs+"ms: "+(e instanceof Error?e.message:String(e)).slice(0,220));}
   responseText=await r.text();j={};try{j=JSON.parse(responseText)}catch{j={raw:responseText.slice(0,300)}}
   if(r.ok&&j.status==="OK")return j;
-  if(j.status!=="TOO_REQUESTS"||attempt===3)throw new Error("Rubika "+method+" failed: HTTP "+r.status+" "+JSON.stringify(j).slice(0,500));
+  if(j.status!=="TOO_REQUESTS"||attempt===maxAttempts-1)throw new Error("Rubika "+method+" failed: HTTP "+r.status+" "+JSON.stringify(j).slice(0,500));
   await new Promise(resolve=>setTimeout(resolve,[1500,3000,6000,12000][attempt]));
  }
  throw new Error("Rubika "+method+" rate limit retry exhausted");
@@ -633,11 +637,11 @@ async function registerSecureRubikaWebhook(db:any){
  const secretHash=await hashCode(secret);
  const baseUrl=url.endsWith("/")?url.slice(0,-1):url;
  const endpointUrl=baseUrl+"/functions/v1/rubika-store-bridge?hook="+encodeURIComponent(secret);
- const endpointResults:any[]=[];
- for(const endpointType of ["ReceiveUpdate","ReceiveInlineMessage"]){
-  const result=await rubika("updateBotEndpoints",{url:endpointUrl,type:endpointType});
-  endpointResults.push({type:endpointType,status:result?.status??"OK"});
- }
+ const endpointTypes=["ReceiveUpdate","ReceiveInlineMessage"];
+ const endpointResults=await Promise.all(endpointTypes.map(async endpointType=>{
+  const result=await rubika("updateBotEndpoints",{url:endpointUrl,type:endpointType},{timeoutMs:12000,maxAttempts:1});
+  return {type:endpointType,status:result?.status??"OK"};
+ }));
  if(!endpointResults.every(x=>x.status==="OK"))throw new Error("Rubika webhook registration incomplete");
  const {error}=await db.from("rubika_webhook_auth").upsert({id:1,secret_hash:secretHash,updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error)throw error;
