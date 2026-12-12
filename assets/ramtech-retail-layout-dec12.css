@@ -1,5 +1,5 @@
 /* RAM TECH — real retail homepage composition, Dec 12 2026.
-   Layout/presentation only. No checkout, payment, Rubika, order, or API behavior. */
+   Layout and presentation only; existing commerce integrations are outside this stylesheet. */
 :root{
   --rt-retail-ink:#202833;
   --rt-retail-muted:#687586;
