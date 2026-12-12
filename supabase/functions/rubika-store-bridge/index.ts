@@ -215,14 +215,15 @@ async function handleRamtechWebhook(db:any,body:any){
     await sendText(chat,String(linkResult.message||"سفارش شما با موفقیت به روبیکا متصل شد."));
     return true;
   }
+  if(await sendLatestPendingOrderForChat(db,chat))return true;
   await askCustomerPhone(chat);return true;
 }
  if(!m)return false;
  const rawText=String(m?.aux_data?.button_id??m?.button_id??m?.text??m?.data??m?.button_text??m?.callback_data??"").trim();
  const buttonCommands:Record<string,string>={ramtech_products:"محصولات",ramtech_sku:"ارسال کد کالا",ramtech_help:"راهنمای خرید",ramtech_phone:"ارسال شماره من",ramtech_notice_on:"اعلان سفارش روشن",ramtech_notice_off:"اعلان سفارش خاموش",ramtech_marketing_on:"پیام تخفیف روشن",ramtech_marketing_off:"پیام تخفیف خاموش"};
  const txt=(buttonCommands[rawText]||rawText).replace(/^[📱🔎📖🛍️\\s]+/u,"").trim();
- const startParts=txt.trim().split(" ");
- const startCode=startParts[0]==="/start" && /^[a-f0-9]{64}$/i.test(startParts[1]||"") ? startParts[1] : "";
+ const startMatch=txt.trim().match(/^\/start(?:@[A-Za-z0-9_]+)?\s+([a-f0-9]{64})\s*$/i);
+ const startCode=startMatch?.[1]||"";
  if(startCode){
   const baseUrl=Deno.env.get("SUPABASE_URL");
   if(!baseUrl)throw new Error("Supabase URL missing");
@@ -356,7 +357,7 @@ async function handleRamtechWebhook(db:any,body:any){
  const startCommand=startCommandParts[0]||"";
  if(startCommand==="/start"||startCommand.startsWith("/start@")){
   const startCode=startCommandParts[1]||"";
-  if(!startCode){await askCustomerPhone(chat);return true;}
+  if(!startCode){if(await sendLatestPendingOrderForChat(db,chat))return true;await askCustomerPhone(chat);return true;}
   if(!/^[a-f0-9]{64}$/i.test(startCode)){await sendText(chat,"این لینک اتصال معتبر نیست. لطفاً از داخل سفارش سایت، لینک اختصاصی جدید دریافت کنید.");return true;}
   const base=Deno.env.get("SUPABASE_URL");
   if(!base)throw new Error("Supabase URL missing");
