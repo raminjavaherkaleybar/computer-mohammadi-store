@@ -135,6 +135,9 @@ assert.ok(index.includes('در حال حاضر درگاه آنلاین فعال 
 assert.ok(index.includes('id="cartBtn"') && index.includes('id="checkoutForm"'), 'Existing cart/checkout entry points must remain in the homepage');
 assert.ok(fs.readFileSync(path.join(root, 'assets/ramtech-stage12-catalog.js'), 'utf8').includes("querySelector('#products .toolbar')"), 'Dynamic catalog filters must mount inside the product catalog');
 assert.ok(!premiumRetail.includes('#checkout') && !premiumRetail.includes('rubika'), 'Premium retail CSS must not target payment or Rubika integrations');
-passed += 10;
+assert.match(premiumRetail, /#products \.rt-price-filter\{\s*display:none!important/ , 'Legacy duplicate price controls must be visually consolidated while their DOM hooks remain intact');
+assert.match(premiumRetail, /#productGrid \.product\{\s*display:flex;flex-direction:column/, 'Product cards must keep aligned action areas');
+assert.match(premiumRetail, /focus-visible/, 'Keyboard focus must remain clearly visible in the new storefront');
+passed += 13;
 
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);
