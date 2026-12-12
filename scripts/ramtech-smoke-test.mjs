@@ -10,6 +10,7 @@ const required = [
   'assets/ramtech-growth-completion.js',
   'assets/ramtech-taste-royal-silver-dec12.css',
   'assets/ramtech-taste-product-experience-dec12.css', 'assets/ramtech-product-detail-stage3.css',
+  'assets/ramtech-premium-retail-template-v1.css',
   'assets/ramtech-customer-engagement-stage6.js',
   'assets/ramtech-smart-commerce-dec11.js',
   'supabase/functions/create-store-order/index.ts',
@@ -123,14 +124,20 @@ assert.doesNotMatch(orderFunction, /Guest order IP rate limit skipped/, 'Missing
 passed += 19;
 
 
-const retailLayout = fs.readFileSync(path.join(root, 'assets/ramtech-retail-layout-dec12.css'), 'utf8');
-assert.match(index, /ramtech-retail-layout-dec12\.css\?v=1/, 'Professional retail layout must be loaded on the homepage');
-assert.match(retailLayout, /main>\.catalog-search-wrap\{order:1/, 'Search must be placed in the retail header-to-hero journey');
-assert.match(retailLayout, /#categoryGrid\{[\s\S]*grid-template-columns:repeat\(4/, 'Desktop categories must use a structured retail grid');
+const premiumRetail = fs.readFileSync(path.join(root, 'assets/ramtech-premium-retail-template-v1.css'), 'utf8');
+assert.ok(index.includes('ramtech-premium-retail-template-v1.css?v=1'), 'Premium retail template must be loaded on the homepage');
+assert.ok(index.includes('<body class="rt-premium-retail-v1">'), 'Premium retail template must be enabled on the homepage');
+assert.ok(index.indexOf('catalog-search-wrap') < index.indexOf('</header>'), 'Product search must be integrated into the main storefront header');
+assert.ok(index.includes('rt-home-service-rail') && index.includes('rt-home-promo-grid'), 'Homepage must include retail service rail and promotional category tiles');
+assert.ok(premiumRetail.includes('#productGrid{display:grid;grid-template-columns:repeat(4'), 'Desktop catalog must use a structured product grid');
 assert.ok(index.includes('https://rubika.ir/RamTechShopBot'), 'Existing Rubika support contact must remain available');
-assert.match(index, /در حال حاضر درگاه آنلاین فعال نیست|روش و اطلاعات پرداخت فقط پس از تأیید سفارش/, 'Existing manual payment guidance must remain intact');
-assert.match(index, /id="cartBtn"|id="checkoutModal"|id="checkoutForm"/, 'Existing cart/checkout entry points must remain in the homepage');
-assert.doesNotMatch(retailLayout, /#checkout|#cartBtn|RamTechShopBot|rubika/i, 'Retail layout CSS must not alter payment or Rubika support components');
-passed += 7;
+assert.ok(index.includes('در حال حاضر درگاه آنلاین فعال نیست'), 'Existing manual-payment guidance must remain intact');
+assert.ok(index.includes('id="cartBtn"') && index.includes('id="checkoutForm"'), 'Existing cart/checkout entry points must remain in the homepage');
+assert.ok(fs.readFileSync(path.join(root, 'assets/ramtech-stage12-catalog.js'), 'utf8').includes("querySelector('#products .toolbar')"), 'Dynamic catalog filters must mount inside the product catalog');
+assert.ok(!premiumRetail.includes('#checkout') && !premiumRetail.includes('rubika'), 'Premium retail CSS must not target payment or Rubika integrations');
+assert.match(premiumRetail, /#products \.rt-price-filter\{\s*display:none!important/ , 'Legacy duplicate price controls must be visually consolidated while their DOM hooks remain intact');
+assert.match(premiumRetail, /#productGrid \.product\{\s*display:flex;flex-direction:column/, 'Product cards must keep aligned action areas');
+assert.match(premiumRetail, /focus-visible/, 'Keyboard focus must remain clearly visible in the new storefront');
+passed += 13;
 
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);

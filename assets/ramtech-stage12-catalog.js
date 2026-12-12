@@ -4,7 +4,7 @@
 const digits=s=>String(s||'').replace(/[۰-۹٠-٩]/g,c=>{const a='۰۱۲۳۴۵۶۷۸۹',b='٠١٢٣٤٥٦٧٨٩';return String(a.indexOf(c)>=0?a.indexOf(c):b.indexOf(c))});
 const number=s=>Number(digits(s).replace(/[^0-9]/g,''))||0;
 function mount(){
- const grid=document.getElementById('productGrid'),wrap=document.querySelector('.catalog-search-wrap');
+ const grid=document.getElementById('productGrid'),wrap=document.querySelector('#products .toolbar');
  if(!grid||!wrap||document.getElementById('rt12CatalogFilters'))return;
  const box=document.createElement('section');box.id='rt12CatalogFilters';box.className='wrap';box.setAttribute('aria-label','فیلتر و مرتب‌سازی محصولات');
  box.innerHTML='<label>حداقل قیمت (تومان)<input id="rt12MinPrice" type="number" min="0" inputmode="numeric" placeholder="بدون محدودیت"></label><label>حداکثر قیمت (تومان)<input id="rt12MaxPrice" type="number" min="0" inputmode="numeric" placeholder="بدون محدودیت"></label><label>وضعیت موجودی<select id="rt12Stock"><option value="all">همه کالاها</option><option value="available">فقط موجود</option><option value="out">فقط ناموجود</option></select></label><label>مرتب‌سازی<select id="rt12Sort"><option value="default">ترتیب پیش‌فرض فروشگاه</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option><option value="name">نام کالا</option></select></label><div class="rt12-filter-actions"><button type="button" id="rt12Apply">اعمال فیلترها</button><button type="button" id="rt12Reset">پاک‌کردن فیلتر</button></div><output id="rt12Count" aria-live="polite">فیلتر قیمت و موجودی اختیاری است.</output>';
