@@ -197,7 +197,8 @@ async function handleRamtechWebhook(db:any,body:any){
  if(!chat)return false;
  // A StartedBot event is sent when the user first presses Start; answer it too.
  if(!m && started){
-  const startCode=String(started?.start_param??started?.start_payload??started?.payload??u?.start_param??root?.start_param??body?.start_param??"").trim();
+  const startCandidates=[started?.start_param,started?.start_payload,started?.payload,started?.start_id,started?.start_data,u?.start_param,u?.start_payload,u?.start_id,root?.start_param,root?.start_payload,root?.start_id,body?.start_param,body?.start_payload,body?.start_id];
+   const startCode=String(startCandidates.find((v:any)=>/^[a-f0-9]{64}$/i.test(String(v||"").trim()))||"").trim();
   if(/^[a-f0-9]{64}$/i.test(startCode)){
     const baseUrl=Deno.env.get("SUPABASE_URL");
     if(!baseUrl)throw new Error("Supabase URL missing");
@@ -547,6 +548,70 @@ async function handleRamtechWebhook(db:any,body:any){
 
 const digits = (n: number) => new Intl.NumberFormat("fa-IR").format(n);
 const money = (n: unknown) => digits(Number(n || 0)) + " تومان";
+async function sendLatestPendingOrderForChat(db:any,chatId:string):Promise<boolean>{
+  const {data:linkedCustomer,error:customerError}=await db.from("customers")
+    .select("id,full_name,phone,rubika_chat_id").eq("rubika_chat_id",chatId).maybeSingle();
+  if(customerError)throw customerError;
+  if(!linkedCustomer)return false;
+  let order:any=null;
+  const {data:byCustomer,error:orderError}=await db.from("orders").select("*")
+    .eq("customer_id",linkedCustomer.id).eq("status","pending").eq("payment_status","unpaid")
+    .order("created_at",{ascending:false}).limit(1).maybeSingle();
+  if(orderError)throw orderError;
+  order=byCustomer;
+  if(!order&&linkedCustomer.phone){
+    const phone=normalizePhone(linkedCustomer.phone);
+    const variants=[phone,phone.startsWith("0")?"98"+phone.slice(1):phone];
+    const {data:byPhone,error:phoneError}=await db.from("orders").select("*")
+      .in("customer_phone",variants).eq("status","pending").eq("payment_status","unpaid")
+      .order("created_at",{ascending:false}).limit(1).maybeSingle();
+    if(phoneError)throw phoneError;
+    order=byPhone;
+  }
+  if(!order)return false;
+  const {error:sessionError}=await db.from("rubika_receipt_sessions").upsert({
+    chat_id:chatId,order_id:order.id,
+    expires_at:new Date(Date.now()+24*60*60*1000).toISOString(),
+    created_at:new Date().toISOString()
+  },{onConflict:"chat_id"});
+  if(sessionError)throw sessionError;
+  const [{data:items,error:itemsError},{data:pay,error:payError}]=await Promise.all([
+    db.from("order_items").select("product_id,product_name,sku,unit_price,quantity,line_total").eq("order_id",order.id),
+    db.from("store_payment_settings").select("bank_name,card_owner,card_number,payment_instructions").eq("singleton",true).maybeSingle()
+  ]);
+  if(itemsError)throw itemsError;if(payError)throw payError;
+  const rows=await addProductImages(db,items||[]);
+  const productLines=rows.map((it:any,i:number)=>(i+1)+") "+it.product_name+(it.sku?" ("+it.sku+")":"")+
+    "\nتعداد: "+digits(Number(it.quantity))+" | قیمت واحد: "+money(it.unit_price)+" | جمع: "+money(it.line_total)).join("\n\n");
+  const method=order.shipping_method==="tipax"?"تیپاکس":"پست";
+  const message=[
+    "🛒 فروشگاه رام‌تک | کامپیوتر محمدی",
+    "✅ سفارش پرداخت‌نشده شما پیدا شد.",
+    "شماره سفارش: "+digits(Number(order.order_number)),
+    "نام مشتری: "+(linkedCustomer.full_name||order.customer_name||"ثبت نشده"),
+    "",
+    "📦 اقلام سفارش:",
+    productLines||"جزئیات کالا ثبت نشده است.",
+    "",
+    "جمع کالاها: "+money(order.subtotal),
+    "تخفیف: "+money(order.discount),
+    "هزینه ارسال ("+method+"): "+money(order.shipping_fee),
+    "مبلغ نهایی: "+money(order.total),
+    "",
+    "💳 اطلاعات واریز:",
+    "بانک: "+(pay?.bank_name||"ثبت نشده"),
+    "صاحب کارت: "+(pay?.card_owner||"ثبت نشده"),
+    "شماره کارت: "+(pay?.card_number||"ثبت نشده"),
+    "",
+    pay?.payment_instructions||"لطفاً مبلغ نهایی را واریز کنید و تصویر یا فایل رسید را همین‌جا ارسال کنید.",
+    "",
+    "📸 پس از پرداخت، تصویر رسید را همین‌جا بفرستید. پس از بررسی و تأیید مدیر فروشگاه، فاکتور PDF برای شما ارسال می‌شود."
+  ].join("\n");
+  await sendText(chatId,message);
+  await sendProductImages(chatId,rows,"📦 تصویر کالای سفارش");
+  console.log("RAMTECH_PENDING_ORDER_AUTO_SENT",JSON.stringify({order_number:order.order_number,chat_id_suffix:chatId.slice(-6)}));
+  return true;
+}
 function normalizePhone(value: unknown) {
   let n = String(value ?? "").replace(/[^0-9۰-۹٠-٩]/g, "")
     .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
