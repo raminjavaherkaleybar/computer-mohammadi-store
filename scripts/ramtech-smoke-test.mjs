@@ -124,9 +124,9 @@ passed += 19;
 
 
 const retailLayout = fs.readFileSync(path.join(root, 'assets/ramtech-retail-layout-dec12.css'), 'utf8');
-assert.match(index, /ramtech-retail-layout-dec12\\.css\\?v=1/, 'Professional retail layout must be loaded on the homepage');
-assert.match(retailLayout, /main>\\.catalog-search-wrap\\{order:1/, 'Search must be placed in the retail header-to-hero journey');
-assert.match(retailLayout, /#categoryGrid\\{[\\s\\S]*grid-template-columns:repeat\\(4/, 'Desktop categories must use a structured retail grid');
+assert.match(index, /ramtech-retail-layout-dec12\.css\?v=1/, 'Professional retail layout must be loaded on the homepage');
+assert.match(retailLayout, /main>\.catalog-search-wrap\{order:1/, 'Search must be placed in the retail header-to-hero journey');
+assert.match(retailLayout, /#categoryGrid\{[\s\S]*grid-template-columns:repeat\(4/, 'Desktop categories must use a structured retail grid');
 assert.ok(index.includes('https://rubika.ir/RamTechShopBot'), 'Existing Rubika support contact must remain available');
 assert.match(index, /در حال حاضر درگاه آنلاین فعال نیست|روش و اطلاعات پرداخت فقط پس از تأیید سفارش/, 'Existing manual payment guidance must remain intact');
 assert.match(index, /id="cartBtn"|id="checkoutModal"|id="checkoutForm"/, 'Existing cart/checkout entry points must remain in the homepage');
