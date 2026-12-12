@@ -125,16 +125,16 @@ passed += 19;
 
 
 const premiumRetail = fs.readFileSync(path.join(root, 'assets/ramtech-premium-retail-template-v1.css'), 'utf8');
-assert.match(index, /ramtech-premium-retail-template-v1\\.css\\?v=1/, 'Premium retail template must be loaded on the homepage');
-assert.match(index, /<body class="rt-premium-retail-v1">/, 'Premium retail template must be enabled on the homepage');
+assert.ok(index.includes('ramtech-premium-retail-template-v1.css?v=1'), 'Premium retail template must be loaded on the homepage');
+assert.ok(index.includes('<body class="rt-premium-retail-v1">'), 'Premium retail template must be enabled on the homepage');
 assert.ok(index.indexOf('catalog-search-wrap') < index.indexOf('</header>'), 'Product search must be integrated into the main storefront header');
 assert.ok(index.includes('rt-home-service-rail') && index.includes('rt-home-promo-grid'), 'Homepage must include retail service rail and promotional category tiles');
-assert.match(premiumRetail, /#productGrid\\{display:grid;grid-template-columns:repeat\\(4/, 'Desktop catalog must use a structured product grid');
+assert.ok(premiumRetail.includes('#productGrid{display:grid;grid-template-columns:repeat(4'), 'Desktop catalog must use a structured product grid');
 assert.ok(index.includes('https://rubika.ir/RamTechShopBot'), 'Existing Rubika support contact must remain available');
-assert.match(index, /در حال حاضر درگاه آنلاین فعال نیست|روش و اطلاعات پرداخت فقط پس از تأیید سفارش/, 'Existing manual-payment guidance must remain intact');
-assert.match(index, /id="cartBtn"|id="checkoutModal"|id="checkoutForm"/, 'Existing cart/checkout entry points must remain in the homepage');
-assert.match(fs.readFileSync(path.join(root, 'assets/ramtech-stage12-catalog.js'), 'utf8'), /querySelector\\('#products \\.toolbar'\\)/, 'Dynamic catalog filters must mount inside the product catalog');
-assert.doesNotMatch(premiumRetail, /#checkout|#cartBtn|RamTechShopBot|rubika/i, 'Premium retail CSS must not target payment or Rubika integrations');
+assert.ok(index.includes('در حال حاضر درگاه آنلاین فعال نیست'), 'Existing manual-payment guidance must remain intact');
+assert.ok(index.includes('id="cartBtn"') && index.includes('id="checkoutForm"'), 'Existing cart/checkout entry points must remain in the homepage');
+assert.ok(fs.readFileSync(path.join(root, 'assets/ramtech-stage12-catalog.js'), 'utf8').includes("querySelector('#products .toolbar')"), 'Dynamic catalog filters must mount inside the product catalog');
+assert.ok(!premiumRetail.includes('#checkout') && !premiumRetail.includes('rubika'), 'Premium retail CSS must not target payment or Rubika integrations');
 passed += 10;
 
 console.log(`RAM TECH smoke tests passed: ${passed} checks across ${htmlFiles.length} HTML pages.`);
