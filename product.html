@@ -127,6 +127,7 @@ html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{
 .review-stars{color:#f4c95d;letter-spacing:2px}.review-muted{color:#bdc6d3;font-size:12px}.review-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.review-form label{display:block;font-size:12px;color:#e8c477;margin-bottom:5px}.review-form input,.review-form textarea,.review-form select{width:100%;padding:10px;border:1px solid #536174;border-radius:9px;background:#0b1220;color:#fff}.review-form .wide{grid-column:1/-1}.review-form button,.complement-card button{border:0;border-radius:9px;padding:10px 14px;background:linear-gradient(120deg,#d9bd7a,#f3e4bb);color:#30250f;font-weight:800;cursor:pointer}.complement-card img{width:100%;height:115px;object-fit:contain;background:#fff;border-radius:9px}.complement-card strong{display:block;margin:8px 0}.review-status{margin-top:8px;font-size:13px;color:#e8c477}@media(max-width:600px){.review-form{grid-template-columns:1fr}.review-form .wide{grid-column:auto}}
 </style>
 <link rel="stylesheet" href="/assets/ramtech-taste-product-experience-dec12.css?v=1">
+<link rel="stylesheet" href="./assets/ramtech-product-detail-stage3.css?v=1">
 
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#0b1220">
@@ -156,7 +157,7 @@ html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{
 <section id="complementPanel" class="complement-panel" hidden><h2>پیشنهاد خرید مکمل</h2><p class="review-muted">محصولاتی که در کنار این کالا انتخاب مناسبی هستند</p><div id="complementGrid" class="complement-grid"></div></section>
 <section class="review-panel" id="reviewsPanel"><h2>نظر و امتیاز خریداران</h2><div id="reviewSummary" class="review-muted">در حال دریافت دیدگاه‌ها...</div><div id="reviewList" class="review-grid"></div><h3 style="color:#e8c477;margin:18px 0 4px">ثبت تجربه خرید</h3><p class="review-muted">ثبت نظر فقط برای سفارش پرداخت‌شده و تحویل‌شده امکان‌پذیر است؛ نظر پس از بررسی نمایش داده می‌شود.</p><form id="reviewForm" class="review-form"><div><label for="reviewOrder">شماره سفارش</label><input id="reviewOrder" inputmode="numeric" required></div><div><label for="reviewPhone">شماره موبایل ثبت‌شده در سفارش</label><input id="reviewPhone" inputmode="tel" required></div><div><label for="reviewRating">امتیاز شما</label><select id="reviewRating"><option value="5">۵ ستاره - عالی</option><option value="4">۴ ستاره - خوب</option><option value="3">۳ ستاره - متوسط</option><option value="2">۲ ستاره - ضعیف</option><option value="1">۱ ستاره - خیلی ضعیف</option></select></div><div class="wide"><label for="reviewComment">نظر شما</label><textarea id="reviewComment" rows="3" minlength="3" maxlength="1200" required placeholder="تجربه استفاده از این محصول را بنویسید"></textarea></div><div class="wide"><button id="submitReview" type="submit">ارسال نظر برای بررسی</button><div id="reviewStatus" class="review-status" role="status"></div></div></form></section>
 </main>
-<div id="imageViewer" class="image-viewer" hidden role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر محصول"><button id="viewerClose" class="viewer-close" type="button" aria-label="بستن تصویر">×</button><img crossorigin="anonymous" id="viewerImage" alt=""><div id="viewerCaption" class="viewer-caption"></div></div>
+<div id="imageViewer" class="image-viewer" hidden role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر محصول"><button id="viewerClose" class="viewer-close" type="button" aria-label="بستن تصویر">×</button><button id="viewerPrev" class="viewer-nav viewer-prev" type="button" aria-label="تصویر قبلی">‹</button><img crossorigin="anonymous" id="viewerImage" alt=""><button id="viewerNext" class="viewer-nav viewer-next" type="button" aria-label="تصویر بعدی">›</button><div id="viewerCaption" class="viewer-caption"></div><div id="viewerCounter" class="viewer-counter" aria-live="polite"></div></div></div>
 <footer>© فروشگاه کامپیوتر محمدی | RAM TECH<br><a href="./support.html">پشتیبانی</a> · <a href="./policies.html">قوانین خرید و ضمانت</a></footer>
 <script>
 const SUPABASE_URL="https://fgfeiilkzoajguabzuex.supabase.co";
@@ -279,11 +280,16 @@ async function loadRelatedProducts(current){
  }catch(error){console.warn("RAM TECH related products could not be loaded:",error);}
 }
 
+function setGalleryImage(index){
+ const gallery=window.RamTechProductGallery||[];if(!gallery.length)return;
+ const next=(index+gallery.length)%gallery.length;window.RamTechGalleryIndex=next;
+ const src=gallery[next],img=$("productImage");img.src=src;img.hidden=false;$("productEmoji").hidden=true;$("zoomHint").hidden=false;
+ $("productGallery").querySelectorAll(".product-thumb").forEach((button,i)=>{button.classList.toggle("active",i===next);button.setAttribute("aria-pressed",i===next?"true":"false")});
+ if(!$("imageViewer").hidden){$("viewerImage").src=src;$("viewerImage").alt=img.alt;$("viewerCounter").textContent=(next+1)+" / "+gallery.length;$("viewerCaption").textContent=img.alt||$("productName").textContent}
+}
 function openImageViewer(){
  const img=$("productImage");if(img.hidden||!img.src)return;
- $("viewerImage").src=img.src;$("viewerImage").alt=img.alt||"تصویر محصول";
- $("viewerCaption").textContent=img.alt||$("productName").textContent;
- $("imageViewer").hidden=false;document.body.style.overflow="hidden";$("viewerClose").focus();
+ $("imageViewer").hidden=false;setGalleryImage(window.RamTechGalleryIndex||0);document.body.style.overflow="hidden";$("viewerClose").focus();
 }
 function closeImageViewer(){
  $("imageViewer").hidden=true;$("viewerImage").src="";document.body.style.overflow="";
@@ -291,8 +297,10 @@ function closeImageViewer(){
 }
 $("productVisual").addEventListener("click",openImageViewer);
 $("viewerClose").addEventListener("click",closeImageViewer);
+$("viewerPrev").addEventListener("click",()=>setGalleryImage((window.RamTechGalleryIndex||0)-1));
+$("viewerNext").addEventListener("click",()=>setGalleryImage((window.RamTechGalleryIndex||0)+1));
 $("imageViewer").addEventListener("click",e=>{if(e.target===$("imageViewer"))closeImageViewer()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("imageViewer").hidden)closeImageViewer()});
+document.addEventListener("keydown",e=>{if($("imageViewer").hidden)return;if(e.key==="Escape")closeImageViewer();if(e.key==="ArrowLeft")setGalleryImage((window.RamTechGalleryIndex||0)+1);if(e.key==="ArrowRight")setGalleryImage((window.RamTechGalleryIndex||0)-1)});
 async function init(){
  const id=new URLSearchParams(location.search).get("id");
  if(!id||!/^[0-9a-f-]{36}$/i.test(id)){
@@ -323,7 +331,7 @@ async function init(){
  const ld=document.createElement("script");ld.type="application/ld+json";ld.textContent=JSON.stringify(schema);document.head.appendChild(ld);
  $("crumbName").textContent=p.name;$("productName").textContent=p.name;$("productCategory").textContent=p.categories?.name||"سایر کالاها";$("productPrice").textContent=fa(p.price)+" تومان";$("productStock").textContent=p.stock_quantity>0?"موجودی: "+fa(p.stock_quantity)+" عدد":"فعلاً ناموجود";$("productSku").textContent=p.sku||"ثبت نشده";$("productMetaCategory").textContent=p.categories?.name||"سایر کالاها";$("productBrand").textContent=String(p.technical_specs?.brand||p.technical_specs?.["برند"]||"ثبت نشده");$("productAvailability").textContent=Number(p.stock_quantity)>0?"موجود و آماده سفارش":"ناموجود";$("productWarranty").textContent=p.warranty||"برای این کالا ضمانت جداگانه ثبت نشده است";$("productDescription").textContent=p.description||"توضیحی برای این کالا ثبت نشده است.";const specs=p.technical_specs&&typeof p.technical_specs==="object"?Object.entries(p.technical_specs).filter(([k])=>!["brand","برند"].includes(String(k).toLowerCase())):[];if(specs.length){$("specsGrid").innerHTML=specs.map(([k,v])=>'<div class="spec-row"><strong>'+safe(k)+'</strong><span>'+safe(v)+'</span></div>').join("");$("specsPanel").hidden=false;}
  $("productEmoji").textContent=emojiFor(p);
- const gallery=[...new Set([p.image_url||localProductImage(p),...(Array.isArray(p.gallery_urls)?p.gallery_urls:[])].filter(x=>typeof x==="string"&&x.trim()).map(x=>storeImageUrl(x,p)).filter(Boolean))];if(gallery.length){$("productImage").crossOrigin="anonymous";$("productImage").src=gallery[0];$("productImage").alt=p.name;$("productImage").hidden=false;$("productEmoji").hidden=true;$("zoomHint").hidden=false;$("productImage").onerror=()=>{$("productImage").hidden=true;$("productEmoji").hidden=false;$("zoomHint").hidden=true};$("productGallery").innerHTML=gallery.map((src,index)=>'<button type="button" class="product-thumb '+(index===0?"active":"")+'" data-gallery-index="'+index+'" aria-label="نمایش تصویر '+(index+1)+'"><img crossorigin="anonymous" src="'+safe(src)+'" alt="'+safe(p.name)+' - تصویر '+(index+1)+'" loading="lazy"></button>').join("");$("productGallery").querySelectorAll("[data-gallery-index]").forEach(b=>b.onclick=()=>{$("productImage").src=gallery[Number(b.dataset.galleryIndex)];$("productImage").hidden=false;$("productEmoji").hidden=true;$("zoomHint").hidden=false;$("productGallery").querySelectorAll(".product-thumb").forEach(x=>x.classList.toggle("active",x===b));});}
+ const gallery=[...new Set([p.image_url||localProductImage(p),...(Array.isArray(p.gallery_urls)?p.gallery_urls:[])].filter(x=>typeof x==="string"&&x.trim()).map(x=>storeImageUrl(x,p)).filter(Boolean))];window.RamTechProductGallery=gallery;window.RamTechGalleryIndex=0;if(gallery.length){$("productImage").crossOrigin="anonymous";$("productImage").src=gallery[0];$("productImage").alt=p.name;$("productImage").hidden=false;$("productEmoji").hidden=true;$("zoomHint").hidden=false;$("productImage").onerror=()=>{$("productImage").hidden=true;$("productEmoji").hidden=false;$("zoomHint").hidden=true};$("productGallery").innerHTML=gallery.map((src,index)=>'<button type="button" class="product-thumb '+(index===0?"active":"")'" data-gallery-index="'+index+'" aria-pressed="'+(index===0?"true":"false")+'" aria-label="نمایش تصویر '+(index+1)+'"><img crossorigin="anonymous" src="'+safe(src)+'" alt="'+safe(p.name)+' - تصویر '+(index+1)+'" loading="lazy"></button>').join("");$("productGallery").querySelectorAll("[data-gallery-index]").forEach(b=>b.onclick=()=>setGalleryImage(Number(b.dataset.galleryIndex)));$("viewerPrev").hidden=gallery.length<2;$("viewerNext").hidden=gallery.length<2;$("viewerCounter").hidden=gallery.length<2;}
  $("addToCart").disabled=Number(p.stock_quantity)<1;
  $("addToCart").onclick=()=>{let cart={};try{cart=JSON.parse(localStorage.getItem("mohammadiCart")||"{}")}catch(e){}cart[String(p.id)]=Math.min(Number(p.stock_quantity),Number(cart[p.id]||0)+1);localStorage.setItem("mohammadiCart",JSON.stringify(cart));location.href="./?openCart=1"};
  $("shareProduct").onclick=async()=>{try{if(navigator.share)await navigator.share({title:p.name,text:"مشاهده محصول در رام‌تک",url});else{await navigator.clipboard.writeText(url);$("shareProduct").textContent="لینک کپی شد"}}catch(e){}};
