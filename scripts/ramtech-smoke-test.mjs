@@ -47,7 +47,7 @@ assert.match(fs.readFileSync(path.join(root, 'product.html'), 'utf8'), /ramtech-
 assert.match(productTasteCss, /#productGrid \.product \.product-actions/);
 const productDetailStage3 = fs.readFileSync(path.join(root, 'assets/ramtech-product-detail-stage3.css'), 'utf8');
 const productPage = fs.readFileSync(path.join(root, 'product.html'), 'utf8');
-assert.match(productPage, /ramtech-product-detail-stage3\\.css\\?v=1/);
+assert.ok(productPage.includes('ramtech-product-detail-stage3.css?v=1'));
 assert.match(productPage, /id=\"viewerPrev\"/);
 assert.match(productPage, /id=\"viewerNext\"/);
 assert.match(productPage, /setGalleryImage\(Number\(b\.dataset\.galleryIndex\)\)/);
